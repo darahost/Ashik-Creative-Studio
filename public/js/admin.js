@@ -84,13 +84,38 @@
       const text = await (await fetch('style.css')).text();
       const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/css' })), download: 'theme.css' }); document.body.append(a); a.click(); a.remove();
     };
-    view.replaceChildren(
-      el('div', { className: 'panel acc-form' }, el('h3', { textContent: 'থিম ফাইল' }), el('label', {}, 'CSS ফাইল আপলোড', file), button('বর্তমান ডিজাইনের ফাইল ডাউনলোড', download)),
-      el('div', { className: 'panel acc-form' }, el('h3', { textContent: 'শুধু রং বদলান' }), el('div', { className: 'form' }, ...pickers.map(([, label, i]) => el('label', {}, label, i))), button('এই রংগুলো বসান', useColors)),
-      el('div', { className: 'panel acc-form' }, el('label', {}, 'থিমের কোড', css),
-        button('সাইটে চালু করুন', () => save(css.value), 'primary'),
-        button('আসল ডিজাইনে ফিরুন', async () => { if (confirm('আপলোড করা থিম মুছে আসল ডিজাইনে ফিরবেন?') && await save('')) css.value = ''; }, 'danger')),
-      el('p', { className: 'hint', textContent: 'থিম শুধু মূল সাইটে লাগে, এডমিন প্যানেলে নয়। সাইট দেখা না গেলে এখান থেকে আসল ডিজাইনে ফিরুন।' }));
+    /* থিম গ্যালারি: সাইটের সাথে থাকা থিম + আপলোড করে রাখা থিম */
+    let built = [];
+    try { built = await (await fetch('themes/list.json')).json(); built = await Promise.all(built.map(async t => ({ name: t.name, img: `themes/${t.file}.jpg`, css: await (await fetch(`themes/${t.file}.css`)).text() }))); } catch (e) { say('থিম তালিকা আনা যায়নি'); }
+    const saved = await SB.from('themes').select('*').order('id');
+    if (saved.error) say(saved.error.message);
+    const current = data.theme_css || '';
+    const tile = t => {
+      const on = (t.css || '') === current;
+      return el('div', { className: 'theme' + (on ? ' on' : '') },
+        t.img ? el('img', { src: t.img, alt: t.name, loading: 'lazy' }) : el('div', { className: 'noimg', textContent: t.id ? 'আপলোড করা থিম' : 'আসল ডিজাইন' }),
+        el('b', { textContent: t.name }),
+        button(on ? '✓ চালু আছে' : 'চালু করুন', async () => { if (await save(t.css)) { await themes(); say(t.name + ' চালু হয়েছে'); } }, on ? '' : 'primary'),
+        t.id ? button('মুছুন', async () => { if (confirm(t.name + ' মুছবেন?') && check(await SB.from('themes').delete().eq('id', t.id))) themes(); }, 'danger') : null);
+    };
+    const gallery = el('div', { className: 'themes' }, ...[{ name: 'আসল ডিজাইন', css: '' }, ...built, ...(saved.data || [])].map(tile));
+    const title = el('input', { type: 'text', maxLength: 60, placeholder: 'থিমের নাম' });
+    file.onchange = async () => {
+      const f = file.files[0]; if (!f) return;
+      if (!/\.css$/i.test(f.name)) return say('শুধু .css ফাইল দিন');
+      if (f.size > 90000) return say('ফাইল ৯০ KB-এর বেশি');
+      css.value = await f.text(); title.value = f.name.replace(/\.css$/i, '').slice(0, 60); say('ফাইল পড়া হয়েছে, "তালিকায় রাখুন" চাপুন');
+    };
+    const keep = async () => {
+      const name = title.value.trim(); if (!name || !css.value.trim()) return say('থিমের নাম ও ফাইল দিন');
+      if (check(await SB.from('themes').insert({ name, css: css.value }))) { await themes(); say(name + ' তালিকায় যোগ হয়েছে'); }
+    };
+    view.replaceChildren(gallery,
+      el('div', { className: 'panel acc-form' }, el('h3', { textContent: 'নতুন থিম যোগ করুন' }), el('label', {}, 'CSS ফাইল', file), el('label', {}, 'নাম', title), el('label', {}, 'থিমের কোড', css),
+        button('তালিকায় রাখুন', keep, 'primary'), button('বর্তমান ডিজাইনের ফাইল ডাউনলোড', download)),
+      el('div', { className: 'panel acc-form' }, el('h3', { textContent: 'চালু থিমের রং বদলান' }), el('div', { className: 'form' }, ...pickers.map(([, label, i]) => el('label', {}, label, i))),
+        button('রং চালু করুন', async () => { css.value = current; useColors(); if (css.value !== current && await save(css.value)) { await themes(); say('রং চালু হয়েছে'); } })),
+      el('p', { className: 'hint', textContent: 'থিম শুধু মূল সাইটে লাগে, এডমিন প্যানেলে নয়।' }));
   }
 
   (async () => {

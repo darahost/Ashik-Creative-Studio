@@ -1,0 +1,69 @@
+/* কার্টুন স্টুডিও থিম: নিয়ন রাত */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0e0a24;--panel:#17123a;--panel2:#221b52;--field:#0a0719;--line:#37307a;--tx:#efedff;--mut:#a9a3d6;--acc:#27e0ff;--acc2:#ff4fb8;--hot:#ff2e93;--hi:#8ff0ff;--ok:#5dffa8;--bad:#ff7a96;--on-acc:#04202a;--r:18px;--r-s:12px;--display:"Noto Sans Bengali",sans-serif;color-scheme:dark}
+body{background:radial-gradient(700px 420px at 0 0,#3a1170,transparent),radial-gradient(700px 420px at 100% 30%,#06405e,transparent),var(--bg);background-attachment:fixed;font-family:"Noto Sans Bengali",sans-serif}
+.top{background:#0b0720;border-bottom:1px solid var(--line)}.top::after{display:none}
+.brand .logo{box-shadow:none;border-radius:14px}
+main{padding-top:18px}
+button.primary{box-shadow:0 0 18px -2px #27e0ff99}
+button.primary:active{transform:translateY(1px)}
+.panel{box-shadow:0 0 0 1px #ffffff08,0 20px 40px -26px #000}
+.panel>h3,.steps,.guide h2{border-bottom-style:solid;border-bottom-width:1px}
+.stage{border:0;outline:1px solid var(--line);box-shadow:0 0 0 1px #ffffff08,0 20px 40px -26px #000}
+.steps i{border-style:solid;border-width:2px}
+.drop{border-width:1px}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.7}
+.bar div{background:var(--acc)}
+.subnav button.on,.cats button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.warns{background:var(--field);border-color:var(--bad);color:var(--tx)}
+@media(max-width:820px){#tabs{background:#0b0720;border-top:1px solid var(--line)}}
+#f3d{background:var(--bg);color:var(--tx);font-family:"Noto Sans Bengali",sans-serif}
+#f3d .f3view{background:var(--bg)}
+#f3d .f3top,#f3d .actor{border-color:var(--line)}#f3d .f3top b,#f3d .card>b{font-family:var(--display)}
+#f3d .card{background:var(--panel);border-color:var(--line);border-radius:var(--r);box-shadow:0 0 0 1px #ffffff08,0 20px 40px -26px #000}
+#f3d .f3view>canvas{border:0;outline:1px solid var(--line)}
+#f3d .f3tabs{background:var(--panel2)}#f3d .f3tabs button{color:var(--mut)}#f3d .f3tabs button.on{background:var(--acc);color:var(--on-acc)}
+#f3d select,#f3d input[type=number],#f3d input[type=search],#f3d textarea{background:var(--field);color:var(--tx);border-color:var(--line)}
+#f3d label{color:var(--mut)}
+#f3d .li{background:var(--field);border-color:var(--line);color:var(--tx)}#f3d .li.on{border-color:var(--acc);background:var(--panel2)}
+#f3d .shots button.on,#f3d .row button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+#f3open{background:var(--hot)!important;border-color:var(--hot)!important;color:#ffffff!important}
+.top{border-bottom:2px solid var(--hot);box-shadow:0 0 18px -4px var(--hot)}
+.stage{outline:2px solid var(--acc);box-shadow:0 0 30px -8px var(--acc)}
+
+/* ফোন: অ্যাপের মতো */
+@media(max-width:820px){
+html{scroll-padding-top:240px}
+body{-webkit-user-select:none;user-select:none}input,textarea,pre,code,.paynum{-webkit-user-select:text;user-select:text}
+.top{position:relative;flex-wrap:wrap;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;border:0}
+.brand .logo{width:36px;height:36px}.brand b{font-size:19px}.brand small{display:none}
+.top-actions{width:100%;gap:8px}.top-actions>*{border-radius:999px}
+main{padding:10px 12px 112px}
+.steps{margin-bottom:10px;padding:0;border:0}.steps button{background:var(--panel);border-color:var(--line);border-radius:18px}
+.studio-grid>.col-main>.stage{position:sticky;top:0;z-index:8;margin:0 -12px;width:calc(100% + 24px);border-radius:0 0 22px 22px;outline:0;border:0;box-shadow:0 12px 24px -12px #0009}
+.controls{margin:10px 0;padding:10px;background:var(--panel);border-radius:22px;justify-content:center}
+.controls #bPlay{border-radius:999px;min-width:130px}.controls button,.controls select{border-radius:999px;min-width:46px;min-height:46px}
+.panel{border-radius:22px;border-color:transparent;padding:16px;margin-bottom:12px}
+.panel>h3{border:0;padding:0}
+button,.filebtn,select,input[type=text],input[type=number],input[type=search],input[type=tel],input[type=email],input[type=password]{min-height:46px}
+button:active,.card:active{transform:scale(.96)}
+button,.card{transition:transform .08s}
+.timeline button{border-radius:14px;min-height:0}
+.subnav,.cats{flex-wrap:nowrap}
+.libbar{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0}
+.card{border-radius:20px;border-width:1px}
+#tabs{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:28px;border:1px solid var(--line);padding:6px;box-shadow:0 14px 30px -10px #000a}
+#tabs button{border:0;background:transparent;border-radius:20px;min-height:52px;box-shadow:none}
+#tabs button svg{width:22px;height:22px}
+#tabs button.on{background:var(--acc);color:var(--on-acc)}
+#acc{place-items:end center;padding:0}
+.acc-box{max-width:none;border-radius:28px 28px 0 0;border:0;max-height:90dvh;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+.acc-box::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:var(--line);margin:-4px auto 12px}
+.acc-box button[type=submit],.acc-form>button{border-radius:999px}
+#f3d .f3top{border:0;margin:0 0 6px;padding-top:calc(10px + env(safe-area-inset-top))}
+#f3d .f3view{margin:0 -10px;padding:0 0 8px;border-radius:0 0 22px 22px}#f3d .f3view>canvas{border-radius:0;outline:0;margin:0}
+#f3d .f3view>.row{padding:0 12px}
+#f3d .f3view .primary{border-radius:999px}
+#f3d .f3tabs{border-radius:999px}#f3d .f3tabs button{border-radius:999px;min-height:44px}
+#f3d .card{border-radius:22px;border-color:transparent}
+}
