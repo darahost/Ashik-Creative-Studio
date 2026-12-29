@@ -1,10 +1,1026 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>এডমিন প্যানেল — Cartoon Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem('cs-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<title>CR Bangla Admin</title>
+<meta name="theme-color" content="#0b0b0d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CR Bangla Admin">
+<link rel="icon" type="image/png" sizes="64x64" href="admin-favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="admin-apple-touch-icon.png">
+<link rel="manifest" href="admin-manifest.json?v=218">
+<link rel="stylesheet" href="admin.css?v=218">
+</head>
 <body>
-<header class="top"><div class="brand"><div><b>এডমিন প্যানেল</b><small>Cartoon Studio</small></div></div><div style="margin-left:auto"><a href="./" class="btnlink">সাইটে ফিরুন</a></div></header>
-<main class="adm"><p id="status" class="hint">যাচাই হচ্ছে…</p><nav class="subnav" id="nav" hidden></nav><div id="view"></div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="js/config.js"></script>
-<script src="js/admin.js"></script>
-</body></html>
+
+<!-- স্প্ল্যাশ -->
+<div id="splash" class="splash">
+  <img src="splash.jpg" alt="">
+  <div class="splash-bar"><span></span></div>
+</div>
+
+<!-- সেটআপ বাকি -->
+<section id="view-setup" class="gate hidden">
+  <div class="gate-card">
+    <div class="logo-card"><img src="admin-icon.png" alt="CR Bangla Admin"></div>
+    <span class="pill">অ্যাডমিন প্যানেল</span>
+    <h1>ব্যাকএন্ড সেটআপ বাকি আছে</h1>
+    <p>Firebase কনফিগ <code>js/admin-config.js</code> ফাইলে বসালেই
+       Gmail লগইন ও সব অ্যাডমিন সুবিধা চালু হবে।</p>
+    <div class="site-status" id="setup-site-status"></div>
+  </div>
+</section>
+
+<!-- লগইন -->
+<section id="view-login" class="gate hidden">
+  <div class="gate-card gate-login">
+    <div class="gate-brand">
+    <div class="logo-card"><img src="admin-icon.png" alt="CR Bangla Admin"></div>
+    <span class="pill">অ্যাডমিন প্যানেল</span>
+    <h1>স্বাগতম</h1>
+    <p>শুধুমাত্র অনুমোদিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করা যাবে।</p>
+    <button id="btn-login" class="btn btn-primary btn-big">
+      <svg viewBox="0 0 24 24" class="g-icon" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/><path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/></svg>
+      Google দিয়ে লগইন করুন
+    </button>
+    </div>
+    <div class="gate-form">
+    <div class="auth-div">অথবা ইমেইল / ইউজারনেম দিয়ে</div>
+    <div class="auth-tabs">
+      <button type="button" id="tab-auth-login" class="on">লগইন</button>
+      <button type="button" id="tab-auth-reg">রেজিস্ট্রেশন</button>
+    </div>
+    <form id="form-auth-login" class="auth-form">
+      <label>ইমেইল অথবা ইউজারনেম
+        <input id="li-id" type="text" autocomplete="username" placeholder="you@example.com / username"></label>
+      <label>পাসওয়ার্ড
+        <input id="li-pass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড"></label>
+      <button type="submit" id="btn-auth-login" class="btn btn-primary btn-big">লগইন করুন</button>
+      <button type="button" id="btn-forgot" class="auth-link">পাসওয়ার্ড ভুলে গেছেন?</button>
+    </form>
+    <form id="form-auth-reg" class="auth-form hidden">
+      <label>আপনার নাম
+        <input id="rg-name" type="text" autocomplete="name" placeholder="পুরো নাম"></label>
+      <label>ইউজারনেম (ইংরেজি অক্ষর, সংখ্যা, . _)
+        <input id="rg-user" type="text" autocomplete="username" placeholder="username"></label>
+      <label>ইমেইল ঠিকানা
+        <input id="rg-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label>মোবাইল নম্বর
+        <input id="rg-mobile" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+      <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)
+        <input id="rg-pass" type="password" autocomplete="new-password" placeholder="পাসওয়ার্ড"></label>
+      <label>আবার পাসওয়ার্ড
+        <input id="rg-pass2" type="password" autocomplete="new-password" placeholder="আবার পাসওয়ার্ড"></label>
+      <button type="submit" id="btn-auth-reg" class="btn btn-primary btn-big">রেজিস্ট্রেশন করুন</button>
+    </form>
+    <p id="login-error" class="error hidden"></p>
+    </div>
+  </div>
+</section>
+
+<!-- প্রবেশ নিষেধ -->
+<section id="view-denied" class="gate hidden">
+  <div class="gate-card">
+    <img class="gate-icon" src="admin-icon-192.png" alt="CR Bangla Admin">
+    <span class="pill pill-red">প্রবেশ নিষেধ</span>
+    <h1>আপনি অ্যাডমিন নন</h1>
+    <p id="denied-email"></p>
+    <p>এই অ্যাকাউন্টের অ্যাডমিন অনুমতি নেই। অনুমোদিত অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+    <button id="btn-denied-logout" class="btn btn-ghost btn-big">লগআউট করুন</button>
+  </div>
+</section>
+
+<!-- লোডিং -->
+<section id="view-loading" class="gate hidden">
+  <div class="gate-card center">
+    <div class="spinner"></div>
+    <p id="loading-text">লোড হচ্ছে…</p>
+  </div>
+</section>
+
+<!-- মূল অ্যাপ -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <img class="topbar-icon" src="admin-icon-192.png" alt="CR Bangla Admin">
+    <div class="topbar-title">
+      <strong>CR Bangla Admin</strong>
+      <span id="topbar-sub">কার্টুন স্টুডিও বাংলা</span>
+    </div>
+    <button id="btn-refresh" class="icon-btn" aria-label="রিফ্রেশ">
+      <svg viewBox="0 0 24 24"><path d="M17.65 6.35A8 8 0 1 0 19.73 14h-2.08a6 6 0 1 1-1.41-6.24L13 11h7V4z"/></svg>
+    </button>
+  </header>
+
+  <main class="content">
+    <!-- ড্যাশবোর্ড -->
+    <section id="tab-dashboard" class="tab-page">
+      <h2 class="page-title">ড্যাশবোর্ড</h2>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-icon yellow"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
+          <strong id="stat-total">–</strong><span class="stat-label">মোট ইউজার</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+          <strong id="stat-today">–</strong><span class="stat-label">আজ নতুন</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>
+          <strong id="stat-active">–</strong><span class="stat-label">সক্রিয়</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon red"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg></span>
+          <strong id="stat-blocked">–</strong><span class="stat-label">ব্লক করা</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>গত ৭ দিনের রেজিস্ট্রেশন</h3>
+          <span class="card-sub" id="chart-total"></span>
+        </div>
+        <div id="chart" class="chart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>👑 প্রিমিয়াম মোড</h3></div>
+        <form data-dup="premium-form">
+          <label class="field"><span>প্রিমিয়াম মোড</span>
+            <select data-dup="prem-enabled">
+              <option value="off">বন্ধ — সবার জন্য সম্পূর্ণ ফ্রি</option>
+              <option value="on">চালু — ট্রায়াল শেষে সাবস্ক্রিপশন লাগবে</option>
+            </select></label>
+          <label class="field"><span>ফ্রি ট্রায়াল (দিন)</span>
+            <input data-dup="prem-trial" type="number" min="0" max="365" value="7"></label>
+          <label class="field"><span>মাসিক দাম (৳)</span>
+            <input data-dup="prem-monthly" type="number" min="0" value="199"></label>
+          <label class="field"><span>বার্ষিক দাম (৳)</span>
+            <input data-dup="prem-yearly" type="number" min="0" value="1499"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="prem-save-mode" data-prem-save="mode">প্রিমিয়াম মোড ও দাম সেভ করুন</button>
+          <label class="field"><span>বিকাশ নম্বর (Send Money)</span>
+            <input data-dup="prem-bkash" type="tel" placeholder="01XXXXXXXXX"></label>
+          <label class="field"><span>বিকাশ ক্যাশ আউট চার্জ (%) — সাধারণ এজেন্ট (অ্যাপ ও *247#), প্রতি হাজারে ৳১৮.৫০</span>
+            <input data-dup="prem-bkash-cashout" type="number" min="0" max="20" step="0.001" value="1.85"></label>
+          <div class="field"><span>বিকাশ লোগো (পেমেন্ট কোম্পানির ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-thumb" data-dup="prem-bkash-logo-img" alt="বিকাশ লোগো" hidden>
+              <input data-dup="prem-bkash-logo" type="text" placeholder="লোগোর ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে বিকাশ লোগো আপলোড করুন">📁<input data-dup="prem-bkash-logo-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <div class="field"><span>বিকাশ QR কোড (ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-qr" data-dup="prem-bkash-qr-img" alt="বিকাশ QR কোড" hidden>
+              <input data-dup="prem-bkash-qr" type="text" placeholder="QR কোড ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে বিকাশ QR কোড আপলোড করুন">📁<input data-dup="prem-bkash-qr-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <label class="field"><span>নগদ নম্বর (Send Money)</span>
+            <input data-dup="prem-nagad" type="tel" placeholder="01XXXXXXXXX"></label>
+          <label class="field"><span>নগদ অ্যাপ ক্যাশ আউট চার্জ (%) — প্রতি হাজারে ৳১২.৯৯ (ভ্যাটসহ)</span>
+            <input data-dup="prem-nagad-app-cashout" type="number" min="0" max="20" step="0.001" value="1.299"></label>
+          <label class="field"><span>নগদ USSD (*167#) ক্যাশ আউট চার্জ (%) — প্রতি হাজারে ৳১৫</span>
+            <input data-dup="prem-nagad-ussd-cashout" type="number" min="0" max="20" step="0.001" value="1.5"></label>
+          <div class="field"><span>নগদ লোগো (পেমেন্ট কোম্পানির ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-thumb" data-dup="prem-nagad-logo-img" alt="নগদ লোগো" hidden>
+              <input data-dup="prem-nagad-logo" type="text" placeholder="লোগোর ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে নগদ লোগো আপলোড করুন">📁<input data-dup="prem-nagad-logo-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <div class="field"><span>নগদ QR কোড (ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-qr" data-dup="prem-nagad-qr-img" alt="নগদ QR কোড" hidden>
+              <input data-dup="prem-nagad-qr" type="text" placeholder="QR কোড ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে নগদ QR কোড আপলোড করুন">📁<input data-dup="prem-nagad-qr-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <label class="field"><span>পেমেন্ট নির্দেশনা</span>
+            <textarea data-dup="prem-instructions" rows="4" placeholder="টাকা পাঠিয়ে TrxID জমা দিন, যাচাই করে প্রিমিয়াম চালু করা হবে।"></textarea></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="prem-save-payment" data-prem-save="payment">পেমেন্ট তথ্য সেভ করুন</button>
+          <label class="field"><span>অফারের শিরোনাম (সাবস্ক্রিপশন পৃষ্ঠায়)</span>
+            <input data-dup="prem-offer-title" type="text" placeholder="যেমন: ঈদ অফার"></label>
+          <label class="field"><span>অফারের বিবরণ</span>
+            <textarea data-dup="prem-offer-text" rows="3" placeholder="খালি রাখলে ট্রায়াল ও বার্ষিক সাশ্রয়ের হিসাব নিজে দেখাবে।"></textarea></label>
+          <label class="field"><span>প্রোমো কোড</span>
+            <input data-dup="prem-promo-code" type="text" placeholder="যেমন: EID2027"></label>
+          <label class="field"><span>প্রোমো ছাড় (%)</span>
+            <input data-dup="prem-promo-discount" type="number" min="0" max="90" value="0"></label>
+          <label class="field"><span>রেফার বোনাস (দিন, দুজনেই পাবে)</span>
+            <input data-dup="prem-referral-days" type="number" min="0" max="365" value="7"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="prem-save-offers" data-prem-save="offers">অফার, প্রোমো ও রেফার সেভ করুন</button>
+          <p class="muted">বন্ধ থাকলে ইউজাররা কিছুই দেখবে না, সব ফ্রি। চালু করলেই ট্রায়াল শেষ ইউজারদের রেন্ডারে সাবস্ক্রিপশন পর্দা আসবে। অফার/প্রোমো/রেফার সাবস্ক্রিপশন পৃষ্ঠায় (premium.html) দেখাবে; প্রোমো কোড বসালে পেমেন্টে ছাড় নিজে হিসাব হবে, রেফার কোডে পেমেন্ট অনুমোদন হলে দুজনেই বোনাস দিন পাবে। বিকাশ/নগদ নম্বর, লোগো ও QR কোড ইউজারকে শুধু প্যাকেজ কেনার ধাপেই দেখাবে (QR নম্বরের পাশে থাকবে, স্ক্যান করে পেমেন্ট করা যাবে); লোগো/QR ছবি 📁 দিয়ে আপলোড করলেই লাইভ বসে যাবে, লিংক (URL) বসালে \u201cপেমেন্ট তথ্য সেভ করুন\u201d চাপতে হবে; TrxID যাচাই করে অনুমোদন দিলেই প্যাকেজ অ্যাক্টিভ হবে।</p>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>🎉 প্যাকেজ পৃষ্ঠার প্রমোশন পোস্টার স্লাইডার</h3></div>
+        <form data-dup="promo-form">
+          <div class="muted dl-help">
+            <p><strong>কীভাবে প্রমোশন পোস্টার বসাবেন:</strong></p>
+            <ol>
+              <li>এই স্লাইডার প্যাকেজ পৃষ্ঠায় (premium.html) <strong>প্যাকেজের উপরে</strong> দেখাবে। স্লাইডারে কোনো বাটন থাকবে না — শুধু পোস্টারের ছবি <strong>অটোমেটিক স্লাইড</strong> হবে।</li>
+              <li><strong>পোস্টার যোগ:</strong> নিচের "➕ পোস্টার যোগ করুন" বাটনে চাপুন — সর্বোচ্চ <strong>১২টা</strong> পোস্টার রাখা যাবে।</li>
+              <li><strong>ছবি বসানো:</strong> প্রতিটা পোস্টারের 📁 বাটনে ফাইল ম্যানেজার থেকে ছবি আপলোড করুন, অথবা ছবির ঘরে ছবির লিংক (URL) বসান। আপলোড শেষ হলেই লাইভ বদলে যাবে।</li>
+              <li><strong>বিস্তারিত পৃষ্ঠা:</strong> প্রতিটা পোস্টারের শিরোনাম ও বিস্তারিত তথ্য লিখুন — ইউজার পোস্টারে ক্লিক করলে ওই তথ্যসহ প্রমোশন পৃষ্ঠা খুলবে। চাইলে বাটনের লেখা ও লিংকও বদলাতে পারবেন (খালি রাখলে "📦 প্যাকেজ দেখুন")।</li>
+              <li><strong>ক্রম/মুছে ফেলা:</strong> 🔼🔽 দিয়ে ক্রম বদলান, ❌ দিয়ে পোস্টার মুছুন। স্লাইডার লুকাতে চাইলে উপরে "লুকাবে" বেছে নিন।</li>
+              <li><strong>সেভ:</strong> লিংক/লেখা বদলালে শেষে "প্রমোশন স্লাইডার সেভ করুন" চাপুন — সঙ্গে সঙ্গে প্যাকেজ পৃষ্ঠায় লাইভ দেখাবে।</li>
+            </ol>
+          </div>
+          <label class="field"><span>স্লাইডার দেখাবে?</span>
+            <select data-dup="promo-show"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>অংশের শিরোনাম</span>
+            <input data-dup="promo-title" type="text" placeholder="🎉 প্রমোশন ও অফার"></label>
+          <div data-dup="promo-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="promo-add">➕ পোস্টার যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="submit" data-dup="promo-save">প্রমোশন স্লাইডার সেভ করুন</button>
+          <p class="muted">সেভ করলেই প্যাকেজ পৃষ্ঠায় (premium.html) প্যাকেজের উপরে লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>🏠 ল্যান্ডিং পেজ</h3></div>
+        <form data-dup="landing-form">
+          <label class="field"><span>অ্যানিমেশন</span>
+            <select data-dup="lp-animations">
+              <option value="on">চালু — মোশন গ্রাফিক্স ও অ্যানিমেশন</option>
+              <option value="off">বন্ধ — স্থির পেজ</option>
+            </select></label>
+          <label class="field"><span>হিরো শিরোনাম</span>
+            <input data-dup="lp-hero-title" type="text"></label>
+          <label class="field"><span>হিরো উপশিরোনাম</span>
+            <textarea data-dup="lp-hero-subtitle" rows="4"></textarea></label>
+          <label class="field"><span>স্টুডিও বাটনের লেখা</span>
+            <input data-dup="lp-hero-button" type="text"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-hero" data-lp-save="hero">হিরো ও অ্যানিমেশন সেভ করুন</button>
+          <div class="field guide-video-field"><span>গাইড ভিডিও লিংক (YouTube বা MP4)</span>
+            <div class="guide-video-link-row">
+              <input data-dup="lp-guide-video" type="text" placeholder="https://youtube.com/watch?v=...">
+              <label class="btn btn-ghost lp-file-btn guide-video-upload-btn">📁 ফাইল ম্যানেজার থেকে ভিডিও আপলোড করুন
+                <input data-dup="lp-guide-video-file" type="file" accept="video/mp4,video/webm,video/*" hidden></label>
+            </div>
+            <span class="lp-upload-status" data-dup="lp-guide-video-status"></span>
+            <p class="muted">MP4/WebM ভিডিও, সর্বোচ্চ ২০ MB। আপলোড শেষ হলেই গাইড পৃষ্ঠায় লাইভ বদলে যাবে। এর চেয়ে বড় ভিডিও হলে লিংকের ঘরে YouTube লিংক বসান।</p>
+          </div>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-guide" data-lp-save="guide">গাইড ভিডিও সেভ করুন</button>
+          <label class="field"><span>নোটিশ বোর্ডের লেখা</span>
+            <textarea data-dup="lp-notice-text" rows="4"></textarea></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-notice" data-lp-save="notice">নোটিশ বোর্ড সেভ করুন</button>
+          <label class="field"><span>ওয়েব অ্যাপ অংশের শিরোনাম</span>
+            <input data-dup="lp-app-title" type="text"></label>
+          <label class="field"><span>ওয়েব অ্যাপ অংশের লেখা</span>
+            <textarea data-dup="lp-app-text" rows="3"></textarea></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-app" data-lp-save="app">ওয়েব অ্যাপ অংশ সেভ করুন</button>
+          <h4>🖼️ স্লাইডার ছবি</h4>
+          <div data-dup="lp-slider-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-slider-add">➕ ছবি যোগ করুন</button>
+          <p class="muted">প্রতিটা ছবির পাশের 📁 বাটনে ফাইল ম্যানেজার থেকে ছবি আপলোড করা যাবে — ছবি নিজে সংকুচিত হয়ে আপলোড হবে, শেষ হলেই ল্যান্ডিং পেজে লাইভ বদলে যাবে।</p>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-slider" data-lp-save="slider">স্লাইডার ছবি সেভ করুন</button>
+          <h4>🎬 ডেমো কার্টুন ভিডিও (স্লাইডারের নিচে অটো স্ক্রল)</h4>
+          <label class="field"><span>অংশের শিরোনাম</span>
+            <input data-dup="lp-demos-title" type="text" placeholder="🎬 ডেমো কার্টুন ভিডিও"></label>
+          <div data-dup="lp-demos-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-demos-add">➕ ডেমো ভিডিও যোগ করুন</button>
+          <p class="muted">প্রতিটা ডেমোতে শিরোনাম দিন, 🖼️ দিয়ে থাম্বনেইল ছবি আর 🎬 দিয়ে ভিডিও আপলোড করুন (ভিডিও সর্বোচ্চ ২০ MB), অথবা YouTube/MP4 লিংক বসান। আপলোড শেষ হলেই ল্যান্ডিং পেজে লাইভ বদলে যাবে; কার্ডে ক্লিক করলে নতুন পৃষ্ঠায় ভিডিও প্লে হবে।</p>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-demos" data-lp-save="demos">ডেমো কার্টুন ভিডিও সেভ করুন</button>
+          <h4>✨ ফিচার কার্ড</h4>
+          <div data-dup="lp-features-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-features-add">➕ কার্ড যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-features" data-lp-save="features">ফিচার কার্ড সেভ করুন</button>
+          <h4>🪜 ধাপসমূহ</h4>
+          <div data-dup="lp-steps-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-steps-add">➕ ধাপ যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-steps" data-lp-save="steps">ধাপসমূহ সেভ করুন</button>
+          <h4>👁️ অংশ অন/অফ</h4>
+          <label class="field"><span>স্লাইডার</span><select data-dup="lp-show-slider"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ডেমো কার্টুন ভিডিও</span><select data-dup="lp-show-demos"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>নোটিশ বোর্ড</span><select data-dup="lp-show-notice"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ফিচার কার্ড</span><select data-dup="lp-show-features"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>সংখ্যা (পরিসংখ্যান)</span><select data-dup="lp-show-stats"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ধাপসমূহ</span><select data-dup="lp-show-steps"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ওয়েব অ্যাপ অংশ</span><select data-dup="lp-show-app"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-toggles" data-lp-save="toggles">অংশ অন/অফ সেভ করুন</button>
+          <p class="muted">প্রতিটা ফাংশনের নিজস্ব সেভ বাটন আছে — যেটা সেভ করবেন শুধু সেটাই ল্যান্ডিং পেজে লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>🦶 ফুটার সেটিংস</h3></div>
+        <form data-dup="footer-form">
+          <div class="ft-layout-tabs" role="tablist" aria-label="ফুটার লেআউট">
+            <button class="btn ft-layout-btn on" type="button" data-ft-layout="mobile">📱 মোবাইল লেআউট</button>
+                      </div>
+          <p class="muted">শুধুমাত্র মোবাইল ফুটারের তথ্য সেট করা যাবে — ডেস্কটপে কোনো ফুটার নেই।</p>
+          <label class="field"><span>ওয়েবসাইটের নাম</span>
+            <input data-dup="ft-site-name" type="text"></label>
+          <label class="field"><span>ডেভেলপার লেবেল (ইংরেজি)</span>
+            <input data-dup="ft-developer-label" type="text"></label>
+          <label class="field"><span>ডেভেলপার নাম</span>
+            <input data-dup="ft-name" type="text"></label>
+          <label class="field"><span>স্লোগান (ডেস্কটপ ফুটারে, নতুন লাইনে Enter)</span>
+            <textarea data-dup="ft-slogan" rows="2"></textarea></label>
+          <label class="field"><span>মোবাইল / WhatsApp নম্বর</span>
+            <input data-dup="ft-mobile" type="tel" placeholder="+8801XXXXXXXXX"></label>
+          <label class="field"><span>সাপোর্ট ইমেইল</span>
+            <input data-dup="ft-email" type="email" placeholder="name@example.com"></label>
+          <label class="field"><span>Facebook লিংক</span>
+            <input data-dup="ft-facebook" type="text" placeholder="facebook.com/username"></label>
+          <label class="field"><span>Social লেবেল</span>
+            <input data-dup="ft-social-label" type="text"></label>
+          <label class="field"><span>Social লিংক</span>
+            <input data-dup="ft-social-link" type="text" placeholder="https://example.com"></label>
+          <label class="field"><span>Hosting লেবেল</span>
+            <input data-dup="ft-hosting-label" type="text"></label>
+          <label class="field"><span>Hosting লিংক</span>
+            <input data-dup="ft-hosting-link" type="text" placeholder="https://example.com"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="ft-save-info" data-ft-save="info">ফুটারের তথ্য সেভ করুন</button>
+          <h4>👁️ লিংক অন/অফ</h4>
+          <label class="field"><span>মোবাইল / WhatsApp</span><select data-dup="ft-show-mobile"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ইমেইল</span><select data-dup="ft-show-email"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>Facebook</span><select data-dup="ft-show-facebook"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>Social লিংক</span><select data-dup="ft-show-social"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>Hosting লিংক</span><select data-dup="ft-show-hosting"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="ft-save-toggles" data-ft-save="toggles">লিংক অন/অফ সেভ করুন</button>
+          <p class="muted">প্রতিটা ফাংশনের নিজস্ব সেভ বাটন আছে — যেটা সেভ করবেন শুধু সেটাই সব পৃষ্ঠার ফুটারে লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>📥 ডাউনলোড পৃষ্ঠার ছবি/ভিডিও</h3></div>
+        <form data-dup="download-form">
+          <div class="muted dl-help">
+            <p><strong>কীভাবে ছবি/ভিডিও বসাবেন:</strong></p>
+            <ol>
+              <li><strong>স্লট যোগ:</strong> নিচের "➕ স্লট যোগ করুন" বাটনে চাপুন — সর্বোচ্চ <strong>১২টা</strong> স্লট রাখা যাবে।</li>
+              <li><strong>ছবি/ভিডিও আপলোড:</strong> প্রতিটা স্লটের 📁 বাটনে চাপ দিয়ে ফাইল ম্যানেজার থেকে ছবি অথবা ভিডিও বাছুন (ভিডিও সর্বোচ্চ <strong>২০ MB</strong>)। আপলোড শেষ হলেই ডাউনলোড পৃষ্ঠায় লাইভ বদলে যাবে।</li>
+              <li><strong>লিংক বসানো:</strong> চাইলে আপলোড না করে স্লটের ঘরে ছবি, ভিডিও অথবা YouTube লিংক (URL) বসাতে পারবেন।</li>
+              <li><strong>ক্রম বদল:</strong> 🔼🔽 বাটন দিয়ে স্লট উপরে-নিচে সরান।</li>
+              <li><strong>মুছে ফেলা:</strong> ❌ বাটন দিয়ে অপ্রয়োজনীয় স্লট মুছে ফেলুন।</li>
+              <li><strong>সেভ:</strong> লিংক বসালে, স্লট যোগ/মুছলে বা ক্রম বদলালে শেষে "ছবি/ভিডিও সেভ করুন" বাটনে চাপুন — সঙ্গে সঙ্গে ডাউনলোড পৃষ্ঠায় লাইভ দেখাবে।</li>
+            </ol>
+          </div>
+          <div data-dup="dl-shots-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="dl-shots-add">➕ স্লট যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="submit" data-dup="dl-save">ছবি/ভিডিও সেভ করুন</button>
+          <p class="muted">সেভ করলেই ডাউনলোড পৃষ্ঠায় (download.html) লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>💳 পেমেন্ট যাচাই (TrxID)</h3></div><p class="muted">ইউজার প্যাকেজ কেনার ধাপে পেমেন্ট নম্বর দেখে টাকা পাঠিয়ে TrxID জমা দিলে অনুরোধ এখানে আসবে। বিকাশ/নগদ অ্যাপে TrxID, টাকার পরিমাণ ও পাঠানো নম্বর মিলিয়ে যাচাই করার পরই "TrxID যাচাই করে অ্যাক্টিভ করুন" চাপুন — তার আগে প্যাকেজ অ্যাক্টিভ হবে না। একই TrxID দিয়ে দ্বিতীয়বার অ্যাক্টিভ করা যাবে না।</p>
+        <div data-dup="payment-list"><p class="muted">লোড হচ্ছে…</p></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>অ্যাডমিনগণ</h3></div>
+        <div data-dup="admin-list"><p class="muted">তালিকা লোড হচ্ছে…</p></div>
+        <form data-dup="admin-add-form" class="hidden">
+          <label class="field"><span>নতুন অ্যাডমিনের Gmail</span>
+            <input data-dup="admin-add-email" type="email" placeholder="name@gmail.com" required></label>
+          <button class="btn btn-primary btn-big" type="submit">অ্যাডমিন যোগ করুন</button>
+          <p class="muted">যোগ করার পর ওই Gmail দিয়ে অ্যাডমিন অ্যাপে লগইন করলেই তিনি অ্যাডমিন হবেন। মূল অ্যাডমিনকে সরানো যাবে না।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>ওয়েবসাইটের অবস্থা</h3></div>
+        <div id="dash-site-status" class="site-status"></div>
+      </div>
+    </section>
+
+    <!-- ইউজার -->
+    <section id="tab-users" class="tab-page hidden">
+      <h2 class="page-title">ইউজার তালিকা</h2>
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+          <input id="user-search" type="search" placeholder="নাম বা ইমেইল খুঁজুন…">
+        </div>
+        <select id="user-sort" aria-label="সাজানো">
+          <option value="newest">নতুন আগে</option>
+          <option value="oldest">পুরনো আগে</option>
+          <option value="name">নাম অনুযায়ী</option>
+        </select>
+      </div>
+      <p class="list-count" id="user-count"></p>
+      <div id="user-list"></div>
+    </section>
+
+    <!-- ঘোষণা -->
+    <section id="tab-announcements" class="tab-page hidden">
+      <h2 class="page-title">ঘোষণা</h2>
+      <form id="ann-form" class="card form-card">
+        <h3 id="ann-form-title">নতুন ঘোষণা</h3>
+        <label>শিরোনাম
+          <input id="ann-title" type="text" required placeholder="যেমন: নতুন ফিচার এসেছে!">
+        </label>
+        <label>বিস্তারিত
+          <textarea id="ann-body" rows="5" placeholder="ঘোষণার লেখা…"></textarea>
+        </label>
+        <label class="switch-row">
+          <span>সক্রিয় (ইউজাররা দেখতে পাবে)</span>
+          <input id="ann-active" type="checkbox" checked>
+          <span class="switch"></span>
+        </label>
+        <label class="switch-row">
+          <span>পুশ নোটিফিকেশনও পাঠান (ওয়েবসাইট বন্ধ থাকলেও যাবে)</span>
+          <input id="ann-push" type="checkbox" checked>
+          <span class="switch"></span>
+        </label>
+        <div class="form-actions">
+          <button type="button" id="ann-cancel" class="btn btn-ghost hidden">বাতিল</button>
+          <button type="submit" id="ann-save" class="btn btn-primary">প্রকাশ করুন</button>
+        </div>
+      </form>
+      <div class="card">
+        <div class="card-head"><h3>🔔 পুশ নোটিফিকেশন (ওয়েবসাইট বন্ধ থাকলেও যাবে)</h3></div>
+        <form id="push-form" class="form-card">
+          <p class="hint" id="push-status">অবস্থা যাচাই হচ্ছে…</p>
+          <label class="field"><span>VAPID public key (Firebase Console থেকে)</span>
+            <input id="push-vapid" type="text" placeholder="B… দিয়ে শুরু হওয়া লম্বা key"></label>
+          <button class="btn btn-primary btn-big" type="button" id="push-vapid-save">VAPID key সেভ করুন</button>
+          <h4>📣 এখনই পুশ পাঠান</h4>
+          <label class="field"><span>শিরোনাম</span>
+            <input id="push-title" type="text" placeholder="যেমন: 🎉 নতুন আপডেট এসেছে!"></label>
+          <label class="field"><span>লেখা</span>
+            <textarea id="push-body" rows="3" placeholder="নোটিফিকেশনে যা দেখাবে…"></textarea></label>
+          <label class="field"><span>ক্লিক করলে যেখানে যাবে (লিংক)</span>
+            <input id="push-url" type="text" placeholder="/ অথবা https://…"></label>
+          <button class="btn btn-primary btn-big" type="button" id="push-send">🔔 সবার কাছে পুশ পাঠান</button>
+          <div class="muted">
+            <p><strong>একবারের সেটআপ (ফ্রি, বিলিং লাগবে না):</strong></p>
+            <ol>
+              <li>Firebase Console → Project settings → <strong>Cloud Messaging</strong> → Web configuration → <strong>Generate key pair</strong> — পাওয়া public key উপরের ঘরে বসিয়ে সেভ করুন। তাহলেই ইউজাররা 🔔 চেপে পুশ চালু করতে পারবে, টোকেন সেভ হবে।</li>
+              <li>এখান থেকে সরাসরি পাঠাতে: Firebase Console → Project settings → <strong>Service accounts</strong> → Generate new private key (JSON ফাইল নামবে)। সেই JSON পুরোটা Vercel → cartoon-studio-bangla → Settings → Environment Variables-এ <strong>FIREBASE_SERVICE_ACCOUNT</strong> নামে বসান, তারপর redeploy। JSON কারো সাথে শেয়ার করবেন না।</li>
+              <li>দ্বিতীয় ধাপ না করা পর্যন্ত এখান থেকে পাঠানো যাবে না — তখন Firebase Console → <strong>Messaging</strong> থেকে ম্যানুয়ালি পাঠানো যাবে। ঘোষণা প্রকাশের সময় "পুশ নোটিফিকেশনও পাঠান" চালু থাকলে ঘোষণার সাথেই পুশ যাবে (সেটআপ শেষ হলে)।</li>
+            </ol>
+          </div>
+        </form>
+      </div>
+      <div id="ann-list"></div>
+    </section>
+
+    <!-- আপডেট -->
+    <section id="tab-update" class="tab-page hidden">
+      <h2 class="page-title">ওয়েব আপডেট তথ্য</h2>
+      <form id="update-form" class="card form-card">
+        <p class="hint">এই তথ্য ওয়েবসাইটে আপডেট পপ-আপ হিসেবে দেখাবে — আপডেট বাটনে রিফ্রেশ হয়ে নতুন সংস্করণ আসবে, কোনো APK ডাউনলোড নেই।</p>
+        <label>নতুন ভার্সন
+          <input id="upd-version" type="text" placeholder="যেমন: 2.7">
+        </label>
+        <label>কী কী নতুন (প্রতি লাইনে একটি)
+          <textarea id="upd-notes" rows="6" placeholder="নতুন ফিচার এক&#10;বাগ ঠিক করা হয়েছে"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="upd-save" class="btn btn-primary">আপডেট তথ্য সেভ করুন</button>
+        </div>
+      </form>
+      <div class="card">
+        <div class="card-head"><h3>👑 প্রিমিয়াম মোড</h3></div>
+        <form data-dup="premium-form">
+          <label class="field"><span>প্রিমিয়াম মোড</span>
+            <select data-dup="prem-enabled">
+              <option value="off">বন্ধ — সবার জন্য সম্পূর্ণ ফ্রি</option>
+              <option value="on">চালু — ট্রায়াল শেষে সাবস্ক্রিপশন লাগবে</option>
+            </select></label>
+          <label class="field"><span>ফ্রি ট্রায়াল (দিন)</span>
+            <input data-dup="prem-trial" type="number" min="0" max="365" value="7"></label>
+          <label class="field"><span>মাসিক দাম (৳)</span>
+            <input data-dup="prem-monthly" type="number" min="0" value="199"></label>
+          <label class="field"><span>বার্ষিক দাম (৳)</span>
+            <input data-dup="prem-yearly" type="number" min="0" value="1499"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="prem-save-mode" data-prem-save="mode">প্রিমিয়াম মোড ও দাম সেভ করুন</button>
+          <label class="field"><span>বিকাশ নম্বর (Send Money)</span>
+            <input data-dup="prem-bkash" type="tel" placeholder="01XXXXXXXXX"></label>
+          <label class="field"><span>বিকাশ ক্যাশ আউট চার্জ (%) — সাধারণ এজেন্ট (অ্যাপ ও *247#), প্রতি হাজারে ৳১৮.৫০</span>
+            <input data-dup="prem-bkash-cashout" type="number" min="0" max="20" step="0.001" value="1.85"></label>
+          <div class="field"><span>বিকাশ লোগো (পেমেন্ট কোম্পানির ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-thumb" data-dup="prem-bkash-logo-img" alt="বিকাশ লোগো" hidden>
+              <input data-dup="prem-bkash-logo" type="text" placeholder="লোগোর ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে বিকাশ লোগো আপলোড করুন">📁<input data-dup="prem-bkash-logo-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <div class="field"><span>বিকাশ QR কোড (ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-qr" data-dup="prem-bkash-qr-img" alt="বিকাশ QR কোড" hidden>
+              <input data-dup="prem-bkash-qr" type="text" placeholder="QR কোড ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে বিকাশ QR কোড আপলোড করুন">📁<input data-dup="prem-bkash-qr-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <label class="field"><span>নগদ নম্বর (Send Money)</span>
+            <input data-dup="prem-nagad" type="tel" placeholder="01XXXXXXXXX"></label>
+          <label class="field"><span>নগদ অ্যাপ ক্যাশ আউট চার্জ (%) — প্রতি হাজারে ৳১২.৯৯ (ভ্যাটসহ)</span>
+            <input data-dup="prem-nagad-app-cashout" type="number" min="0" max="20" step="0.001" value="1.299"></label>
+          <label class="field"><span>নগদ USSD (*167#) ক্যাশ আউট চার্জ (%) — প্রতি হাজারে ৳১৫</span>
+            <input data-dup="prem-nagad-ussd-cashout" type="number" min="0" max="20" step="0.001" value="1.5"></label>
+          <div class="field"><span>নগদ লোগো (পেমেন্ট কোম্পানির ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-thumb" data-dup="prem-nagad-logo-img" alt="নগদ লোগো" hidden>
+              <input data-dup="prem-nagad-logo" type="text" placeholder="লোগোর ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে নগদ লোগো আপলোড করুন">📁<input data-dup="prem-nagad-logo-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <div class="field"><span>নগদ QR কোড (ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-qr" data-dup="prem-nagad-qr-img" alt="নগদ QR কোড" hidden>
+              <input data-dup="prem-nagad-qr" type="text" placeholder="QR কোড ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে নগদ QR কোড আপলোড করুন">📁<input data-dup="prem-nagad-qr-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <label class="field"><span>পেমেন্ট নির্দেশনা</span>
+            <textarea data-dup="prem-instructions" rows="4" placeholder="টাকা পাঠিয়ে TrxID জমা দিন, যাচাই করে প্রিমিয়াম চালু করা হবে।"></textarea></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="prem-save-payment" data-prem-save="payment">পেমেন্ট তথ্য সেভ করুন</button>
+          <label class="field"><span>অফারের শিরোনাম (সাবস্ক্রিপশন পৃষ্ঠায়)</span>
+            <input data-dup="prem-offer-title" type="text" placeholder="যেমন: ঈদ অফার"></label>
+          <label class="field"><span>অফারের বিবরণ</span>
+            <textarea data-dup="prem-offer-text" rows="3" placeholder="খালি রাখলে ট্রায়াল ও বার্ষিক সাশ্রয়ের হিসাব নিজে দেখাবে।"></textarea></label>
+          <label class="field"><span>প্রোমো কোড</span>
+            <input data-dup="prem-promo-code" type="text" placeholder="যেমন: EID2027"></label>
+          <label class="field"><span>প্রোমো ছাড় (%)</span>
+            <input data-dup="prem-promo-discount" type="number" min="0" max="90" value="0"></label>
+          <label class="field"><span>রেফার বোনাস (দিন, দুজনেই পাবে)</span>
+            <input data-dup="prem-referral-days" type="number" min="0" max="365" value="7"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="prem-save-offers" data-prem-save="offers">অফার, প্রোমো ও রেফার সেভ করুন</button>
+          <p class="muted">বন্ধ থাকলে ইউজাররা কিছুই দেখবে না, সব ফ্রি। চালু করলেই ট্রায়াল শেষ ইউজারদের রেন্ডারে সাবস্ক্রিপশন পর্দা আসবে। অফার/প্রোমো/রেফার সাবস্ক্রিপশন পৃষ্ঠায় (premium.html) দেখাবে; প্রোমো কোড বসালে পেমেন্টে ছাড় নিজে হিসাব হবে, রেফার কোডে পেমেন্ট অনুমোদন হলে দুজনেই বোনাস দিন পাবে। বিকাশ/নগদ নম্বর, লোগো ও QR কোড ইউজারকে শুধু প্যাকেজ কেনার ধাপেই দেখাবে (QR নম্বরের পাশে থাকবে, স্ক্যান করে পেমেন্ট করা যাবে); লোগো/QR ছবি 📁 দিয়ে আপলোড করলেই লাইভ বসে যাবে, লিংক (URL) বসালে \u201cপেমেন্ট তথ্য সেভ করুন\u201d চাপতে হবে; TrxID যাচাই করে অনুমোদন দিলেই প্যাকেজ অ্যাক্টিভ হবে।</p>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>🎉 প্যাকেজ পৃষ্ঠার প্রমোশন পোস্টার স্লাইডার</h3></div>
+        <form data-dup="promo-form">
+          <div class="muted dl-help">
+            <p><strong>কীভাবে প্রমোশন পোস্টার বসাবেন:</strong></p>
+            <ol>
+              <li>এই স্লাইডার প্যাকেজ পৃষ্ঠায় (premium.html) <strong>প্যাকেজের উপরে</strong> দেখাবে। স্লাইডারে কোনো বাটন থাকবে না — শুধু পোস্টারের ছবি <strong>অটোমেটিক স্লাইড</strong> হবে।</li>
+              <li><strong>পোস্টার যোগ:</strong> নিচের "➕ পোস্টার যোগ করুন" বাটনে চাপুন — সর্বোচ্চ <strong>১২টা</strong> পোস্টার রাখা যাবে।</li>
+              <li><strong>ছবি বসানো:</strong> প্রতিটা পোস্টারের 📁 বাটনে ফাইল ম্যানেজার থেকে ছবি আপলোড করুন, অথবা ছবির ঘরে ছবির লিংক (URL) বসান। আপলোড শেষ হলেই লাইভ বদলে যাবে।</li>
+              <li><strong>বিস্তারিত পৃষ্ঠা:</strong> প্রতিটা পোস্টারের শিরোনাম ও বিস্তারিত তথ্য লিখুন — ইউজার পোস্টারে ক্লিক করলে ওই তথ্যসহ প্রমোশন পৃষ্ঠা খুলবে। চাইলে বাটনের লেখা ও লিংকও বদলাতে পারবেন (খালি রাখলে "📦 প্যাকেজ দেখুন")।</li>
+              <li><strong>ক্রম/মুছে ফেলা:</strong> 🔼🔽 দিয়ে ক্রম বদলান, ❌ দিয়ে পোস্টার মুছুন। স্লাইডার লুকাতে চাইলে উপরে "লুকাবে" বেছে নিন।</li>
+              <li><strong>সেভ:</strong> লিংক/লেখা বদলালে শেষে "প্রমোশন স্লাইডার সেভ করুন" চাপুন — সঙ্গে সঙ্গে প্যাকেজ পৃষ্ঠায় লাইভ দেখাবে।</li>
+            </ol>
+          </div>
+          <label class="field"><span>স্লাইডার দেখাবে?</span>
+            <select data-dup="promo-show"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>অংশের শিরোনাম</span>
+            <input data-dup="promo-title" type="text" placeholder="🎉 প্রমোশন ও অফার"></label>
+          <div data-dup="promo-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="promo-add">➕ পোস্টার যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="submit" data-dup="promo-save">প্রমোশন স্লাইডার সেভ করুন</button>
+          <p class="muted">সেভ করলেই প্যাকেজ পৃষ্ঠায় (premium.html) প্যাকেজের উপরে লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>🏠 ল্যান্ডিং পেজ</h3></div>
+        <form data-dup="landing-form">
+          <label class="field"><span>অ্যানিমেশন</span>
+            <select data-dup="lp-animations">
+              <option value="on">চালু — মোশন গ্রাফিক্স ও অ্যানিমেশন</option>
+              <option value="off">বন্ধ — স্থির পেজ</option>
+            </select></label>
+          <label class="field"><span>হিরো শিরোনাম</span>
+            <input data-dup="lp-hero-title" type="text"></label>
+          <label class="field"><span>হিরো উপশিরোনাম</span>
+            <textarea data-dup="lp-hero-subtitle" rows="4"></textarea></label>
+          <label class="field"><span>স্টুডিও বাটনের লেখা</span>
+            <input data-dup="lp-hero-button" type="text"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-hero" data-lp-save="hero">হিরো ও অ্যানিমেশন সেভ করুন</button>
+          <div class="field guide-video-field"><span>গাইড ভিডিও লিংক (YouTube বা MP4)</span>
+            <div class="guide-video-link-row">
+              <input data-dup="lp-guide-video" type="text" placeholder="https://youtube.com/watch?v=...">
+              <label class="btn btn-ghost lp-file-btn guide-video-upload-btn">📁 ফাইল ম্যানেজার থেকে ভিডিও আপলোড করুন
+                <input data-dup="lp-guide-video-file" type="file" accept="video/mp4,video/webm,video/*" hidden></label>
+            </div>
+            <span class="lp-upload-status" data-dup="lp-guide-video-status"></span>
+            <p class="muted">MP4/WebM ভিডিও, সর্বোচ্চ ২০ MB। আপলোড শেষ হলেই গাইড পৃষ্ঠায় লাইভ বদলে যাবে। এর চেয়ে বড় ভিডিও হলে লিংকের ঘরে YouTube লিংক বসান।</p>
+          </div>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-guide" data-lp-save="guide">গাইড ভিডিও সেভ করুন</button>
+          <label class="field"><span>নোটিশ বোর্ডের লেখা</span>
+            <textarea data-dup="lp-notice-text" rows="4"></textarea></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-notice" data-lp-save="notice">নোটিশ বোর্ড সেভ করুন</button>
+          <label class="field"><span>ওয়েব অ্যাপ অংশের শিরোনাম</span>
+            <input data-dup="lp-app-title" type="text"></label>
+          <label class="field"><span>ওয়েব অ্যাপ অংশের লেখা</span>
+            <textarea data-dup="lp-app-text" rows="3"></textarea></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-app" data-lp-save="app">ওয়েব অ্যাপ অংশ সেভ করুন</button>
+          <h4>🖼️ স্লাইডার ছবি</h4>
+          <div data-dup="lp-slider-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-slider-add">➕ ছবি যোগ করুন</button>
+          <p class="muted">প্রতিটা ছবির পাশের 📁 বাটনে ফাইল ম্যানেজার থেকে ছবি আপলোড করা যাবে — ছবি নিজে সংকুচিত হয়ে আপলোড হবে, শেষ হলেই ল্যান্ডিং পেজে লাইভ বদলে যাবে।</p>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-slider" data-lp-save="slider">স্লাইডার ছবি সেভ করুন</button>
+          <h4>🎬 ডেমো কার্টুন ভিডিও (স্লাইডারের নিচে অটো স্ক্রল)</h4>
+          <label class="field"><span>অংশের শিরোনাম</span>
+            <input data-dup="lp-demos-title" type="text" placeholder="🎬 ডেমো কার্টুন ভিডিও"></label>
+          <div data-dup="lp-demos-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-demos-add">➕ ডেমো ভিডিও যোগ করুন</button>
+          <p class="muted">প্রতিটা ডেমোতে শিরোনাম দিন, 🖼️ দিয়ে থাম্বনেইল ছবি আর 🎬 দিয়ে ভিডিও আপলোড করুন (ভিডিও সর্বোচ্চ ২০ MB), অথবা YouTube/MP4 লিংক বসান। আপলোড শেষ হলেই ল্যান্ডিং পেজে লাইভ বদলে যাবে; কার্ডে ক্লিক করলে নতুন পৃষ্ঠায় ভিডিও প্লে হবে।</p>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-demos" data-lp-save="demos">ডেমো কার্টুন ভিডিও সেভ করুন</button>
+          <h4>✨ ফিচার কার্ড</h4>
+          <div data-dup="lp-features-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-features-add">➕ কার্ড যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-features" data-lp-save="features">ফিচার কার্ড সেভ করুন</button>
+          <h4>🪜 ধাপসমূহ</h4>
+          <div data-dup="lp-steps-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-steps-add">➕ ধাপ যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-steps" data-lp-save="steps">ধাপসমূহ সেভ করুন</button>
+          <h4>👁️ অংশ অন/অফ</h4>
+          <label class="field"><span>স্লাইডার</span><select data-dup="lp-show-slider"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ডেমো কার্টুন ভিডিও</span><select data-dup="lp-show-demos"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>নোটিশ বোর্ড</span><select data-dup="lp-show-notice"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ফিচার কার্ড</span><select data-dup="lp-show-features"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>সংখ্যা (পরিসংখ্যান)</span><select data-dup="lp-show-stats"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ধাপসমূহ</span><select data-dup="lp-show-steps"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ওয়েব অ্যাপ অংশ</span><select data-dup="lp-show-app"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-toggles" data-lp-save="toggles">অংশ অন/অফ সেভ করুন</button>
+          <p class="muted">প্রতিটা ফাংশনের নিজস্ব সেভ বাটন আছে — যেটা সেভ করবেন শুধু সেটাই ল্যান্ডিং পেজে লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>🦶 ফুটার সেটিংস</h3></div>
+        <form data-dup="footer-form">
+          <div class="ft-layout-tabs" role="tablist" aria-label="ফুটার লেআউট">
+            <button class="btn ft-layout-btn on" type="button" data-ft-layout="mobile">📱 মোবাইল লেআউট</button>
+                      </div>
+          <p class="muted">শুধুমাত্র মোবাইল ফুটারের তথ্য সেট করা যাবে — ডেস্কটপে কোনো ফুটার নেই।</p>
+          <label class="field"><span>ওয়েবসাইটের নাম</span>
+            <input data-dup="ft-site-name" type="text"></label>
+          <label class="field"><span>ডেভেলপার লেবেল (ইংরেজি)</span>
+            <input data-dup="ft-developer-label" type="text"></label>
+          <label class="field"><span>ডেভেলপার নাম</span>
+            <input data-dup="ft-name" type="text"></label>
+          <label class="field"><span>স্লোগান (ডেস্কটপ ফুটারে, নতুন লাইনে Enter)</span>
+            <textarea data-dup="ft-slogan" rows="2"></textarea></label>
+          <label class="field"><span>মোবাইল / WhatsApp নম্বর</span>
+            <input data-dup="ft-mobile" type="tel" placeholder="+8801XXXXXXXXX"></label>
+          <label class="field"><span>সাপোর্ট ইমেইল</span>
+            <input data-dup="ft-email" type="email" placeholder="name@example.com"></label>
+          <label class="field"><span>Facebook লিংক</span>
+            <input data-dup="ft-facebook" type="text" placeholder="facebook.com/username"></label>
+          <label class="field"><span>Social লেবেল</span>
+            <input data-dup="ft-social-label" type="text"></label>
+          <label class="field"><span>Social লিংক</span>
+            <input data-dup="ft-social-link" type="text" placeholder="https://example.com"></label>
+          <label class="field"><span>Hosting লেবেল</span>
+            <input data-dup="ft-hosting-label" type="text"></label>
+          <label class="field"><span>Hosting লিংক</span>
+            <input data-dup="ft-hosting-link" type="text" placeholder="https://example.com"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="ft-save-info" data-ft-save="info">ফুটারের তথ্য সেভ করুন</button>
+          <h4>👁️ লিংক অন/অফ</h4>
+          <label class="field"><span>মোবাইল / WhatsApp</span><select data-dup="ft-show-mobile"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ইমেইল</span><select data-dup="ft-show-email"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>Facebook</span><select data-dup="ft-show-facebook"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>Social লিংক</span><select data-dup="ft-show-social"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>Hosting লিংক</span><select data-dup="ft-show-hosting"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="ft-save-toggles" data-ft-save="toggles">লিংক অন/অফ সেভ করুন</button>
+          <p class="muted">প্রতিটা ফাংশনের নিজস্ব সেভ বাটন আছে — যেটা সেভ করবেন শুধু সেটাই সব পৃষ্ঠার ফুটারে লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>📥 ডাউনলোড পৃষ্ঠার ছবি/ভিডিও</h3></div>
+        <form data-dup="download-form">
+          <div class="muted dl-help">
+            <p><strong>কীভাবে ছবি/ভিডিও বসাবেন:</strong></p>
+            <ol>
+              <li><strong>স্লট যোগ:</strong> নিচের "➕ স্লট যোগ করুন" বাটনে চাপুন — সর্বোচ্চ <strong>১২টা</strong> স্লট রাখা যাবে।</li>
+              <li><strong>ছবি/ভিডিও আপলোড:</strong> প্রতিটা স্লটের 📁 বাটনে চাপ দিয়ে ফাইল ম্যানেজার থেকে ছবি অথবা ভিডিও বাছুন (ভিডিও সর্বোচ্চ <strong>২০ MB</strong>)। আপলোড শেষ হলেই ডাউনলোড পৃষ্ঠায় লাইভ বদলে যাবে।</li>
+              <li><strong>লিংক বসানো:</strong> চাইলে আপলোড না করে স্লটের ঘরে ছবি, ভিডিও অথবা YouTube লিংক (URL) বসাতে পারবেন।</li>
+              <li><strong>ক্রম বদল:</strong> 🔼🔽 বাটন দিয়ে স্লট উপরে-নিচে সরান।</li>
+              <li><strong>মুছে ফেলা:</strong> ❌ বাটন দিয়ে অপ্রয়োজনীয় স্লট মুছে ফেলুন।</li>
+              <li><strong>সেভ:</strong> লিংক বসালে, স্লট যোগ/মুছলে বা ক্রম বদলালে শেষে "ছবি/ভিডিও সেভ করুন" বাটনে চাপুন — সঙ্গে সঙ্গে ডাউনলোড পৃষ্ঠায় লাইভ দেখাবে।</li>
+            </ol>
+          </div>
+          <div data-dup="dl-shots-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="dl-shots-add">➕ স্লট যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="submit" data-dup="dl-save">ছবি/ভিডিও সেভ করুন</button>
+          <p class="muted">সেভ করলেই ডাউনলোড পৃষ্ঠায় (download.html) লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>💳 পেমেন্ট যাচাই (TrxID)</h3></div><p class="muted">ইউজার প্যাকেজ কেনার ধাপে পেমেন্ট নম্বর দেখে টাকা পাঠিয়ে TrxID জমা দিলে অনুরোধ এখানে আসবে। বিকাশ/নগদ অ্যাপে TrxID, টাকার পরিমাণ ও পাঠানো নম্বর মিলিয়ে যাচাই করার পরই "TrxID যাচাই করে অ্যাক্টিভ করুন" চাপুন — তার আগে প্যাকেজ অ্যাক্টিভ হবে না। একই TrxID দিয়ে দ্বিতীয়বার অ্যাক্টিভ করা যাবে না।</p>
+        <div data-dup="payment-list"><p class="muted">লোড হচ্ছে…</p></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>অ্যাডমিনগণ</h3></div>
+        <div data-dup="admin-list"><p class="muted">তালিকা লোড হচ্ছে…</p></div>
+        <form data-dup="admin-add-form" class="hidden">
+          <label class="field"><span>নতুন অ্যাডমিনের Gmail</span>
+            <input data-dup="admin-add-email" type="email" placeholder="name@gmail.com" required></label>
+          <button class="btn btn-primary btn-big" type="submit">অ্যাডমিন যোগ করুন</button>
+          <p class="muted">যোগ করার পর ওই Gmail দিয়ে অ্যাডমিন অ্যাপে লগইন করলেই তিনি অ্যাডমিন হবেন। মূল অ্যাডমিনকে সরানো যাবে না।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>ওয়েবসাইটের অবস্থা</h3></div>
+        <div id="update-site-status" class="site-status"></div>
+      </div>
+    </section>
+
+    <!-- সেটিংস -->
+    <section id="tab-settings" class="tab-page hidden">
+      <h2 class="page-title">সেটিংস</h2>
+      <div class="card account-card">
+        <img id="admin-avatar" class="avatar-lg" src="icon-512.png" alt="">
+        <div>
+          <strong id="admin-name">অ্যাডমিন</strong>
+          <span id="admin-email" class="muted"></span>
+          <span class="badge badge-active">অ্যাডমিন</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>👑 প্রিমিয়াম মোড</h3></div>
+        <form data-dup="premium-form">
+          <label class="field"><span>প্রিমিয়াম মোড</span>
+            <select data-dup="prem-enabled">
+              <option value="off">বন্ধ — সবার জন্য সম্পূর্ণ ফ্রি</option>
+              <option value="on">চালু — ট্রায়াল শেষে সাবস্ক্রিপশন লাগবে</option>
+            </select></label>
+          <label class="field"><span>ফ্রি ট্রায়াল (দিন)</span>
+            <input data-dup="prem-trial" type="number" min="0" max="365" value="7"></label>
+          <label class="field"><span>মাসিক দাম (৳)</span>
+            <input data-dup="prem-monthly" type="number" min="0" value="199"></label>
+          <label class="field"><span>বার্ষিক দাম (৳)</span>
+            <input data-dup="prem-yearly" type="number" min="0" value="1499"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="prem-save-mode" data-prem-save="mode">প্রিমিয়াম মোড ও দাম সেভ করুন</button>
+          <label class="field"><span>বিকাশ নম্বর (Send Money)</span>
+            <input data-dup="prem-bkash" type="tel" placeholder="01XXXXXXXXX"></label>
+          <label class="field"><span>বিকাশ ক্যাশ আউট চার্জ (%) — সাধারণ এজেন্ট (অ্যাপ ও *247#), প্রতি হাজারে ৳১৮.৫০</span>
+            <input data-dup="prem-bkash-cashout" type="number" min="0" max="20" step="0.001" value="1.85"></label>
+          <div class="field"><span>বিকাশ লোগো (পেমেন্ট কোম্পানির ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-thumb" data-dup="prem-bkash-logo-img" alt="বিকাশ লোগো" hidden>
+              <input data-dup="prem-bkash-logo" type="text" placeholder="লোগোর ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে বিকাশ লোগো আপলোড করুন">📁<input data-dup="prem-bkash-logo-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <div class="field"><span>বিকাশ QR কোড (ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-qr" data-dup="prem-bkash-qr-img" alt="বিকাশ QR কোড" hidden>
+              <input data-dup="prem-bkash-qr" type="text" placeholder="QR কোড ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে বিকাশ QR কোড আপলোড করুন">📁<input data-dup="prem-bkash-qr-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <label class="field"><span>নগদ নম্বর (Send Money)</span>
+            <input data-dup="prem-nagad" type="tel" placeholder="01XXXXXXXXX"></label>
+          <label class="field"><span>নগদ অ্যাপ ক্যাশ আউট চার্জ (%) — প্রতি হাজারে ৳১২.৯৯ (ভ্যাটসহ)</span>
+            <input data-dup="prem-nagad-app-cashout" type="number" min="0" max="20" step="0.001" value="1.299"></label>
+          <label class="field"><span>নগদ USSD (*167#) ক্যাশ আউট চার্জ (%) — প্রতি হাজারে ৳১৫</span>
+            <input data-dup="prem-nagad-ussd-cashout" type="number" min="0" max="20" step="0.001" value="1.5"></label>
+          <div class="field"><span>নগদ লোগো (পেমেন্ট কোম্পানির ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-thumb" data-dup="prem-nagad-logo-img" alt="নগদ লোগো" hidden>
+              <input data-dup="prem-nagad-logo" type="text" placeholder="লোগোর ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে নগদ লোগো আপলোড করুন">📁<input data-dup="prem-nagad-logo-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <div class="field"><span>নগদ QR কোড (ছবি)</span>
+            <div class="lp-edit-row" style="margin:0">
+              <img class="lp-thumb prem-pay-qr" data-dup="prem-nagad-qr-img" alt="নগদ QR কোড" hidden>
+              <input data-dup="prem-nagad-qr" type="text" placeholder="QR কোড ছবির লিংক (URL) অথবা 📁 দিয়ে আপলোড করুন">
+              <label class="lp-file-btn" title="ফাইল ম্যানেজার থেকে নগদ QR কোড আপলোড করুন">📁<input data-dup="prem-nagad-qr-file" type="file" accept="image/*" hidden></label>
+            </div></div>
+          <label class="field"><span>পেমেন্ট নির্দেশনা</span>
+            <textarea data-dup="prem-instructions" rows="4" placeholder="টাকা পাঠিয়ে TrxID জমা দিন, যাচাই করে প্রিমিয়াম চালু করা হবে।"></textarea></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="prem-save-payment" data-prem-save="payment">পেমেন্ট তথ্য সেভ করুন</button>
+          <label class="field"><span>অফারের শিরোনাম (সাবস্ক্রিপশন পৃষ্ঠায়)</span>
+            <input data-dup="prem-offer-title" type="text" placeholder="যেমন: ঈদ অফার"></label>
+          <label class="field"><span>অফারের বিবরণ</span>
+            <textarea data-dup="prem-offer-text" rows="3" placeholder="খালি রাখলে ট্রায়াল ও বার্ষিক সাশ্রয়ের হিসাব নিজে দেখাবে।"></textarea></label>
+          <label class="field"><span>প্রোমো কোড</span>
+            <input data-dup="prem-promo-code" type="text" placeholder="যেমন: EID2027"></label>
+          <label class="field"><span>প্রোমো ছাড় (%)</span>
+            <input data-dup="prem-promo-discount" type="number" min="0" max="90" value="0"></label>
+          <label class="field"><span>রেফার বোনাস (দিন, দুজনেই পাবে)</span>
+            <input data-dup="prem-referral-days" type="number" min="0" max="365" value="7"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="prem-save-offers" data-prem-save="offers">অফার, প্রোমো ও রেফার সেভ করুন</button>
+          <p class="muted">বন্ধ থাকলে ইউজাররা কিছুই দেখবে না, সব ফ্রি। চালু করলেই ট্রায়াল শেষ ইউজারদের রেন্ডারে সাবস্ক্রিপশন পর্দা আসবে। অফার/প্রোমো/রেফার সাবস্ক্রিপশন পৃষ্ঠায় (premium.html) দেখাবে; প্রোমো কোড বসালে পেমেন্টে ছাড় নিজে হিসাব হবে, রেফার কোডে পেমেন্ট অনুমোদন হলে দুজনেই বোনাস দিন পাবে। বিকাশ/নগদ নম্বর, লোগো ও QR কোড ইউজারকে শুধু প্যাকেজ কেনার ধাপেই দেখাবে (QR নম্বরের পাশে থাকবে, স্ক্যান করে পেমেন্ট করা যাবে); লোগো/QR ছবি 📁 দিয়ে আপলোড করলেই লাইভ বসে যাবে, লিংক (URL) বসালে \u201cপেমেন্ট তথ্য সেভ করুন\u201d চাপতে হবে; TrxID যাচাই করে অনুমোদন দিলেই প্যাকেজ অ্যাক্টিভ হবে।</p>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>🎉 প্যাকেজ পৃষ্ঠার প্রমোশন পোস্টার স্লাইডার</h3></div>
+        <form data-dup="promo-form">
+          <div class="muted dl-help">
+            <p><strong>কীভাবে প্রমোশন পোস্টার বসাবেন:</strong></p>
+            <ol>
+              <li>এই স্লাইডার প্যাকেজ পৃষ্ঠায় (premium.html) <strong>প্যাকেজের উপরে</strong> দেখাবে। স্লাইডারে কোনো বাটন থাকবে না — শুধু পোস্টারের ছবি <strong>অটোমেটিক স্লাইড</strong> হবে।</li>
+              <li><strong>পোস্টার যোগ:</strong> নিচের "➕ পোস্টার যোগ করুন" বাটনে চাপুন — সর্বোচ্চ <strong>১২টা</strong> পোস্টার রাখা যাবে।</li>
+              <li><strong>ছবি বসানো:</strong> প্রতিটা পোস্টারের 📁 বাটনে ফাইল ম্যানেজার থেকে ছবি আপলোড করুন, অথবা ছবির ঘরে ছবির লিংক (URL) বসান। আপলোড শেষ হলেই লাইভ বদলে যাবে।</li>
+              <li><strong>বিস্তারিত পৃষ্ঠা:</strong> প্রতিটা পোস্টারের শিরোনাম ও বিস্তারিত তথ্য লিখুন — ইউজার পোস্টারে ক্লিক করলে ওই তথ্যসহ প্রমোশন পৃষ্ঠা খুলবে। চাইলে বাটনের লেখা ও লিংকও বদলাতে পারবেন (খালি রাখলে "📦 প্যাকেজ দেখুন")।</li>
+              <li><strong>ক্রম/মুছে ফেলা:</strong> 🔼🔽 দিয়ে ক্রম বদলান, ❌ দিয়ে পোস্টার মুছুন। স্লাইডার লুকাতে চাইলে উপরে "লুকাবে" বেছে নিন।</li>
+              <li><strong>সেভ:</strong> লিংক/লেখা বদলালে শেষে "প্রমোশন স্লাইডার সেভ করুন" চাপুন — সঙ্গে সঙ্গে প্যাকেজ পৃষ্ঠায় লাইভ দেখাবে।</li>
+            </ol>
+          </div>
+          <label class="field"><span>স্লাইডার দেখাবে?</span>
+            <select data-dup="promo-show"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>অংশের শিরোনাম</span>
+            <input data-dup="promo-title" type="text" placeholder="🎉 প্রমোশন ও অফার"></label>
+          <div data-dup="promo-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="promo-add">➕ পোস্টার যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="submit" data-dup="promo-save">প্রমোশন স্লাইডার সেভ করুন</button>
+          <p class="muted">সেভ করলেই প্যাকেজ পৃষ্ঠায় (premium.html) প্যাকেজের উপরে লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>🏠 ল্যান্ডিং পেজ</h3></div>
+        <form data-dup="landing-form">
+          <label class="field"><span>অ্যানিমেশন</span>
+            <select data-dup="lp-animations">
+              <option value="on">চালু — মোশন গ্রাফিক্স ও অ্যানিমেশন</option>
+              <option value="off">বন্ধ — স্থির পেজ</option>
+            </select></label>
+          <label class="field"><span>হিরো শিরোনাম</span>
+            <input data-dup="lp-hero-title" type="text"></label>
+          <label class="field"><span>হিরো উপশিরোনাম</span>
+            <textarea data-dup="lp-hero-subtitle" rows="4"></textarea></label>
+          <label class="field"><span>স্টুডিও বাটনের লেখা</span>
+            <input data-dup="lp-hero-button" type="text"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-hero" data-lp-save="hero">হিরো ও অ্যানিমেশন সেভ করুন</button>
+          <div class="field guide-video-field"><span>গাইড ভিডিও লিংক (YouTube বা MP4)</span>
+            <div class="guide-video-link-row">
+              <input data-dup="lp-guide-video" type="text" placeholder="https://youtube.com/watch?v=...">
+              <label class="btn btn-ghost lp-file-btn guide-video-upload-btn">📁 ফাইল ম্যানেজার থেকে ভিডিও আপলোড করুন
+                <input data-dup="lp-guide-video-file" type="file" accept="video/mp4,video/webm,video/*" hidden></label>
+            </div>
+            <span class="lp-upload-status" data-dup="lp-guide-video-status"></span>
+            <p class="muted">MP4/WebM ভিডিও, সর্বোচ্চ ২০ MB। আপলোড শেষ হলেই গাইড পৃষ্ঠায় লাইভ বদলে যাবে। এর চেয়ে বড় ভিডিও হলে লিংকের ঘরে YouTube লিংক বসান।</p>
+          </div>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-guide" data-lp-save="guide">গাইড ভিডিও সেভ করুন</button>
+          <label class="field"><span>নোটিশ বোর্ডের লেখা</span>
+            <textarea data-dup="lp-notice-text" rows="4"></textarea></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-notice" data-lp-save="notice">নোটিশ বোর্ড সেভ করুন</button>
+          <label class="field"><span>ওয়েব অ্যাপ অংশের শিরোনাম</span>
+            <input data-dup="lp-app-title" type="text"></label>
+          <label class="field"><span>ওয়েব অ্যাপ অংশের লেখা</span>
+            <textarea data-dup="lp-app-text" rows="3"></textarea></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-app" data-lp-save="app">ওয়েব অ্যাপ অংশ সেভ করুন</button>
+          <h4>🖼️ স্লাইডার ছবি</h4>
+          <div data-dup="lp-slider-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-slider-add">➕ ছবি যোগ করুন</button>
+          <p class="muted">প্রতিটা ছবির পাশের 📁 বাটনে ফাইল ম্যানেজার থেকে ছবি আপলোড করা যাবে — ছবি নিজে সংকুচিত হয়ে আপলোড হবে, শেষ হলেই ল্যান্ডিং পেজে লাইভ বদলে যাবে।</p>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-slider" data-lp-save="slider">স্লাইডার ছবি সেভ করুন</button>
+          <h4>🎬 ডেমো কার্টুন ভিডিও (স্লাইডারের নিচে অটো স্ক্রল)</h4>
+          <label class="field"><span>অংশের শিরোনাম</span>
+            <input data-dup="lp-demos-title" type="text" placeholder="🎬 ডেমো কার্টুন ভিডিও"></label>
+          <div data-dup="lp-demos-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-demos-add">➕ ডেমো ভিডিও যোগ করুন</button>
+          <p class="muted">প্রতিটা ডেমোতে শিরোনাম দিন, 🖼️ দিয়ে থাম্বনেইল ছবি আর 🎬 দিয়ে ভিডিও আপলোড করুন (ভিডিও সর্বোচ্চ ২০ MB), অথবা YouTube/MP4 লিংক বসান। আপলোড শেষ হলেই ল্যান্ডিং পেজে লাইভ বদলে যাবে; কার্ডে ক্লিক করলে নতুন পৃষ্ঠায় ভিডিও প্লে হবে।</p>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-demos" data-lp-save="demos">ডেমো কার্টুন ভিডিও সেভ করুন</button>
+          <h4>✨ ফিচার কার্ড</h4>
+          <div data-dup="lp-features-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-features-add">➕ কার্ড যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-features" data-lp-save="features">ফিচার কার্ড সেভ করুন</button>
+          <h4>🪜 ধাপসমূহ</h4>
+          <div data-dup="lp-steps-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="lp-steps-add">➕ ধাপ যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-steps" data-lp-save="steps">ধাপসমূহ সেভ করুন</button>
+          <h4>👁️ অংশ অন/অফ</h4>
+          <label class="field"><span>স্লাইডার</span><select data-dup="lp-show-slider"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ডেমো কার্টুন ভিডিও</span><select data-dup="lp-show-demos"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>নোটিশ বোর্ড</span><select data-dup="lp-show-notice"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ফিচার কার্ড</span><select data-dup="lp-show-features"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>সংখ্যা (পরিসংখ্যান)</span><select data-dup="lp-show-stats"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ধাপসমূহ</span><select data-dup="lp-show-steps"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ওয়েব অ্যাপ অংশ</span><select data-dup="lp-show-app"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="lp-save-toggles" data-lp-save="toggles">অংশ অন/অফ সেভ করুন</button>
+          <p class="muted">প্রতিটা ফাংশনের নিজস্ব সেভ বাটন আছে — যেটা সেভ করবেন শুধু সেটাই ল্যান্ডিং পেজে লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>🦶 ফুটার সেটিংস</h3></div>
+        <form data-dup="footer-form">
+          <div class="ft-layout-tabs" role="tablist" aria-label="ফুটার লেআউট">
+            <button class="btn ft-layout-btn on" type="button" data-ft-layout="mobile">📱 মোবাইল লেআউট</button>
+                      </div>
+          <p class="muted">শুধুমাত্র মোবাইল ফুটারের তথ্য সেট করা যাবে — ডেস্কটপে কোনো ফুটার নেই।</p>
+          <label class="field"><span>ওয়েবসাইটের নাম</span>
+            <input data-dup="ft-site-name" type="text"></label>
+          <label class="field"><span>ডেভেলপার লেবেল (ইংরেজি)</span>
+            <input data-dup="ft-developer-label" type="text"></label>
+          <label class="field"><span>ডেভেলপার নাম</span>
+            <input data-dup="ft-name" type="text"></label>
+          <label class="field"><span>স্লোগান (ডেস্কটপ ফুটারে, নতুন লাইনে Enter)</span>
+            <textarea data-dup="ft-slogan" rows="2"></textarea></label>
+          <label class="field"><span>মোবাইল / WhatsApp নম্বর</span>
+            <input data-dup="ft-mobile" type="tel" placeholder="+8801XXXXXXXXX"></label>
+          <label class="field"><span>সাপোর্ট ইমেইল</span>
+            <input data-dup="ft-email" type="email" placeholder="name@example.com"></label>
+          <label class="field"><span>Facebook লিংক</span>
+            <input data-dup="ft-facebook" type="text" placeholder="facebook.com/username"></label>
+          <label class="field"><span>Social লেবেল</span>
+            <input data-dup="ft-social-label" type="text"></label>
+          <label class="field"><span>Social লিংক</span>
+            <input data-dup="ft-social-link" type="text" placeholder="https://example.com"></label>
+          <label class="field"><span>Hosting লেবেল</span>
+            <input data-dup="ft-hosting-label" type="text"></label>
+          <label class="field"><span>Hosting লিংক</span>
+            <input data-dup="ft-hosting-link" type="text" placeholder="https://example.com"></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="ft-save-info" data-ft-save="info">ফুটারের তথ্য সেভ করুন</button>
+          <h4>👁️ লিংক অন/অফ</h4>
+          <label class="field"><span>মোবাইল / WhatsApp</span><select data-dup="ft-show-mobile"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>ইমেইল</span><select data-dup="ft-show-email"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>Facebook</span><select data-dup="ft-show-facebook"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>Social লিংক</span><select data-dup="ft-show-social"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <label class="field"><span>Hosting লিংক</span><select data-dup="ft-show-hosting"><option value="on">দেখাবে</option><option value="off">লুকাবে</option></select></label>
+          <button class="btn btn-primary btn-big" type="button" data-dup="ft-save-toggles" data-ft-save="toggles">লিংক অন/অফ সেভ করুন</button>
+          <p class="muted">প্রতিটা ফাংশনের নিজস্ব সেভ বাটন আছে — যেটা সেভ করবেন শুধু সেটাই সব পৃষ্ঠার ফুটারে লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>📥 ডাউনলোড পৃষ্ঠার ছবি/ভিডিও</h3></div>
+        <form data-dup="download-form">
+          <div class="muted dl-help">
+            <p><strong>কীভাবে ছবি/ভিডিও বসাবেন:</strong></p>
+            <ol>
+              <li><strong>স্লট যোগ:</strong> নিচের "➕ স্লট যোগ করুন" বাটনে চাপুন — সর্বোচ্চ <strong>১২টা</strong> স্লট রাখা যাবে।</li>
+              <li><strong>ছবি/ভিডিও আপলোড:</strong> প্রতিটা স্লটের 📁 বাটনে চাপ দিয়ে ফাইল ম্যানেজার থেকে ছবি অথবা ভিডিও বাছুন (ভিডিও সর্বোচ্চ <strong>২০ MB</strong>)। আপলোড শেষ হলেই ডাউনলোড পৃষ্ঠায় লাইভ বদলে যাবে।</li>
+              <li><strong>লিংক বসানো:</strong> চাইলে আপলোড না করে স্লটের ঘরে ছবি, ভিডিও অথবা YouTube লিংক (URL) বসাতে পারবেন।</li>
+              <li><strong>ক্রম বদল:</strong> 🔼🔽 বাটন দিয়ে স্লট উপরে-নিচে সরান।</li>
+              <li><strong>মুছে ফেলা:</strong> ❌ বাটন দিয়ে অপ্রয়োজনীয় স্লট মুছে ফেলুন।</li>
+              <li><strong>সেভ:</strong> লিংক বসালে, স্লট যোগ/মুছলে বা ক্রম বদলালে শেষে "ছবি/ভিডিও সেভ করুন" বাটনে চাপুন — সঙ্গে সঙ্গে ডাউনলোড পৃষ্ঠায় লাইভ দেখাবে।</li>
+            </ol>
+          </div>
+          <div data-dup="dl-shots-list"></div>
+          <button class="btn btn-ghost" type="button" data-dup="dl-shots-add">➕ স্লট যোগ করুন</button>
+          <button class="btn btn-primary btn-big" type="submit" data-dup="dl-save">ছবি/ভিডিও সেভ করুন</button>
+          <p class="muted">সেভ করলেই ডাউনলোড পৃষ্ঠায় (download.html) লাইভ বদলে যাবে।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>💳 পেমেন্ট যাচাই (TrxID)</h3></div><p class="muted">ইউজার প্যাকেজ কেনার ধাপে পেমেন্ট নম্বর দেখে টাকা পাঠিয়ে TrxID জমা দিলে অনুরোধ এখানে আসবে। বিকাশ/নগদ অ্যাপে TrxID, টাকার পরিমাণ ও পাঠানো নম্বর মিলিয়ে যাচাই করার পরই "TrxID যাচাই করে অ্যাক্টিভ করুন" চাপুন — তার আগে প্যাকেজ অ্যাক্টিভ হবে না। একই TrxID দিয়ে দ্বিতীয়বার অ্যাক্টিভ করা যাবে না।</p>
+        <div data-dup="payment-list"><p class="muted">লোড হচ্ছে…</p></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>অ্যাডমিনগণ</h3></div>
+        <div data-dup="admin-list"><p class="muted">তালিকা লোড হচ্ছে…</p></div>
+        <form data-dup="admin-add-form" class="hidden">
+          <label class="field"><span>নতুন অ্যাডমিনের Gmail</span>
+            <input data-dup="admin-add-email" type="email" placeholder="name@gmail.com" required></label>
+          <button class="btn btn-primary btn-big" type="submit">অ্যাডমিন যোগ করুন</button>
+          <p class="muted">যোগ করার পর ওই Gmail দিয়ে অ্যাডমিন অ্যাপে লগইন করলেই তিনি অ্যাডমিন হবেন। মূল অ্যাডমিনকে সরানো যাবে না।</p>
+        </form>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>ওয়েবসাইটের অবস্থা</h3></div>
+        <div id="settings-site-status" class="site-status"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>অ্যাপ সম্পর্কে</h3></div>
+        <p class="muted">CR Bangla Admin · ভার্সন <span id="admin-version">…</span><br>
+        Cartoon Studio Bangla-এর অ্যাডমিন প্যানেল।</p>
+      </div>
+      <button id="btn-logout" class="btn btn-danger btn-big">লগআউট করুন</button>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-tab="dashboard" class="tab active">
+      <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+      <span>ড্যাশবোর্ড</span>
+    </button>
+    <button data-tab="users" class="tab">
+      <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+      <span>ইউজার</span>
+    </button>
+    <button data-tab="announcements" class="tab">
+      <svg viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.66 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h3v-4h2.5l5.5 3.29V5.71L10.5 9H4z"/></svg>
+      <span>ঘোষণা</span>
+    </button>
+    <button data-tab="update" class="tab">
+      <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" opacity="0"/><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+      <span>আপডেট</span>
+    </button>
+    <button data-tab="settings" class="tab">
+      <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.64l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.64l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.64l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.64l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z"/></svg>
+      <span>সেটিংস</span>
+    </button>
+  </nav>
+</div>
+
+<footer class="dev-footer">
+  <div class="dev-wrap">
+    <div class="dev-icon"><img src="icon-512.png" alt="Cartoon Studio Bangla" width="512" height="512"></div>
+    <div class="dev-info">
+      <div class="dev-title">Cartoon Studio Bangla</div>
+      <div>Developer: <b>Md Ashik Ahmed</b></div>
+      <div>Mobile<span class="dev-long"> number</span>: <a href="tel:+8801303216921">+8801303216921</a> (<a href="https://wa.me/8801303216921" target="_blank" rel="noopener">WhatsApp</a>)</div>
+      <div><span class="dev-long">Support </span>Email: <a href="mailto:cartoonstudiobangla@yahoo.com">cartoonstudiobangla@yahoo.com</a></div>
+      <div>Facebook: <a href="https://facebook.com/mdashikahmed02" target="_blank" rel="noopener">facebook.com/mdashikahmed02</a></div>
+    </div>
+    <div class="dev-actions">
+      <div class="dev-sites">
+        <span><span class="dev-long">Social Media Service Provider: </span><span class="dev-short">Social: </span><a href="https://ashikcreativestudio.vercel.app" target="_blank" rel="noopener">ashikcreativestudio.vercel.app</a></span>
+        <span><span class="dev-long">Domain And Hosting: </span><span class="dev-short">Hosting: </span><a href="https://dharahost.vercel.app" target="_blank" rel="noopener">dharahost.vercel.app</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- নিশ্চিতকরণ ডায়ালগ -->
+<div id="confirm-overlay" class="overlay hidden">
+  <div class="dialog">
+    <h3 id="confirm-title">নিশ্চিত করুন</h3>
+    <p id="confirm-text"></p>
+    <div class="form-actions">
+      <button id="confirm-no" class="btn btn-ghost">না, থাক</button>
+      <button id="confirm-yes" class="btn btn-danger">হ্যাঁ, করুন</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/admin-config.js?v=218"></script>
+<script src="js/admin-auth.js?v=218"></script>
+<script src="js/admin-api.js?v=218"></script>
+<script src="js/admin.js?v=218"></script>
+<script src="js/footer.js?v=218"></script>
+</body>
+</html>

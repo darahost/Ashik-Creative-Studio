@@ -44,13 +44,39 @@ function wrapWords(ctx, str, size, max) {
 }
 ELEMENTS.subtitle.label = 'ক্যাপশন (হলুদ শব্দ হাইলাইট)';
 ELEMENTS.subtitle.draw = function (ctx, el, p) {
+  /* পুরো লাইনই দেখা যাবে: আগে ৭ শব্দের গ্রুপে ভাগ করে দেখানো হতো বলে
+     শেষ শব্দ (যেমন "পড়ে") দেখা যেত না/কাটা পড়ত। এখন পুরো লেখা
+     ফ্রেমের ভেতরে লাইন ভেঙে, দরকারে ফন্ট ছোট করে, সব শব্দ দেখায়;
+     চলতি শব্দ হলুদ হাইলাইট থাকে। 16:9 ও 9:16 দুটোতেই। */
   const words = String(el.text || '').split(/\s+/).filter(Boolean); if (!words.length) return;
-  const groups = []; for (let i = 0; i < words.length; i += 7) groups.push(words.slice(i, i + 7));
-  const at = clamp(p.u / (p.dur * .92)) * (words.length - .01), wi = Math.floor(at), g = Math.floor(wi / 7), line = groups[g];
-  let size = 40; const full = line.join(' '); const w0 = measure(ctx, full, size); if (w0 > W - 100) size *= (W - 100) / w0;
+  const maxW = W - 70, maxLines = isPortrait() ? 3 : 2;
+  let size = 22, lines = []; /* সবচেয়ে ছোট পড়া-যায় ডিফল্ট (720p-তে 22px), লম্বা লাইনে আরও ছোট */
+  const wrap = sz => { const ls = []; let cur = [];
+    words.forEach((w, i) => { const t = cur.concat(i);
+      if (cur.length && measure(ctx, t.map(j => words[j]).join(' '), sz) > maxW) { ls.push(cur); cur = [i]; }
+      else cur = t; });
+    if (cur.length) ls.push(cur); return ls; };
+  lines = wrap(size);
+  while (lines.length > maxLines && size > 16) { size -= 2; lines = wrap(size); }
+  /* একটা লাইনও যেন ফ্রেম ছাড়িয়ে না যায় (লম্বা এক শব্দ হলেও) */
+  const widest = Math.max(...lines.map(l => measure(ctx, l.map(j => words[j]).join(' '), size)));
+  if (widest > maxW) size = Math.max(14, size * maxW / widest);
+  const at = clamp(p.u / Math.max(.1, p.dur * .92)) * (words.length - .01), wi = Math.floor(at);
+  const lh = size * 1.25, bh = lines.length * lh + 12;
+  const bw = Math.min(W - 24, Math.max(...lines.map(l => measure(ctx, l.map(j => words[j]).join(' '), size))) + 28);
+  let y = isPortrait() ? H * .82 : H - 14 - bh / 2;
+  y = clamp(y, bh / 2 + 12, H - bh / 2 - 12);
+  ctx.save(); ctx.globalAlpha *= p.f; ctx.fillStyle = 'rgba(0,0,0,.66)';
+  rr(ctx, W / 2 - bw / 2, y - bh / 2, bw, bh, 10); ctx.fill(); ctx.restore();
   const space = measure(ctx, 'ক ক', size) - measure(ctx, 'কক', size);
-  let x = W / 2 - (line.reduce((s, w) => s + measure(ctx, w, size), 0) + space * (line.length - 1)) / 2;
-  line.forEach((w, i) => { const ww = measure(ctx, w, size); text(ctx, w, x, H - 52, { size, align: 'left', color: g * 7 + i === wi ? '#ffd32a' : '#fff', stroke: '#1c0f08', strokeW: size * .22 }); x += ww + space; });
+  lines.forEach((l, li) => {
+    const full = l.map(j => words[j]).join(' ');
+    let x = W / 2 - measure(ctx, full, size) / 2;
+    const ly = y - bh / 2 + 6 + lh * (li + .5);
+    l.forEach(j => { const ww = measure(ctx, words[j], size);
+      text(ctx, words[j], x, ly, { size, align: 'left', color: j === wi ? '#ffd32a' : '#fff', stroke: '#1c0f08', strokeW: size * .14 });
+      x += ww + space; });
+  });
 };
 function bubble(ctx, str, x, y, a = 1) {
   const size = 30, lines = wrapWords(ctx, str, size, 290), w = Math.max(...lines.map(l => measure(ctx, l, size))) + 40, h = lines.length * size * 1.3 + 22;
@@ -134,7 +160,7 @@ Object.keys(BACKGROUNDS).forEach(k => { const d = BACKGROUNDS[k].draw; BACKGROUN
   const S = (bg, narration, actors, o = {}) => Object.assign({ bg, narration, actors, duration: 4.5 }, o);
   const fam = x => [A('abba', x[0], { expression: 'happy' }), A('amma', x[1], { expression: 'happy' })];
   Object.assign(SAMPLE_PROJECT, {
-    meta: { title: 'রিকশার ঘণ্টি', fps: 30, watermark: 'Cartoon Studio', subtitles: true },
+    meta: { title: 'রিকশার ঘণ্টি', fps: 30, watermark: 'Cartoon Studio Bangla', subtitles: true },
     characters: { ami: 'ami_kid', abba: { preset: 'rickshaw_puller' }, amma: 'hijab_girl', mitu: 'child_girl', friend: 'student_boy' },
     shots: [
       S('rain_city', 'রিকশার ঘণ্টি শুনলেই আমার আব্বার কথা মনে পড়ে।', [], { elements: [{ type: 'rickshaw', pos: [.1, .95], rider: 'abba', passengers: ['ami', 'mitu'], move: { to: [.62, .95], dur: 5 }, dur: 5 }, { type: 'rain', pos: [.5, 1], front: true, dur: 5 }, { type: 'titlecard', text: 'রিকশার ঘণ্টি', sub: 'পরিবারের গল্প', dur: 4 }], duration: 5 }),

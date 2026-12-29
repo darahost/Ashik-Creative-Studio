@@ -46,10 +46,11 @@ const ELEMENTS = {
     label: 'লেবেল পিল (নাম/সময়/স্থান)', space: 'screen', dur: 2.6, defPos: [.5, .1],
     example: { type: 'pill', text: '১৭ বছর আগে', color: 'blue', pos: 'top', at: 0.3, dur: 2.5 },
     draw(ctx, el, p, env) {
-      const size = el.size || 40, str = String(el.text || '');
+      let size = el.size || 40; const str = String(el.text || '');
+      while (size > 22 && measure(ctx, str, size) + size * 1.1 > W - 36) size -= 3;
       const col = PILL_COLORS[el.color] || el.color || PILL_COLORS.maroon;
       const w = measure(ctx, str, size) + size * 1.1, h = size * 1.5;
-      const [x, y] = elPos(el, this.defPos, env);
+      let [x, y] = elPos(el, this.defPos, env); x = clamp(x, w / 2 + 10, W - w / 2 - 10);
       ctx.save(); ctx.globalAlpha *= p.f; ctx.translate(x, y); const s = popScale(p); ctx.scale(s, s);
       ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
       ctx.fillStyle = col; rr(ctx, -w / 2, -h / 2, w, h, size * .42); ctx.fill(); ctx.shadowColor = 'transparent';
@@ -62,10 +63,13 @@ const ELEMENTS = {
     label: 'কীওয়ার্ড (হলুদ + কালো আউটলাইন)', space: 'screen', dur: 2.4, defPos: [.5, .86],
     example: { type: 'keyword', text: 'মামা আসে নাই', pos: 'bottom', at: 0.2, dur: 2.2 },
     draw(ctx, el, p, env) {
-      const [x, y] = elPos(el, this.defPos, env);
+      let [x, y] = elPos(el, this.defPos, env);
+      let ksize = el.size || 64;
+      while (ksize > 26 && measure(ctx, String(el.text || ''), ksize) > W - 48) ksize -= 4;
+      const kw = measure(ctx, String(el.text || ''), ksize) / 2 + 12; x = clamp(x, kw, W - kw);
       ctx.save(); ctx.globalAlpha *= p.f; ctx.translate(x, y - (1 - p.f) * 10); const s = popScale(p); ctx.scale(s, s);
-      text(ctx, String(el.text || ''), 3, 5, { size: el.size || 64, color: 'rgba(0,0,0,.35)', stroke: 'rgba(0,0,0,.35)', strokeW: 12 });
-      text(ctx, String(el.text || ''), 0, 0, { size: el.size || 64, color: el.color || '#ffd21f', stroke: '#111', strokeW: 12 });
+      text(ctx, String(el.text || ''), 3, 5, { size: ksize, color: 'rgba(0,0,0,.35)', stroke: 'rgba(0,0,0,.35)', strokeW: 12 });
+      text(ctx, String(el.text || ''), 0, 0, { size: ksize, color: el.color || '#ffd21f', stroke: '#111', strokeW: 12 });
       ctx.restore();
     }
   },
@@ -73,9 +77,11 @@ const ELEMENTS = {
     label: 'স্পিচ বাবল (সাদা পিল)', space: 'screen', dur: 2.4, defPos: [.5, .22],
     example: { type: 'speech', text: 'লবণটা দাও', anchor: 'amma', at: 0.3, dur: 2 },
     draw(ctx, el, p, env) {
-      const size = el.size || 38, str = String(el.text || '');
+      let size = el.size || 38; const str = String(el.text || '');
+      while (size > 20 && measure(ctx, str, size) + size * 1.2 > W - 24) size -= 2;
       const w = measure(ctx, str, size) + size * 1.2, h = size * 1.6;
       let [x, y] = elPos(el, this.defPos, env); if (el.anchor) y -= 30;
+      x = clamp(x, w / 2 + 10, W - w / 2 - 10);
       ctx.save(); ctx.globalAlpha *= p.f; ctx.translate(x, y); const s = popScale(p); ctx.scale(s, s);
       ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
       ctx.fillStyle = '#fff'; rr(ctx, -w / 2, -h / 2, w, h, h / 2); ctx.fill();
@@ -91,7 +97,8 @@ const ELEMENTS = {
     draw(ctx, el, p, env) {
       let [x, y] = elPos(el, this.defPos, env); if (el.anchor) { y -= 90; x += 60; }
       const faces = el.chars || [], str = el.text ? String(el.text) : '';
-      const w = str ? Math.max(150, measure(ctx, str, 36) + 70) : (faces.length > 1 ? 210 : 150), h = 110;
+      const w = Math.min(W - 30, str ? Math.max(150, measure(ctx, str, 36) + 70) : (faces.length > 1 ? 210 : 150)), h = 110;
+      x = clamp(x, w / 2 + 46, W - w / 2 - 16);
       ctx.save(); ctx.globalAlpha *= p.f; ctx.translate(x, y); const s = popScale(p); ctx.scale(s, s);
       ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 8;
       ctx.beginPath(); const n = 9; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; ctx.moveTo(Math.cos(a) * w / 2 * .78 + 36, Math.sin(a) * h / 2 * .82); ctx.arc(Math.cos(a) * w / 2 * .78, Math.sin(a) * h / 2 * .8, 34, 0, Math.PI * 2); }
@@ -145,15 +152,15 @@ const ELEMENTS = {
     label: 'ফ্যামিলি ট্রি ইনফোগ্রাফিক', space: 'screen', dur: 8, defPos: [.5, .5],
     example: { type: 'familytree', at: 0.5, dur: 8, people: { tl: { name: 'আম্মা', char: 'amma_young' }, tr: { name: 'আব্বা', char: 'abba' }, bl: { name: 'মামা', char: 'mama' }, br: { name: 'ফুফু', char: 'fufu' } }, siblingLabel: 'ভাই-বোন', marriageLabel: 'বিয়া' },
     draw(ctx, el, p, env) {
-      const P = el.people || {}; const pos = { tl: [260, 170], tr: [1020, 170], bl: [260, 470], br: [1020, 470] };
+      const P = el.people || {}; const pos = { tl: [W * .2, H * .24], tr: [W * .8, H * .24], bl: [W * .2, H * .65], br: [W * .8, H * .65] };
       ctx.save(); ctx.globalAlpha *= p.f;
       const line = (a, b, prog, col = '#d63a3a') => { ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], prog), lerp(a[1], b[1], prog)); ctx.stroke(); };
       const sib = el.siblingLabel || 'ভাই-বোন', mar = el.marriageLabel || 'বিয়া';
       const t1 = clamp((p.u - 1.6) / .8), t2 = clamp((p.u - 2.2) / .8), t3 = clamp((p.u - 3.2) / 1.0);
-      line([260, 230], [260, 410], t1); line([1020, 230], [1020, 410], t2); line([320, 470], [960, 470], t3);
-      if (t1 > .9) text(ctx, sib, 200, 320, { size: 26, color: '#c92a2a', stroke: '#fff', strokeW: 6 });
-      if (t2 > .9) text(ctx, sib, 1080, 320, { size: 26, color: '#c92a2a', stroke: '#fff', strokeW: 6 });
-      if (t3 > .9) { drawIconAt(ctx, 'heart', 640, 470, 70 + Math.sin(p.u * 6) * 6); text(ctx, mar, 640, 410, { size: 44, color: '#c92a2a', stroke: '#fff', strokeW: 8 }); }
+      line([pos.tl[0], pos.tl[1] + 60], [pos.bl[0], pos.bl[1] - 60], t1); line([pos.tr[0], pos.tr[1] + 60], [pos.br[0], pos.br[1] - 60], t2); line([pos.bl[0] + 60, pos.bl[1]], [pos.br[0] - 60, pos.br[1]], t3);
+      if (t1 > .9) text(ctx, sib, pos.tl[0] - 60, H * .44, { size: 26, color: '#c92a2a', stroke: '#fff', strokeW: 6 });
+      if (t2 > .9) text(ctx, sib, pos.tr[0] + 60, H * .44, { size: 26, color: '#c92a2a', stroke: '#fff', strokeW: 6 });
+      if (t3 > .9) { drawIconAt(ctx, 'heart', W / 2, pos.bl[1], 70 + Math.sin(p.u * 6) * 6); text(ctx, mar, W / 2, pos.bl[1] - 60, { size: 44, color: '#c92a2a', stroke: '#fff', strokeW: 8 }); }
       ['tl', 'tr', 'bl', 'br'].forEach((k, i) => {
         const info = P[k]; if (!info) return;
         const t = clamp((p.u - i * .4) / .5); if (t <= 0) return; const s = easeOutBack(t);
@@ -170,7 +177,7 @@ const ELEMENTS = {
     label: 'ক্যালেন্ডার কার্ড (তারিখে লাল বৃত্ত)', space: 'screen', dur: 5, defPos: [.5, .5],
     example: { type: 'calendar', title: 'অফিস ক্যালেন্ডার', circles: [3, 6, 9], at: 0.2, dur: 4.5 },
     draw(ctx, el, p) {
-      ctx.save(); ctx.globalAlpha *= p.f; ctx.translate(640, 380); const s = popScale(p); ctx.scale(s, s);
+      ctx.save(); ctx.globalAlpha *= p.f; ctx.translate(W / 2, H * .5); const s = popScale(p) * Math.min(1, (W - 24) / 660); ctx.scale(s, s);
       ctx.fillStyle = 'rgba(0,0,0,.2)'; rr(ctx, -330, -210, 660, 440, 18); ctx.fill();
       ctx.fillStyle = '#f7f0df'; rr(ctx, -330, -230, 660, 440, 18); ctx.fill();
       ctx.fillStyle = '#2f8f5a'; ctx.beginPath(); ctx.moveTo(-330, -170); ctx.lineTo(-330, -212); ctx.quadraticCurveTo(-330, -230, -312, -230); ctx.lineTo(312, -230); ctx.quadraticCurveTo(330, -230, 330, -212); ctx.lineTo(330, -170); ctx.closePath(); ctx.fill();
@@ -212,8 +219,10 @@ const ELEMENTS = {
     example: { type: 'title', text: 'গল্পের নাম', sub: 'উপশিরোনাম', at: 0, dur: 3 },
     draw(ctx, el, p) {
       ctx.save(); ctx.globalAlpha *= p.f; ctx.fillStyle = el.bg || 'rgba(15,12,25,.82)'; ctx.fillRect(0, 0, W, H);
-      ctx.translate(640, 340); const s = popScale(p); ctx.scale(s, s);
-      text(ctx, String(el.text || ''), 0, 0, { size: el.size || 96, color: '#ffd21f', stroke: '#000', strokeW: 14 });
+      ctx.translate(W / 2, H * .46); const s = popScale(p); ctx.scale(s, s);
+      let tsize = el.size || 96;
+      while (tsize > 34 && measure(ctx, String(el.text || ''), tsize) > W - 64) tsize -= 6;
+      text(ctx, String(el.text || ''), 0, 0, { size: tsize, color: '#ffd21f', stroke: '#000', strokeW: 14 });
       if (el.sub) text(ctx, String(el.sub), 0, 100, { size: 44, color: '#fff' });
       ctx.restore();
     }
@@ -222,8 +231,31 @@ const ELEMENTS = {
     label: 'সাবটাইটেল বার (কালো ক্যাপশন)', space: 'screen', dur: 3, defPos: [.5, .93],
     example: { type: 'subtitle', text: 'এখানে সংলাপ', at: 0, dur: 3 },
     draw(ctx, el, p, env) {
-      const [x, y] = elPos(el, this.defPos, env); const str = String(el.text || ''); const w = Math.min(W - 80, measure(ctx, str, 36) + 60);
-      ctx.save(); ctx.globalAlpha *= p.f; ctx.fillStyle = 'rgba(0,0,0,.72)'; rr(ctx, x - w / 2, y - 28, w, 56, 14); ctx.fill(); text(ctx, str, x, y + 1, { size: 36 }); ctx.restore();
+      /* 9:16-তে সাবটাইটেল Shorts/Reels-এর নিচের UI এড়িয়ে নিরাপদ জায়গায়, লম্বা লাইন ভেঙে */
+      const str = String(el.text || ''), maxW = W - 70;
+      const wrap = size => { const words = str.trim().split(/\s+/).filter(Boolean), ls = []; let c = '';
+        words.forEach(wd => { const t = c ? c + ' ' + wd : wd; if (measure(ctx, t, size) > maxW && c) { ls.push(c); c = wd; } else c = t; });
+        if (c) ls.push(c); return ls; };
+      const port = isPortrait();
+      let size = port ? 56 : 22, shown = wrap(size); /* Shorts 9:16: বড় স্টাইলিশ রঙিন সাবটাইটেল ডিফল্ট; 16:9: ছোট SolaimanLipi */
+      while (shown.length > (port ? 3 : 2) && size > (port ? 36 : 16)) { size -= port ? 4 : 2; shown = wrap(size); }
+      const lh = size * 1.25, bh = shown.length * lh + 12;
+      const bw = Math.min(W - 28, Math.max(...shown.map(l => measure(ctx, l, size)), 0) + 28);
+      let [x, y] = elPos(el, this.defPos, env);
+      if (!el.pos && port) y = H * .885 - bh / 2;
+      y = clamp(y, bh / 2 + 10, H - bh / 2 - 10); /* নিচে কেটে যাবে না */
+      x = clamp(x, bw / 2 + 12, W - bw / 2 - 12);
+      ctx.save(); ctx.globalAlpha *= p.f; ctx.fillStyle = port ? 'rgba(120,0,10,.55)' : 'rgba(0,0,0,.72)'; rr(ctx, x - bw / 2, y - bh / 2, bw, bh, port ? 18 : 10); ctx.fill();
+      if (port) { const cols = ['#ffd21f', '#ffffff', '#ff3b30', '#ffe95e', '#7CFC9A', '#5ec8ff']; let wi = 0;
+        ctx.font = `700 ${size}px "SolaimanLipi","Hind Siliguri","Noto Sans Bengali",sans-serif`; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+        shown.forEach((l, i) => { const yy = y - bh / 2 + 6 + lh * (i + .5), words = l.split(/\s+/).filter(Boolean);
+          const widths = words.map(w => ctx.measureText(w).width), gap = ctx.measureText(' ').width;
+          let xx = x - (widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1)) / 2; ctx.textAlign = 'left';
+          words.forEach((w, k) => { ctx.shadowColor = 'rgba(255,180,0,.85)'; ctx.shadowBlur = 16;
+            ctx.strokeStyle = '#000'; ctx.lineWidth = Math.max(7, size * .16); ctx.strokeText(w, xx, yy);
+            ctx.shadowBlur = 0; ctx.fillStyle = cols[wi++ % cols.length]; ctx.fillText(w, xx, yy); xx += widths[k] + gap; }); });
+      } else shown.forEach((l, i) => text(ctx, l, x, y - bh / 2 + 6 + lh * (i + .5), { size }));
+      ctx.restore();
     }
   },
   /* world props (drawn inside camera space, behind UI) */

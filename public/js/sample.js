@@ -2,7 +2,7 @@
 /* Cartoon Studio — sample project + JSON schema documentation (also embedded in the Claude prompt) */
 
 const SAMPLE_PROJECT = {
-  meta: { title: 'ডেমো: দুই পরিবারের গল্প', fps: 30, watermark: 'Cartoon Studio', subtitles: false },
+  meta: { title: 'ডেমো: দুই পরিবারের গল্প', fps: 30, watermark: 'Cartoon Studio Bangla', subtitles: false, aspect: '16:9' },
   characters: {
     ami: 'ami_adult', amma: 'amma_old', ami_kid: 'ami_kid', amma_y: 'amma_young', abba: 'abba', mama: 'mama', fufu: 'fufu',
     dadi: 'dadi', mitu: 'mitu', mitu_kid: 'mitu_kid', ami_eid: 'ami_kid_eid', abba_eid: 'abba_eid', banker: 'banker'
@@ -73,7 +73,7 @@ const SCHEMA_DOC = `
 JSON প্রজেক্ট কাঠামো (শুধু বৈধ JSON, মন্তব্য নয়):
 
 {
-  "meta": { "title": "...", "fps": 30, "watermark": "চ্যানেলের নাম", "subtitles": false },
+  "meta": { "title": "...", "fps": 30, "watermark": "চ্যানেলের নাম", "subtitles": false, "aspect": "16:9" },  // aspect: "16:9" (YouTube) বা "9:16" (Shorts/Reels)
   "characters": { "<id>": "<preset_id>"  অথবা  { "preset": "<preset_id>", "skin": "tan|light|brown|dark|old", "top": "#hex", "bottomColor": "#hex", "hairColor": "#hex", "beard": "short|moustache|full", "glasses": true, "headwear": "ghomta|cap|topi|none" } },
   "shots": [ {
       "id": 1,

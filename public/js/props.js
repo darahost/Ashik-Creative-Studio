@@ -137,7 +137,7 @@ PROP_IDS.forEach(id => {
         const k = clamp((p.u - (el.move.at || 0)) / (el.move.dur || p.dur));
         x = lerp(x, el.move.to[0] * W, k); y = lerp(y, el.move.to[1] * H, k); moving = k > 0 && k < 1;
       }
-      const s = +el.size > 0 && +el.size < 8 ? +el.size : 1, spin = moving ? p.u * 7 * (el.flip ? -1 : 1) : 0;
+      let s = +el.size > 0 && +el.size < 8 ? +el.size : 1; [x, s] = fitWorld(x, w, s); const spin = moving ? p.u * 7 * (el.flip ? -1 : 1) : 0;
       ctx.save(); ctx.globalAlpha *= p.f; ctx.translate(x, y); ctx.scale(el.flip ? -s : s, s);
       if (moving && cat === 'vehicle') ctx.translate(0, Math.sin(p.u * 18) * 1.6);
       drawProp(ctx, id, el, p.u, spin, moving);

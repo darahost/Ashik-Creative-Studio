@@ -2,94 +2,190 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cartoon Studio — বাংলা কার্টুন ভিডিও স্টুডিও</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://cartoonstudiobangla.vercel.app/">
+<title>Cartoon Studio Bangla — বাংলা কার্টুন ভিডিও এডিটর</title>
+<meta name="description" content="Cartoon Studio Bangla — ফ্রি বাংলা 2D কার্টুন ভিডিও বানানোর অনলাইন স্টুডিও। ক্যারেক্টার, ব্যাকগ্রাউন্ড, সংলাপ ও রেন্ডার — সব ব্রাউজারেই। Developer: Md Ashik Ahmed">
+<meta name="theme-color" content="#0b0b0d">
 <meta name="claude:search" content="A browser-based Bangla 2D cartoon video studio. It has a library of flat vector village characters, backgrounds and on-screen elements; you write a story, have Claude turn it into a JSON scene file, and the page plays it as an animated preview with lip-synced talking characters and renders it to a video. Dark editor look with a canvas player, shot list and library tabs. Similar to a storyboard-to-video animation maker.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json?v=218">
+<meta property="og:title" content="Cartoon Studio Bangla — বাংলা কার্টুন ভিডিও স্টুডিও">
+<meta property="og:description" content="ফ্রি বাংলা 2D কার্টুন ভিডিও বানানোর অনলাইন স্টুডিও">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cartoonstudiobangla.vercel.app/">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:image" content="https://cartoonstudiobangla.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cartoon Studio Bangla — বাংলা কার্টুন ভিডিও স্টুডিও">
+<meta name="twitter:description" content="ফ্রি বাংলা 2D কার্টুন ভিডিও বানানোর অনলাইন স্টুডিও">
+<meta name="twitter:image" content="https://cartoonstudiobangla.vercel.app/og-image.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cartoon Studio Bangla">
+<script>try{var t=localStorage.getItem('cs-theme');if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<style>html.cs-boot body>*:not(#csBoot){visibility:hidden!important}#csBoot{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:#0b0b0d;color:#fff;font-family:"SolaimanLipi","Hind Siliguri","Noto Sans Bengali","Nirmala UI",system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}html[data-theme="light"] #csBoot{background:#f6f7fb;color:#14181d}.cs-boot-inner{display:grid;justify-items:center;gap:12px;text-align:center;padding:24px}.cs-boot-inner img{width:88px;height:88px;border-radius:24px;object-fit:cover}.cs-boot-inner b{font-size:20px}.cs-boot-bar{width:132px;height:5px;border-radius:99px;background:rgba(128,128,128,.35);overflow:hidden}.cs-boot-bar i{display:block;height:100%;width:40%;border-radius:99px;background:#ffd21f;animation:csBootSlide 1.1s ease-in-out infinite alternate}@keyframes csBootSlide{from{transform:translateX(-60%)}to{transform:translateX(210%)}}</style>
+<script>/* রিফ্রেশে ভুল পৃষ্ঠার ঝলক নয়: সঠিক পৃষ্ঠা (ল্যান্ডিং/স্টুডিও) ঠিক না হওয়া পর্যন্ত বুট কভার। landing.js/auth.js সিদ্ধান্ত নিলেই __csBootDone() ডাকে। */
+document.documentElement.classList.add('cs-boot');
+window.__csBootDone=function(){document.documentElement.classList.remove('cs-boot');var b=document.getElementById('csBoot');if(b)b.remove();};
+setTimeout(function(){if(window.__csBootDone)window.__csBootDone();},12000);</script>
+<link rel="preload" href="fonts/SolaimanLipi.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/SolaimanLipi-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=218">
 </head>
 <body>
+<div id="csBoot" role="presentation" aria-hidden="true"><div class="cs-boot-inner"><img src="icon-512.png" alt=""><b>Cartoon Studio Bangla</b><div class="cs-boot-bar"><i></i></div></div></div>
+<div id="splash" role="presentation" aria-hidden="true">
+  <img class="splash-img" src="splash.jpg" alt="">
+  <div class="splash-bar"><i></i></div>
+</div>
+<script>
+/* স্প্ল্যাশ: শুধু মোবাইলে (<768px); ডেস্কটপে একদম নয়। লোড আটকায় না, চাপ দিলে বন্ধ। */
+(function(){var sp=document.getElementById('splash');if(!sp)return;
+if(window.innerWidth>=768){sp.remove();return;}
+var done=false;function close(){if(done)return;done=true;sp.classList.add('splash-hide');
+setTimeout(function(){sp.remove();},450);}
+sp.addEventListener('click',close);setTimeout(close,1800);})();
+</script>
 <header class="top">
-  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div><b>Cartoon Studio</b><small>বাংলা কার্টুন ভিডিও স্টুডিও</small></div></div>
+  <button id="bMenu" class="sb-burger" aria-label="মেনু খুলুন" title="মেনু">☰</button>
+  <div class="brand"><img class="logo-img" src="logo.png" alt="Cartoon Studio Bangla logo" width="48" height="48"><div><b>Cartoon <span class="brand-blue">Studio</span> <span class="brand-y">Bangla</span></b><small>বাংলা কার্টুন ভিডিও এডিটর</small></div></div>
   <nav id="tabs">
-    <button data-tab="studio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>স্টুডিও</span></button>
-    <button data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>লাইব্রেরি</span></button>
-    <button data-tab="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span>গল্প লিখুন</span></button>
-    <button data-tab="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v13"/></svg><span>গাইড</span></button>
+    <button data-tab="studio" class="on">🎬 স্টুডিও</button>
+    <button data-tab="script">✍️ লেখা → JSON</button>
+    <button data-tab="guide">📘 গাইড</button>
   </nav>
-  <div class="top-actions"><button id="bUndo" title="আগের অবস্থা (Ctrl+Z)">↶</button><button id="bRedo" title="আবার করুন (Ctrl+Y)">↷</button><button id="bNew">＋ নতুন</button><label class="filebtn">📂 খুলুন<input id="fOpen" type="file" accept=".json,application/json"></label><button id="bExport" class="primary">⬇ প্রজেক্ট সেভ</button></div>
+  <div class="top-actions"><button id="f3stub" class="ghost" title="ফ্ল্যাট চরিত্র + 3D দৃশ্যের আলাদা মোড">🎬 ফ্ল্যাট+3D</button><button id="bExportTop" class="export-btn" title="রেন্ডার প্যানেলে যান">📤 Export</button><button id="bTheme" class="ghost" title="ডার্ক / লাইট মোড বদলান">☀️ লাইট</button><button id="bInstall" class="ghost" title="ওয়েব অ্যাপটি ফোনের হোম স্ক্রিনে যোগ করুন (অফলাইনেও চলবে)">📲 হোম স্ক্রিনে যোগ</button><button id="bShare" class="ghost" title="ওয়েবসাইটের লিংক শেয়ার করুন">🔗 শেয়ার</button><button id="bUndo" title="আগের অবস্থা (Ctrl+Z)">↩️</button><button id="bRedo" title="আবার করুন (Ctrl+Y)">↪️</button><button id="bNew">➕ নতুন</button><label class="filebtn">📂 খুলুন<input id="fOpen" type="file" accept=".json,application/json"></label><button id="bExport" class="primary">📥 প্রজেক্ট সেভ</button></div>
 </header>
+<div class="cs-toprow"><a href="download.html" class="fwapp" title="Cartoon Studio Bangla — অ্যাপ ডাউনলোড"><span class="fwapp-shine"></span><span class="fwapp-icon"><img src="logo.png" alt="" width="44" height="44"></span><span class="fwapp-text"><span class="fwapp-new">নতুন</span><span class="fwapp-title">Cartoon Studio <b>Bangla</b></span><span class="fwapp-sub">বাংলা কার্টুন ভিডিও এডিটর — ফোনেই কার্টুন ভিডিও বানান</span></span><span class="fwapp-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><em>ডাউনলোড</em><small>অ্যান্ড্রয়েড ফোন</small></span></span></a>
+<div class="cs-trial-slot" aria-live="polite"></div></div>
 
 <main>
 <!-- ============ STUDIO ============ -->
 <section id="tab-studio" class="tab on">
-  <div class="steps" id="steps">
-    <button type="button" data-go="script"><i>১</i><span><b>গল্প লিখুন</b><small>বাংলায় গল্প দিন, দৃশ্যে সাজানো হবে</small></span></button>
-    <button type="button" data-go="stage"><i>২</i><span><b>প্রিভিউ দেখুন</b><small>চরিত্র, দৃশ্য ও সংলাপ ঠিক করুন</small></span></button>
-    <button type="button" data-go="renderPanel"><i>৩</i><span><b>ভিডিও বানান</b><small>রেন্ডার করে ফোনে সেভ করুন</small></span></button>
-    <button type="button" class="x" data-go="close" aria-label="ধাপগুলো লুকান">✕</button>
-  </div>
   <div class="studio-grid">
     <div class="col-main">
-      <div class="stage"><canvas id="stage" width="1280" height="720"></canvas><div id="loading" class="loading">লোড হচ্ছে…</div></div>
+      <div class="stage"><canvas id="stage" width="854" height="480"></canvas><span class="stage-badge stage-badge-l">🎞️ Preview</span><span class="stage-badge stage-badge-r"><span class="badge-169" id="aspectBadge">16:9</span><button id="bFull2" class="stage-full" title="পুরো পর্দা">🔲</button></span><div id="loading" class="loading">লোড হচ্ছে…</div></div>
       <div class="controls">
-        <button id="bRestart" title="শুরুতে যান">⏮</button>
-        <button id="bPlay" class="primary">▶ চালান</button>
+        <button id="bRestart" title="শুরুতে যান">⏮️</button>
+        <button id="bPlay" class="primary">▶️ চালান</button>
         <input id="seek" type="range" min="0" max="1000" value="0">
         <span id="timeLbl" class="mono">0:00 / 0:00</span>
         <span id="shotLbl" class="chip">শট –</span>
         <select id="rate" title="প্রিভিউ গতি"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
-        <button id="bFull" title="পুরো পর্দা">⛶</button>
+        <span class="aspect-row" title="ভিডিওর সাইজ বাছুন"><button type="button" id="asp169" class="asp-btn on">📺 16:9<span class="asp-long"> YouTube</span></button><button type="button" id="asp916" class="asp-btn">📱 9:16<span class="asp-long"> Shorts/Reels</span></button></span>
+        <button id="bFull" title="পুরো পর্দা">🔲</button><button type="button" id="bExportCtl" class="export-btn ctl-export" title="রেন্ডার প্যানেলে যান">📤 Export</button>
       </div>
-      <div id="timeline" class="timeline"></div>
-      <p class="hint">টিপস: থামানো অবস্থায় প্রিভিউয়ের ওপর ক্যারেক্টার বা অবজেক্ট টেনে জায়গা বদলান।</p>
-      <div class="row-tools">
+      <div class="tl-panel" id="tlPanel">
+        <div class="tl-head">
+          <span class="tl-film">🎞️</span><b id="tlTitle">প্রজেক্ট</b><span class="tl-tip" title="টিপস: থামানো অবস্থায় প্রিভিউয়ের ওপর ক্যারেক্টার বা অবজেক্ট টেনে জায়গা বদলান।">টিপস: থামানো অবস্থায় প্রিভিউয়ের ওপর ক্যারেক্টার বা অবজেক্ট টেনে জায়গা বদলান।</span>
+          <span class="tl-meta" id="tlMeta">1080p • 30fps</span>
+          <span class="tl-zoom"><button id="tlZoomOut" title="টাইমলাইন ছোট করুন">➖</button><input id="tlZoom" type="range" min="6" max="44" value="16" title="টাইমলাইন জুম"><button id="tlZoomIn" title="টাইমলাইন বড় করুন">➕</button></span>
+        </div>
+        <div class="tl-scroll" id="tlScroll">
+          <div class="tl-inner" id="tlInner">
+            <div class="tl-ruler" id="tlRuler"></div>
+            <div class="tl-track"><span class="tl-label tl-label-v">🎥 V1</span><div class="tl-lane" id="tlShots"></div></div>
+            <div class="tl-track"><span class="tl-label tl-label-a">🎵 A1</span><div class="tl-lane tl-lane-audio" id="tlAudio"></div></div>
+            <div class="tl-track"><span class="tl-label tl-label-cc">💬 CC</span><div class="tl-lane tl-lane-subs" id="tlSubs"></div></div>
+            <div class="tl-playhead" id="tlPlayhead"><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-btn-row"><button type="button" id="bEditPanel" class="edit-panel-btn">🎬 এডিটিং প্যানেল</button><button type="button" id="bExtraPanel" class="edit-panel-btn">🖼️ এক্সট্রা প্যানেল</button></div>
+      <div class="tool-row" id="toolRow">
+        <button data-tool="shot"><span>🎞️</span>শট</button>
+        <button data-tool="dialogue"><span>💬</span>সংলাপ</button>
+        <button data-tool="audio"><span>🎵</span>অডিও</button>
+        <button data-tool="subs"><span>CC</span>সাবটাইটেল</button>
+        <button data-tool="char"><span>👤</span>ক্যারেক্টার</button>
+        <button data-tool="bg"><span>🎨</span>ব্যাকগ্রাউন্ড</button>
+        <button data-tool="more"><span>✨</span>আরও</button>
+      </div>
+      <button id="bRenderBig" class="render-big">🎞️ রেন্ডার করুন <span class="render-big-arrow">▶️</span></button>
+      <p class="render-est" id="renderEst">🕐 আনুমানিক সময়: — • 1080p</p>
+      <div class="row-tools" id="extraPanel">
         <label class="chk"><input type="checkbox" id="cSubs"> সাবটাইটেল (বর্ণনা)</label>
         <label class="chk"><input type="checkbox" id="cTts"> ভয়েস প্রিভিউ (ব্রাউজার TTS, রেন্ডারে আসে না)</label>
         <label class="chk">ওয়াটারমার্ক <input id="wmText" class="mini" type="text" placeholder="চ্যানেলের নাম"></label>
         <button id="bPng" class="ghost">📷 ফ্রেম PNG</button>
+        <button id="bThumb" class="ghost">🖼️ থাম্বনেইল বানান</button>
+        <button id="bSrt" class="ghost">💬 SRT সাবটাইটেল</button>
+        <span id="saveState" class="chip save-chip" title="প্রজেক্ট এই ব্রাউজারেই অটোসেভ হয়">💾 অটোসেভ চালু</span>
+      </div>
+
+      <div class="panel" id="thumbPanel" hidden>
+        <h3>🖼️ থাম্বনেইল বানান <small id="thumbSizeLbl">1280×720 PNG — YouTube-এর জন্য</small></h3>
+        <div class="row-tools">
+          <label class="chk" style="flex:1;min-width:220px">বড় টাইটেল <input id="thumbText" type="text" placeholder="যেমন: মায়ের চড়ে বদলে গেল জীবন!" style="flex:1"></label>
+          <label>স্টাইল <select id="thumbStyle"><option value="dark">কালো</option><option value="red">লাল</option><option value="blue">নীল</option></select></label>
+          <button id="bThumbFrame" class="ghost">🔄 এই ফ্রেম নিন</button>
+          <button id="bThumbDl" class="primary">📥 থাম্বনেইল ডাউনলোড</button>
+        </div>
+        <p class="hint">প্রিভিউতে যে ফ্রেম দেখছেন সেটার ওপর টাইটেল বসবে। ভালো ফ্রেমে থামিয়ে (⏸️) তারপর "এই ফ্রেম নিন" চাপুন।</p>
+        <img id="thumbPrev" alt="থাম্বনেইল প্রিভিউ" style="width:100%;max-width:640px;border-radius:12px;border:1px solid var(--line);display:block">
       </div>
 
       <div class="panel" id="renderPanel">
-        <h3>রেন্ডার (ভিডিও ফাইল)</h3>
+        <h3>🎞️ রেন্ডার (ভিডিও ফাইল)</h3>
+        <div class="row-tools" id="dlenRow">
+          <label>⏱️ ভিডিওর দৈর্ঘ্য (ম্যানুয়াল)
+            <input id="dlenMin" type="number" min="0" max="180" step="1" style="width:64px"> মিনিট
+            <input id="dlenSec" type="number" min="0" max="59" step="1" style="width:64px"> সেকেন্ড
+          </label>
+          <button id="bDlen" class="ghost">⏱️ দৈর্ঘ্য বসান</button>
+          <span id="dlenStat" class="mono"></span>
+        </div>
+        <p class="hint">মোট দৈর্ঘ্য বসালে সব শটের সময় আনুপাতিকভাবে বদলে যাবে (গল্প/সিন একই থাকবে)। ভয়েসের লাইনের চেয়ে কোনো শট ছোট করা যাবে না, যাতে সংলাপ কেটে না যায় — তখন আসল দৈর্ঘ্য পাশে দেখাবে।</p>
         <div class="row-tools">
           <label>কোয়ালিটি
             <select id="qSel"><option value="1">720p (1280×720)</option><option value="1.5" selected>1080p (1920×1080)</option></select>
           </label>
-          <button id="bRender" class="primary">⏺ রেন্ডার শুরু করুন</button>
+          <button id="bRender" class="primary">🔴 রেন্ডার শুরু করুন</button>
           <div class="bar"><div id="rBar"></div></div><span id="rStat" class="mono"></span>
         </div>
-        <p class="hint">রেন্ডার রিয়েল-টাইমে হয় (ভিডিও যত বড়, সময় তত)। রেন্ডারের সময় এই ট্যাব খোলা ও সামনে রাখুন। শেষে ভিডিও সেভ করার বাটন আসবে (Chrome/Edge-এ MP4 অথবা WebM)।</p>
+        <p class="hint">রেন্ডার এখন ফ্রেম-বাই-ফ্রেম হয় — ফোন ধীর হলেও অডিও/সাবটাইটেল/ভিডিওর সিঙ্ক ভাঙবে না, শুধু সময় বেশি লাগতে পারে (1080p-তে বেশি)। রেন্ডারের সময় ট্যাব সামনে রাখুন। শেষ হলেই ভিডিও অটোমেটিক ডাউনলোড হয়ে যাবে, আর নিচের হিস্টোরিতেও থাকবে। পুরোনো ব্রাউজারে পুরোনো পদ্ধতি চলবে — তখন Chrome ব্যবহার বা 720p ভালো।</p>
         <div id="rOut" class="rout" hidden>
           <video id="rVideo" controls playsinline></video>
-          <div><button id="bSaveVid" class="primary">⬇ ভিডিও সেভ করুন</button> <span id="rInfo" class="mono"></span></div>
+          <div><button id="bSaveVid" class="primary">📥 ভিডিও সেভ করুন</button> <span id="rInfo" class="mono"></span></div>
         </div>
       </div>
 
-      <div class="panel">
-        <h3>অডিও (ঐচ্ছিক)</h3>
+      <div class="panel" id="historyPanel">
+        <h3>🎬 আমার ভিডিও (হিস্টোরি) <span id="histCount" class="chip"></span></h3>
+        <p class="hint">রেন্ডার করা শেষ ১০টা ভিডিও এখানে রাখা হয় — চাইলে আবার ডাউনলোড করতে পারবেন। নতুন ভিডিও এলে সবচেয়ে পুরোনোটা মুছে যাবে।</p>
+        <div class="row-tools"><button id="histClear" class="danger">❌ সব মুছুন</button><span id="histStat" class="mono"></span></div>
+        <div id="histList" class="hist-list"></div>
+      </div>
+
+      <div class="panel" id="audioPanel">
+        <h3>🔊 অডিও (ঐচ্ছিক)</h3>
         <div class="audio-grid">
           <label class="drop">বর্ণনা/ভয়েসওভার (পুরো ভিডিওর একটি ফাইল)<input id="fNarr" type="file" accept="audio/*"><span id="nNarr" class="mono"></span></label>
           <label class="drop">ব্যাকগ্রাউন্ড মিউজিক<input id="fBgm" type="file" accept="audio/*"><span id="nBgm" class="mono"></span></label>
           <label class="drop wide">চরিত্রের সংলাপ ক্লিপ (একাধিক ফাইল; JSON-এ "audio": "ফাইলের নাম" দিন, মুখ অডিও অনুযায়ী নড়বে)<input id="fLines" type="file" accept="audio/*" multiple><span id="nLines" class="mono"></span></label>
         </div>
         <div class="row-tools">
-          <label class="chk"><input type="checkbox" id="sndOn" checked> গল্প অনুযায়ী আবহ শব্দ ও সুর</label>
+          <label class="chk"><input type="checkbox" id="cAutoVoice" checked> 🎙️ অটোমেটিক ভয়েস (JSON লোড হলেই প্রতিটা লাইনের ভয়েস তৈরি হবে)</label>
+          <button id="bAutoVoice" class="ghost">🔄 ভয়েস আবার তৈরি করুন</button>
+          <span id="autoVoiceStat" class="mono"></span>
+        </div>
+        <div class="row-tools">
+          <label class="chk"><input type="checkbox" id="sndOn" checked> গল্প অনুযায়ী আবহ শব্দ, মিউজিক ও সাউন্ড ইফেক্ট</label>
           <label class="chk">আবহ <input id="ambVol" type="range" min="0" max="100" value="45"></label>
           <label class="chk">সুর <input id="musVol" type="range" min="0" max="100" value="35"></label>
           <label class="chk"><input type="checkbox" id="cDepth" checked> 2.5D গভীরতা</label>
         </div>
-        <p class="hint">কথা বলার সময় শব্দ ও সুর নিজে থেকে কমে যায়। নিজের মিউজিক ফাইল দিলে তৈরি করা সুর বন্ধ থাকে।</p>
+        <p class="hint">কথা বলার সময় মিউজিক ও আবহ শব্দ নিজে থেকে কমে যায়। নিজের ভয়েস/মিউজিক ফাইল দিলে সেটাই চলবে, অটোমেটিকটা নয়। অটোমেটিক ভয়েস ফ্রি বাংলা TTS — চরিত্র অনুযায়ী কণ্ঠের পিচ বদলে পুরুষ/মহিলা/শিশু/বৃদ্ধ আলাদা শোনায়; প্রথমবার তৈরি হতে একটু সময় লাগতে পারে, পরে ক্যাশ থেকে চলবে।</p>
         <label class="chk">আপলোড করা মিউজিকের ভলিউম <input id="bgmVol" type="range" min="0" max="100" value="25"></label>
       </div>
     </div>
 
     <aside class="col-side">
       <div class="panel" id="editor">
-        <h3>শট এডিটর <small id="edShot"></small></h3>
-        <div class="btns tight"><button id="eAdd">＋ শট</button><button id="eDup">⧉ কপি</button><button id="eUp">↑</button><button id="eDown">↓</button><button id="eDel" class="danger">🗑 মুছুন</button></div>
+        <h3>🛠️ শট এডিটর <small id="edShot"></small></h3>
+        <div class="btns tight"><button id="eAdd">➕ শট</button><button id="eDup">📋 কপি</button><button id="eUp" title="শট উপরে সরান">🔼</button><button id="eDown" title="শট নিচে সরান">🔽</button><button id="eDel" class="danger">❌ মুছুন</button></div>
         <div class="form">
           <label>ব্যাকগ্রাউন্ড <select id="eBg"></select></label>
           <label>ফ্রেমিং <select id="eType"><option value="wide">ওয়াইড</option><option value="medium">মিডিয়াম</option><option value="closeup">ক্লোজআপ</option></select></label>
@@ -97,17 +193,19 @@
           <label>সময় (সেকেন্ড) <input id="eDur" type="number" min="0.5" step="0.5"></label>
           <label>আবহ শব্দ <select id="eAmb"></select></label>
           <label>সুর <select id="eMus"></select></label>
+          <label>সাউন্ড ইফেক্ট <select id="eSfx"></select></label>
           <label class="full">বর্ণনা <textarea id="eNarr" rows="2"></textarea></label>
         </div>
         <h4>ক্যারেক্টার</h4>
-        <div class="adder"><select id="eChar"></select><button id="eCharAdd">＋ যোগ</button></div>
+        <div class="adder"><select id="eChar"></select><button id="eCharAdd">➕ যোগ</button></div>
         <div id="eActors" class="items"></div>
         <h4>অবজেক্ট ও এলিমেন্ট</h4>
-        <div class="adder"><select id="eEl"></select><button id="eElAdd">＋ যোগ</button></div>
+        <div class="adder"><select id="eEl"></select><button id="eElAdd">➕ যোগ</button></div>
         <div id="eEls" class="items"></div>
       </div>
-      <div class="panel">
-        <h3>শট তালিকা <small id="projTitle"></small></h3>
+      <div class="panel" id="shotListPanel">
+        <h3>🎬 শট তালিকা <small id="projTitle"></small></h3>
+        <p class="hint" id="projStats"></p>
         <div id="warns" class="warns" hidden></div>
         <ol id="shotList" class="shot-list"></ol>
       </div>
@@ -160,7 +258,7 @@
 <section id="tab-script" class="tab">
   <div class="script-grid">
     <div class="panel">
-      <h3>১. আপনার গল্প লিখুন</h3>
+      <h3>✍️ ১) আপনার গল্প লিখুন</h3>
       <textarea id="story" rows="14" placeholder="যেমন: রাতের বেলা ছেলে মাকে বলল সে মিতুকে বিয়ে করতে চায়। মা রেগে চড় মারলেন। ১৭ বছর আগে দুই পরিবারের অদল-বদল বিয়ে হয়েছিল… (গল্প, চরিত্র, সময়, স্থান, সংলাপের ধরন যা খুশি লিখুন)"></textarea>
       <div class="form two">
         <label>দৈর্ঘ্য <select id="optLen"><option>২ মিনিট</option><option selected>৩ মিনিট</option><option>৪ মিনিট</option><option>৫ মিনিট</option></select></label>
@@ -170,20 +268,20 @@
         <label class="chk"><input type="checkbox" id="optNarr" checked> বর্ণনা (narration) লিখবে</label>
       </div>
       <div class="btns">
-        <button id="bGen" class="primary" hidden>✨ Claude দিয়ে JSON বানান</button>
-        <button id="bPrompt" class="ghost">📋 Claude-কে দেওয়ার প্রম্পট কপি করুন</button>
+        <button id="bGen" class="primary">🎬 গল্প থেকে ভিডিও বানান (সাইট নিজেই)</button>
+        <button id="bPrompt" class="ghost">📋 AI চ্যাটে দেওয়ার প্রম্পট কপি করুন (ঐচ্ছিক)</button>
       </div>
-      <p class="hint" id="genHint">Claude-এর ভিতরে এই পেজ খুললে ✨ বাটন কাজ করে। অন্য জায়গায় হলে প্রম্পট কপি করে Claude চ্যাটে পেস্ট করুন, যে JSON আসবে সেটা ডানের ঘরে বসান।</p>
+      <p class="hint" id="genHint">🎬 গল্প লিখে বাটন চাপলেই সাইট নিজে গল্প বিশ্লেষণ করে JSON বানাবে — প্রতিটা লাইনের আলাদা সিন, চরিত্র/ব্যাকগ্রাউন্ড/অভিনয় মিলিয়ে। লোড হলেই <b>অটোমেটিক ভয়েস</b> (চরিত্র অনুযায়ী পুরুষ/মহিলা/শিশু/বৃদ্ধ), গল্পের মুড অনুযায়ী <b>ব্যাকগ্রাউন্ড মিউজিক</b> আর সিন অনুযায়ী <b>সাউন্ড ইফেক্ট</b> বসে যাবে — প্রিভিউ ও রেন্ডার দুটোতেই। চাইলে অন্য জায়গা থেকে বানানো JSON ডানের ঘরে বসিয়েও লোড করা যাবে, সেখানেও অটোমেটিক ভয়েস বসবে। সংলাপ উদ্ধৃতিতে ("...") বা "নাম: সংলাপ" আকারে লিখলে বক্তা ঠিকমতো চিনবে।</p>
       <details><summary>প্রম্পট দেখুন/হাতে কপি করুন</summary><textarea id="promptBox" rows="8" readonly></textarea></details>
     </div>
     <div class="panel">
-      <h3>২. JSON (Claude যা দেবে এখানে বসান)</h3>
+      <h3>🧾 ২) JSON (সাইট বানাবে, বা বাইরে থেকে বসান)</h3>
       <textarea id="jsonBox" rows="22" spellcheck="false"></textarea>
       <div class="btns">
-        <button id="bLoad" class="primary">▶ স্টুডিওতে লোড করুন</button>
+        <button id="bLoad" class="primary">🎬 স্টুডিওতে লোড করুন</button>
         <button id="bSample" class="ghost">নমুনা প্রজেক্ট</button>
         <label class="ghost filebtn">📂 JSON ফাইল খুলুন<input id="fJson" type="file" accept=".json,application/json"></label>
-        <button id="bSaveJson" class="ghost">⬇ JSON সেভ</button>
+        <button id="bSaveJson" class="ghost">📥 JSON সেভ</button>
       </div>
       <div id="jsonMsg" class="msg"></div>
     </div>
@@ -193,51 +291,121 @@
 <!-- ============ GUIDE ============ -->
 <section id="tab-guide" class="tab">
   <div class="guide">
-    <h2>কীভাবে কাজ করে</h2>
-    <ol>
-      <li><b>লাইব্রেরি</b> ট্যাবে ক্যারেক্টার, ব্যাকগ্রাউন্ড, এলিমেন্ট ও অভিনয়ের id দেখুন।</li>
-      <li><b>গল্প লিখুন</b> ট্যাবে গল্প লিখুন। ✨ বাটন (বা প্রম্পট কপি করে Claude চ্যাট) দিয়ে JSON বানান।</li>
-      <li>JSON লোড করলে <b>স্টুডিও</b> ট্যাবে কার্টুন ভিডিও প্রিভিউ চলে: চরিত্র কথা বলে, মুখ-হাত-শরীর নড়ে, লেবেল/ইনফোগ্রাফিক আসে, ⏪/⏩ গ্লিচ ট্রানজিশন হয়।</li>
-      <li>ভয়েস থাকলে আপলোড করুন (বর্ণনা, মিউজিক, চরিত্রের সংলাপ ক্লিপ)। সংলাপ ক্লিপ দিলে মুখ অডিওর সাথে মিলে নড়ে; না দিলে লেখা অনুযায়ী স্বয়ংক্রিয় মুখ নড়ে।</li>
-      <li><b>রেন্ডার</b> চাপলে ভিডিও ফাইল (MP4/WebM) তৈরি হয়।</li>
-    </ol>
-    <h2>কথা বলা ও অভিনয়</h2>
-    <p>শটের actor-এ <code>"gesture": "auto"</code> এবং <code>"lines"</code> দিলে ওই চরিত্র নিজেই সংলাপ বলে: মুখ ৬ ধরনের আকারে খোলে-বন্ধ হয় (অডিওর জোর অনুযায়ী), মাথা ও শরীর দোলে, এক্সপ্রেশন (রাগ/দুঃখ/খুশি) অনুযায়ী হাতের ভঙ্গি আপনা-আপনি বদলায় (আঙুল তোলা, হাত নাড়া, কোমরে হাত, গালে হাত ইত্যাদি)। অন্য চরিত্ররা শ্রোতা, তারা চোখ পিটপিট করে ও শ্বাস নেয়।</p>
-    <h2>JSON কাঠামো</h2>
-    <pre id="schemaPre"></pre>
-    <h2>জানা দরকার</h2>
-    <ul>
-      <li>ভিডিও রেন্ডার ব্রাউজারেই হয় (রিয়েল-টাইম রেকর্ডিং)। শেষ ফাইল Chrome/Edge-এ MP4 বা WebM। প্রয়োজনে CapCut/ffmpeg দিয়ে MP4 করে নিন।</li>
-      <li>ব্রাউজারের "ভয়েস প্রিভিউ" শুধু শোনার জন্য, রেন্ডারে যোগ হয় না। চূড়ান্ত ভয়েসের জন্য TTS/শিল্পীর অডিও আপলোড করুন।</li>
-      <li>নিজের সাইটে হোস্ট করতে: পুরো ফোল্ডার (বা একক HTML ফাইল) GitHub Pages / যেকোনো স্ট্যাটিক হোস্টে আপলোড করুন।</li>
-      <li>ব্যাকগ্রাউন্ড ও ক্যারেক্টার কোডে আঁকা (SVG-র মতো ভেক্টর), তাই কোনো ছবি ডাউনলোড লাগে না।</li>
-    </ul>
+    <div class="guide-head">
+      <h2>📘 গাইডলাইন</h2>
+      <p>ভিডিও দেখে শিখুন, তারপর ধাপে ধাপে কার্ড পড়ুন — লগইন থেকে রেন্ডার পর্যন্ত সব এখানে।</p>
+    </div>
+    <div class="guide-top">
+      <div class="guide-video-card">
+        <h3>🎥 ভিডিও গাইডলাইন</h3>
+        <div class="guide-video-wrap" id="guideVideoWrap">
+          <video class="guide-video" controls preload="none" playsinline poster="splash.jpg" src="guide-video.mp4"></video>
+        </div>
+      </div>
+      <div class="guide-side">
+        <h3>🔍 গাইডে খুঁজুন</h3>
+        <input class="guide-search" id="guideSearch" type="search" placeholder="খুঁজুন… (যেমন: রেন্ডার, ভয়েস, থাম্বনেইল)">
+        <div class="guide-quick">
+          <span>দ্রুত ধাপ:</span>
+          <span class="chip">১ লগইন</span><span class="chip">২ গল্প</span><span class="chip">৩ চরিত্র</span><span class="chip">৯ রেন্ডার</span><span class="chip">১০ ফ্ল্যাট+3D</span>
+        </div>
+        <p class="guide-note">প্রতিটা লাইনের জন্য আলাদা সিন — এক শটে একটাই লাইন। রেন্ডার শেষ হলে ভিডিও অটোমেটিক ডাউনলোড হবে।</p>
+      </div>
+      <article class="guide-card guide-json-card"><div class="gic">🧩</div><h3>JSON কাঠামো</h3><pre id="schemaPre"></pre></article>
+    </div>
+    <div class="guide-cards" id="guideCards">
+      <article class="guide-card"><div class="gic">🔐</div><h3>১. Gmail লগইন</h3><p>ওয়েবসাইট বা অ্যাপ খুললে প্রথমে হোম পেজ আসবে। "🎬 স্টুডিওতে যান" চাপলে লগইন পৃষ্ঠা — Gmail দিয়ে লগইন করলেই স্টুডিও খুলবে। একবার লগইন থাকলে পরেরবার সরাসরি স্টুডিও। অ্যাপে লগইন অ্যাপের ভেতরেই হবে, ব্রাউজারে যেতে হবে না।</p></article>
+      <article class="guide-card"><div class="gic">✍️</div><h3>২. গল্প লেখা</h3><p><b>লেখা → JSON</b> ট্যাবে গল্প লিখে <b>"🎬 গল্প থেকে ভিডিও বানান"</b> চাপলেই সাইট নিজে গল্প বিশ্লেষণ করে JSON বানাবে — প্রতিটা লাইনের আলাদা সিন, বক্তা/চরিত্র/ব্যাকগ্রাউন্ড/অভিনয় মিলিয়ে। সংলাপ উদ্ধৃতিতে ("...") বা "নাম: সংলাপ" লিখলে বক্তা ঠিক চিনবে। চাইলে বাইরে থেকে বানানো JSON-ও বসিয়ে লোড করা যায়।</p></article>
+      <article class="guide-card"><div class="gic">🧑‍🎨</div><h3>৩. চরিত্র ও দৃশ্য</h3><p><b>লাইব্রেরি</b>তে ১১৯টি চরিত্র, ৮৮টি ব্যাকগ্রাউন্ড, ২২৯টি প্রপস। কার্ডে ক্লিক করলে শটে যোগ হবে। এডিটিং প্যানেলে চরিত্রের জায়গা, আকার, এক্সপ্রেশন, জেসচার বদলানো যায়।</p></article>
+      <article class="guide-card"><div class="gic">💬</div><h3>৪. সংলাপ ও অভিনয়</h3><p>শটে সংলাপ লিখলে চরিত্র নিজেই কথা বলে — মুখ নড়ে, মাথা-শরীর দোলে, এক্সপ্রেশন অনুযায়ী হাতের ভঙ্গি বদলায়। শ্রোতা চরিত্ররা চোখ পিটপিট করে।</p></article>
+      <article class="guide-card"><div class="gic">🎙️</div><h3>৫. অটোমেটিক ভয়েস, মিউজিক ও ইফেক্ট</h3><p>JSON তৈরি/লোড হলেই প্রতিটা লাইনের <b>অটোমেটিক ভয়েস</b> তৈরি হয় — চরিত্র অনুযায়ী পুরুষ/মহিলা/শিশু/বৃদ্ধ কণ্ঠ, মুখ ও সাবটাইটেল ভয়েসের সঙ্গে মিলে, রেন্ডারেও যায়। সঙ্গে গল্পের মুড অনুযায়ী <b>ব্যাকগ্রাউন্ড মিউজিক</b> (করুণ/আনন্দ/টানটান/ভৌতিক/রোমান্টিক/বাঁশি), আবহ শব্দ আর সিন অনুযায়ী <b>সাউন্ড ইফেক্ট</b> (দরজা, ঘণ্টি, বজ্র, বৃষ্টি, ফোন…)। অডিও প্যানেলে বন্ধ/আবার তৈরি করা যায়; নিজের ভয়েস ফাইল দিলে সেটাই চলবে।</p></article>
+      <article class="guide-card"><div class="gic">📝</div><h3>৬. সাবটাইটেল (SRT)</h3><p>বর্ণনা ও সংলাপ থেকে SRT ফাইল বানিয়ে YouTube ভিডিওতে সাবটাইটেল হিসেবে আপলোড করা যায়। ভিডিওতে সাবটাইটেল দেখানো/লুকানোও যায়।</p></article>
+      <article class="guide-card"><div class="gic">🖼️</div><h3>৭. থাম্বনেইল</h3><p>পছন্দের ফ্রেমে থামিয়ে বড় বাংলা টাইটেল লিখে থাম্বনেইল ডাউনলোড করুন — 16:9-তে 1280×720, 9:16-তে 1080×1920।</p></article>
+      <article class="guide-card"><div class="gic">📐</div><h3>৮. ভিডিওর সাইজ 9:16 / 16:9</h3><p>প্রিভিউর নিচে <b>16:9 YouTube</b> বা <b>9:16 Shorts/Reels</b> বাছুন — প্রিভিউ, রেন্ডার, থাম্বনেইল সব সেই সাইজে হবে। 9:16 রেন্ডার 720×1280 / 1080×1920।</p></article>
+      <article class="guide-card"><div class="gic">🎞️</div><h3>৯. রেন্ডার</h3><p>রেন্ডার চাপলে পপ-আপে লাইভ প্রিভিউ, শতাংশ ও বাকি সময় দেখাবে। ফ্রেম-বাই-ফ্রেম রেন্ডার বলে ধীর ফোনেও সিঙ্ক ঠিক থাকে। শেষ হলে ভিডিও অটোমেটিক ডাউনলোড হবে; শেষ ১০টা ভিডিও হিস্টোরিতে থাকবে। লম্বা ভিডিওতে 720p নিরাপদ। রেন্ডার প্যানেলে <b>⏱️ ভিডিওর দৈর্ঘ্য (ম্যানুয়াল)</b> ঘরে মিনিট/সেকেন্ড বসালে সব শটের সময় আনুপাতিকভাবে বদলে মোট দৈর্ঘ্য ঠিক ততটাই হবে (2D ও ফ্ল্যাট+3D দুটোতেই); ভয়েসের লাইন কাটা যাবে না বলে তার চেয়ে ছোট করা যাবে না।</p></article>
+      <article class="guide-card"><div class="gic">🎬</div><h3>১০. ফ্ল্যাট+3D মোড</h3><p>ওপরের "🎬 ফ্ল্যাট+3D" বাটনে ৪২টি 3D দৃশ্যের আলাদা মোড। গল্পের প্রতিটা লাইন = একটি সিন। আবহাওয়া, ভঙ্গি, মেজাজ অনুযায়ী মিউজিক আর নিজের ভয়েস দেওয়া যায়। 3D রেন্ডার রিয়েল-টাইমে হয় — রেন্ডারের সময় পর্দা খোলা রাখুন।</p></article>
+      <article class="guide-card"><div class="gic">👑</div><h3>১১. প্রিমিয়াম</h3><p>প্রিমিয়াম মোড বন্ধ থাকলে সব সম্পূর্ণ ফ্রি। চালু হলে প্রথমে ফ্রি ট্রায়াল, তারপর বিকাশ/নগদে টাকা পাঠিয়ে TrxID জমা দিলে অ্যাডমিন যাচাই করে প্রিমিয়াম চালু করবেন।</p></article>
+      <article class="guide-card"><div class="gic">⌨️</div><h3>১২. শর্টকাট ও অটোসেভ</h3><p>Space = চালান/থামান, ←/→ = ৫ সেকেন্ড পেছনে/সামনে, F = পুরো পর্দা, Ctrl+Z/Y = undo/redo। প্রজেক্ট নিজে থেকেই সেভ থাকে।</p></article>
+    </div>
   </div>
 </section>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="js/core.js"></script>
-<script src="js/characters.js"></script>
-<script src="js/backgrounds.js"></script>
-<script src="js/elements.js"></script>
-<script src="js/props.js"></script>
-<script src="js/extra.js"></script>
-<script src="js/props2.js"></script>
-<script src="js/renderer.js"></script>
-<script src="js/sample.js"></script>
-<script src="js/style2.js"></script>
-<script src="js/pack3.js"></script>
-<script src="js/pack4.js"></script>
-<script src="js/style5.js"></script>
-<script src="js/pack6.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/app.js"></script>
-<script src="js/editor.js"></script>
-<script src="js/flat3d.js"></script>
-<script src="js/flat3d-pack2.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/config.js"></script>
-<script src="js/account.js"></script>
+<nav class="bottom-nav" id="bottomNav" aria-label="প্রধান ন্যাভিগেশন">
+  <button data-nav="studio" class="on"><span>🏠</span>হোম</button>
+  <button data-nav="library"><span>🎞️</span>লাইব্রেরি</button>
+  <button data-nav="new" class="bn-new"><span class="bn-plus">➕</span>নতুন</button>
+  <button data-nav="script"><span>✍️</span>লেখা</button>
+  <button data-nav="guide"><span>📘</span>গাইড</button>
+  <a href="/my-videos.html" class="bn-link" onclick="location.href='/my-videos.html';return false"><span>🎬</span>আমার ভিডিও</a>
+</nav>
+
+<footer class="dev-footer">
+  <div class="dev-wrap">
+    <div class="dev-icon"><img src="icon-512.png" alt="Cartoon Studio Bangla" width="512" height="512"></div>
+    <div class="dev-info">
+      <div class="dev-title">Cartoon Studio Bangla</div>
+      <div>Developer: <b>Md Ashik Ahmed</b></div>
+      <div>Mobile<span class="dev-long"> number</span>: <a href="tel:+8801303216921">+8801303216921</a> (<a href="https://wa.me/8801303216921" target="_blank" rel="noopener">WhatsApp</a>)</div>
+      <div><span class="dev-long">Support </span>Email: <a href="mailto:cartoonstudiobangla@yahoo.com?subject=Cartoon%20Studio%20Bangla%20%E0%A6%B8%E0%A6%BE%E0%A6%AA%E0%A7%8B%E0%A6%B0%E0%A7%8D%E0%A6%9F">cartoonstudiobangla@yahoo.com</a></div>
+      <div>Facebook: <a href="https://facebook.com/mdashikahmed02" target="_blank" rel="noopener">facebook.com/mdashikahmed02</a></div>
+    </div>
+    <div class="dev-actions">
+      <div class="dev-sites">
+        <span><span class="dev-long">Social Media Service Provider: </span><span class="dev-short">Social: </span><a href="https://ashikcreativestudio.vercel.app" target="_blank" rel="noopener">ashikcreativestudio.vercel.app</a></span>
+        <span><span class="dev-long">Domain And Hosting: </span><span class="dev-short">Hosting: </span><a href="https://dharahost.vercel.app" target="_blank" rel="noopener">dharahost.vercel.app</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script defer src="js/core.js?v=218"></script>
+<script defer src="js/characters.js?v=218"></script>
+<script defer src="js/backgrounds.js?v=218"></script>
+<script defer src="js/elements.js?v=218"></script>
+<script defer src="js/props.js?v=218"></script>
+<script defer src="js/extra.js?v=218"></script>
+<script defer src="js/props2.js?v=218"></script>
+<script defer src="js/renderer.js?v=218"></script>
+<script defer src="js/sample.js?v=218"></script>
+<script defer src="js/style2.js?v=218"></script>
+<script defer src="js/pack3.js?v=218"></script>
+<script defer src="js/pack4.js?v=218"></script>
+<script defer src="js/style5.js?v=218"></script>
+<script defer src="js/pack6.js?v=218"></script>
+<script defer src="js/sound.js?v=218"></script>
+<script defer src="js/mp4-muxer.js?v=218"></script>
+<script defer src="js/autostory.js?v=218"></script>
+<script defer src="js/autovoice.js?v=218"></script>
+<script defer src="js/app.js?v=218"></script>
+<script defer src="js/editor.js?v=218"></script>
+<script defer src="js/offline-render.js?v=218"></script>
+<script defer src="js/extras.js?v=218"></script>
+<script defer src="js/proui.js?v=218"></script>
+<script defer src="js/update.js?v=218"></script>
+<script defer src="js/auth-config.js?v=218"></script>
+<script defer src="js/auth.js?v=218"></script>
+<script defer src="js/push.js?v=218"></script>
+<script defer src="js/landing.js?v=218"></script>
+<script defer src="js/sidebar.js?v=218"></script>
+<script defer src="js/desktop.js?v=218"></script>
+<script defer src="js/footer.js?v=218"></script>
+<script>
+/* ফ্ল্যাট+3D lazy-load: 854KB বান্ডল শুধু বাটনে চাপ দিলেই লোড হয় */
+(function(){var b=document.getElementById('f3stub');if(!b)return;var loading=false;
+var pf=false;function prefetch(){if(pf)return;pf=true;['js/flat3d.js','js/flat3d-pack2.js'].forEach(function(u){var l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=u+'?v=218';document.head.appendChild(l);});}
+b.addEventListener('pointerenter',prefetch);b.addEventListener('touchstart',prefetch,{passive:true});
+if(window.requestIdleCallback)requestIdleCallback(prefetch,{timeout:6000});else setTimeout(prefetch,6000);
+b.addEventListener('click',function(){
+  var open=document.getElementById('f3open');if(open){open.click();return;}
+  if(loading)return;loading=true;var old=b.textContent;b.textContent='🎬 3D লোড হচ্ছে…';b.disabled=true;
+  var sc=document.createElement('script');sc.src='js/flat3d.js?v=218';
+  sc.onload=function(){var p=document.createElement('script');p.src='js/flat3d-pack2.js?v=218';
+    var done=function(){b.remove();var o=document.getElementById('f3open');if(o)o.click();};
+    p.onload=done;p.onerror=done;document.body.appendChild(p);};
+  sc.onerror=function(){loading=false;b.disabled=false;b.textContent=old;alert('3D মোড লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন');};
+  document.body.appendChild(sc);
+});})();
+</script>
 </body>
 </html>

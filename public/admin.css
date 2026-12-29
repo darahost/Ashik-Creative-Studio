@@ -1,0 +1,969 @@
+@font-face{font-family:"SolaimanLipi";src:url("fonts/SolaimanLipi.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"SolaimanLipi";src:url("fonts/SolaimanLipi-Bold.ttf") format("truetype");font-weight:600 900;font-style:normal;font-display:swap}
+/* CR Bangla Admin — চারকোল কালো + হলুদ #FFD21F প্রো-এডিটর ধাঁচ */
+:root{
+  --bg:#0d0d0f; --bg2:#151519; --card:#1b1b21; --card2:#22222a;
+  --line:#2c2c36; --text:#f5f5f7; --muted:#a7a7b3;
+  --yellow:#FFD21F; --yellow-dark:#1a1600;
+  --green:#2ecc71; --red:#ff5252; --blue:#4da3ff; --orange:#ff9f43;
+  --fs-small:11px;--fs-ui:13px;--fs-body:14px;--fs-title:17px;--fs-head:20px;--radius:18px; --shadow:0 10px 28px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font-family:inherit}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(900px 500px at 85% -10%,#2a2408 0%,transparent 55%),var(--bg);
+  color:var(--text); min-height:100vh;
+  font-family:"SolaimanLipi","Hind Siliguri","Noto Sans Bengali","Nirmala UI",system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-size:var(--fs-body); line-height:1.55;
+}
+.hidden{display:none!important}
+h1,h2,h3{margin:0;line-height:1.3}
+p{margin:8px 0}
+code{background:var(--card2);padding:1px 7px;border-radius:7px;color:var(--yellow);font-size:.9em}
+.muted{color:var(--muted)}
+.error{color:var(--red);font-weight:600}
+.hint{color:var(--muted);font-size:var(--fs-body)}
+
+/* স্প্ল্যাশ */
+.splash{position:fixed;inset:0;z-index:100;background:#000;transition:opacity .5s ease}
+.splash img{width:100%;height:100%;object-fit:cover;display:block}
+.splash.gone{opacity:0;pointer-events:none}
+.splash-bar{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);
+  width:150px;height:5px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.splash-bar span{display:block;height:100%;width:40%;border-radius:99px;background:var(--yellow);
+  animation:splashslide 1s ease-in-out infinite alternate}
+@keyframes splashslide{from{transform:translateX(-60%)}to{transform:translateX(210%)}}
+
+/* গেট পর্দা (সেটআপ/লগইন/নিষেধ/লোডিং) */
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 16px}
+.gate-card{width:100%;max-width:430px;background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+  padding:28px 24px;text-align:center;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.gate-card h1{font-size:var(--fs-head);margin:14px 0 6px}
+.gate-card p{color:var(--muted)}
+.gate-card.center{padding:44px 24px}
+.logo-card{background:#fff;border-radius:18px;padding:14px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.logo-card img{width:100%;display:block;border-radius:10px}
+.gate-icon{width:92px;height:92px;border-radius:24px;box-shadow:var(--shadow)}
+.pill{display:inline-block;margin-top:18px;padding:4px 14px;border-radius:99px;
+  background:rgba(255,210,31,.14);color:var(--yellow);font-weight:700;font-size:var(--fs-ui);
+  border:1px solid rgba(255,210,31,.4)}
+.pill-red{background:rgba(255,82,82,.13);color:var(--red);border-color:rgba(255,82,82,.45)}
+.spinner{width:52px;height:52px;margin:0 auto 16px;border-radius:50%;
+  border:5px solid var(--line);border-top-color:var(--yellow);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* বাটন */
+.btn{border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:var(--fs-body);
+  padding:11px 20px;border-radius:14px;display:inline-flex;align-items:center;gap:10px;
+  justify-content:center;transition:transform .12s ease,filter .12s ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--yellow);color:var(--yellow-dark);box-shadow:0 6px 18px rgba(255,210,31,.28)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-big{width:100%;padding:15px 20px;font-size:var(--fs-body);margin-top:18px;border-radius:16px}
+.btn-sm{padding:7px 14px;font-size:var(--fs-body);border-radius:11px}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.g-icon{width:22px;height:22px;background:#fff;border-radius:50%;padding:2px}
+.icon-btn{background:var(--card2);border:1px solid var(--line);color:var(--yellow);
+  width:42px;height:42px;border-radius:13px;display:grid;place-items:center;cursor:pointer}
+.icon-btn svg{width:22px;height:22px;fill:currentColor}
+.icon-btn.spinning svg{animation:spin .8s linear infinite}
+
+/* টপবার + কনটেন্ট + ট্যাববার */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;
+  padding:12px 16px;background:rgba(13,13,15,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.topbar-icon{width:44px;height:44px;border-radius:13px;object-fit:cover;display:block;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.topbar-title{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.topbar-title strong{font-size:var(--fs-title)}
+.topbar-title span{color:var(--yellow);font-size:var(--fs-ui);font-weight:600}
+.content{max-width:760px;margin:0 auto;padding:18px 16px 108px}
+.page-title{font-size:var(--fs-head);margin:4px 2px 16px}
+.page-title::after{content:"";display:block;width:46px;height:4px;border-radius:99px;
+  background:var(--yellow);margin-top:7px}
+.tab-page{animation:rise .35s ease}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:rgba(21,21,25,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tab{flex:1;background:none;border:0;cursor:pointer;font-family:inherit;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;
+  border-radius:14px;font-size:var(--fs-ui);font-weight:600;transition:color .15s,background .15s}
+.tab svg{width:24px;height:24px;fill:currentColor}
+.tab.active{color:var(--yellow-dark);background:var(--yellow);box-shadow:0 6px 16px rgba(255,210,31,.3)}
+
+/* কার্ড ও পরিসংখ্যান */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-head h3{font-size:var(--fs-body)}
+.card-sub{color:var(--muted);font-size:var(--fs-ui)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.stat-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;
+  display:flex;flex-direction:column;gap:3px}
+.stat-card strong{font-size:2.1rem;line-height:1.15}
+.stat-label{color:var(--muted);font-weight:600}
+.stat-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;margin-bottom:8px}
+.stat-icon svg{width:25px;height:25px;fill:#141414}
+.stat-icon.yellow{background:var(--yellow)}
+.stat-icon.blue{background:var(--blue)}
+.stat-icon.green{background:var(--green)}
+.stat-icon.red{background:var(--red)}
+
+/* ৭ দিনের গ্রাফ */
+.chart{display:flex;align-items:flex-end;gap:10px;height:168px;padding-top:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar-val{font-weight:700;font-size:var(--fs-ui);color:var(--yellow)}
+.bar-track{width:100%;max-width:44px;flex:1;display:flex;align-items:flex-end;
+  background:rgba(255,255,255,.05);border-radius:10px;overflow:hidden}
+.bar{width:100%;border-radius:10px 10px 0 0;min-height:4px;
+  background:linear-gradient(180deg,#ffe45e,var(--yellow) 55%,#e0ae00);
+  transition:height .6s ease}
+.bar-col.today .bar{background:linear-gradient(180deg,#7ee2a8,var(--green))}
+.bar-col.today .bar-val{color:var(--green)}
+.bar-day{color:var(--muted);font-size:var(--fs-ui);font-weight:600}
+
+/* সাইট অবস্থা */
+.site-status{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center}
+.gate .site-status{margin-top:16px}
+.status-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;
+  background:var(--card2);border:1px solid var(--line);font-weight:600;font-size:var(--fs-body)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--green);box-shadow:0 0 0 4px rgba(46,204,113,.18)}
+.dot.off{background:var(--red);box-shadow:0 0 0 4px rgba(255,82,82,.16)}
+
+/* ইউজার তালিকা */
+.toolbar{display:flex;gap:10px;margin-bottom:8px}
+.search-box{flex:1;display:flex;align-items:center;gap:9px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.search-box svg{width:21px;height:21px;fill:var(--muted);flex:none}
+.search-box input{flex:1;background:none;border:0;outline:0;color:var(--text);
+  font-family:inherit;font-size:var(--fs-body);padding:13px 0;min-width:0}
+select{background:var(--card);color:var(--text);border:1px solid var(--line);
+  border-radius:14px;padding:0 10px;font-family:inherit;font-weight:600;font-size:var(--fs-body)}
+.list-count{color:var(--muted);margin:6px 2px 12px;font-size:var(--fs-body)}
+.user-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:13px}
+.user-top{display:flex;gap:13px;align-items:center}
+.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;
+  border:2px solid var(--yellow);background:var(--card2)}
+.avatar-fallback{display:grid;place-items:center;font-size:var(--fs-head);font-weight:700;
+  color:var(--yellow-dark);background:var(--yellow)}
+.avatar-lg{width:72px;height:72px;border-radius:20px;object-fit:cover}
+.user-main{flex:1;min-width:0}
+.user-name{font-weight:700;font-size:var(--fs-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-email{color:var(--muted);font-size:var(--fs-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:var(--fs-ui);font-weight:700;flex:none}
+.badge-active{background:rgba(46,204,113,.16);color:var(--green);border:1px solid rgba(46,204,113,.45)}
+.badge-blocked{background:rgba(255,82,82,.15);color:var(--red);border:1px solid rgba(255,82,82,.45)}
+.badge-deleted{background:rgba(167,167,179,.15);color:var(--muted);border:1px solid var(--line)}
+.user-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin:14px 0;
+  padding:12px;background:rgba(255,255,255,.035);border-radius:13px;font-size:var(--fs-body)}
+.user-meta span{color:var(--muted)}
+.user-meta b{font-weight:600}
+.user-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn-block{background:rgba(255,159,67,.16);color:var(--orange);border:1px solid rgba(255,159,67,.5)}
+.btn-unblock{background:rgba(46,204,113,.15);color:var(--green);border:1px solid rgba(46,204,113,.5)}
+.btn-delete{background:rgba(255,82,82,.13);color:var(--red);border:1px solid rgba(255,82,82,.5)}
+
+/* ফর্ম */
+.form-card h3{margin-bottom:14px;font-size:var(--fs-title)}
+.form-card label{display:block;font-weight:600;margin-bottom:15px}
+.form-card input[type=text],.form-card input[type=url],.form-card textarea{
+  width:100%;margin-top:7px;background:var(--bg2);color:var(--text);
+  border:1px solid var(--line);border-radius:13px;padding:13px 14px;
+  font-family:inherit;font-size:var(--fs-body);outline:0;resize:vertical}
+.form-card input:focus,.form-card textarea:focus{border-color:var(--yellow);
+  box-shadow:0 0 0 3px rgba(255,210,31,.18)}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+.switch-row{display:flex!important;align-items:center;gap:12px;cursor:pointer}
+.switch-row>span:first-child{flex:1}
+.switch-row input{display:none}
+.switch{width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;
+  transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;
+  border-radius:50%;background:#fff;transition:transform .2s}
+.switch-row input:checked + .switch{background:var(--green)}
+.switch-row input:checked + .switch::after{transform:translateX(22px)}
+
+/* ঘোষণা কার্ড */
+.ann-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:17px;margin-bottom:13px}
+.ann-card.inactive{opacity:.62}
+.ann-head{display:flex;gap:10px;align-items:flex-start}
+.ann-head h3{flex:1;font-size:var(--fs-body)}
+.ann-body{color:var(--muted);white-space:pre-wrap}
+.ann-date{color:var(--muted);font-size:var(--fs-ui)}
+.ann-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+
+/* অ্যাকাউন্ট */
+.account-card{display:flex;gap:16px;align-items:center}
+.account-card strong{display:block;font-size:var(--fs-title)}
+.account-card .muted{display:block;margin:2px 0 8px;word-break:break-all}
+
+/* খালি / লোডিং অবস্থা */
+.empty{text-align:center;padding:44px 22px;background:var(--card);
+  border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty img{width:84px;height:84px;border-radius:22px;margin-bottom:14px;opacity:.92}
+.empty h3{color:var(--text);margin-bottom:5px}
+.skeleton{border-radius:var(--radius);height:128px;margin-bottom:13px;
+  background:linear-gradient(100deg,var(--card) 40%,var(--card2) 50%,var(--card) 60%);
+  background-size:200% 100%;animation:shimmer 1.2s infinite}
+@keyframes shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+
+/* ডায়ালগ ও টোস্ট */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.68);
+  display:flex;align-items:center;justify-content:center;padding:20px}
+.dialog{width:100%;max-width:400px;background:var(--card2);border:1px solid var(--line);
+  border-radius:22px;box-shadow:var(--shadow);padding:24px;animation:rise .3s ease}
+.dialog p{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:70;
+  background:var(--yellow);color:var(--yellow-dark);font-weight:700;
+  padding:12px 22px;border-radius:99px;box-shadow:var(--shadow);max-width:92vw;text-align:center;
+  animation:rise .3s ease}
+.toast.err{background:var(--red);color:#fff}
+@media (min-width:640px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.lp-edit-row{display:flex;gap:6px;margin:0 0 8px;align-items:center}
+.lp-edit-row input{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid var(--line,#333);background:var(--field,#111);color:inherit}
+.lp-edit-btns{display:flex;gap:4px;flex:none}
+.lp-edit-btns button{padding:9px 11px;border-radius:9px;border:1px solid var(--line,#333);background:transparent;color:inherit;cursor:pointer}
+
+/* ইমেইল/ইউজারনেম লগইন-রেজিস্ট্রেশন */
+.auth-div{display:flex;align-items:center;gap:10px;color:var(--muted,#a6a6b0);font-size:var(--fs-ui);margin:18px 0 14px}
+.auth-div:before,.auth-div:after{content:"";flex:1;border-top:1px solid var(--line,#333)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(127,127,127,.12);border-radius:12px;padding:5px;margin:0 0 14px}
+.auth-tabs button{border:0;background:transparent;color:var(--muted,#a6a6b0);font-weight:800;padding:10px;border-radius:9px;cursor:pointer;font-size:var(--fs-body)}
+.auth-tabs button.on{background:#FFD21F;color:#4a3800}
+.auth-form{display:grid;gap:10px;text-align:left}
+.auth-form.hidden{display:none}
+.auth-form label{font-size:var(--fs-ui);font-weight:700;color:var(--muted,#a6a6b0);display:grid;gap:5px}
+.auth-form input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line,#333);background:var(--field,#111);color:inherit;font-size:var(--fs-body)}
+.auth-form input:focus{outline:2px solid #FFD21F;border-color:transparent}
+.auth-link{background:none;border:0;color:#d8a90f;font-weight:700;cursor:pointer;font-size:var(--fs-body);padding:4px}
+
+/* ===== অ্যাডমিন: মূল সাইটের একই ডিজাইন ভাষা (v2.29) ===== */
+body{font-size:var(--fs-body)}
+h1{font-size:var(--fs-head)} h2{font-size:var(--fs-title)} h3{font-size:var(--fs-body)}
+.btn{font-size:var(--fs-ui);padding:9px 16px;border-radius:10px;min-height:38px}
+input,select,textarea{font-size:var(--fs-ui)}
+label{font-size:var(--fs-ui)}
+.card,.gate-card{border-radius:14px}
+.gate-card{padding:22px 20px}
+.hint,.muted{font-size:var(--fs-ui)}
+@media(max-width:767px){.gate{padding:16px 12px}.btn{min-height:42px}}
+
+/* ===== লগইন কার্ড ফন্ট স্কেল সমান (v2.30) ===== */
+.gate-card h1{font-size:var(--fs-head)}
+.gate-card p{font-size:var(--fs-body)}
+.pill{font-size:var(--fs-body)}
+.auth-div{font-size:var(--fs-body)}
+.auth-form label{font-size:var(--fs-body)}
+.auth-form input{font-size:var(--fs-body)}
+.auth-form input::placeholder{font-size:var(--fs-body)}
+.auth-link{font-size:var(--fs-body)}
+.auth-tabs button{font-size:var(--fs-body)}
+.btn-big{font-size:var(--fs-body)}
+@media(max-width:767px){.auth-form input{font-size:16px}}
+
+/* ===== অ্যাডমিন লেআউট গোছানো (v2.32, Dark) ===== */
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.row>*{min-width:0}
+.card,.panel,.item{overflow-x:clip;min-width:0}
+input,select,textarea{max-width:100%}
+img,video,canvas{max-width:100%}
+table{display:block;overflow-x:auto;max-width:100%}
+.tabbar{display:flex;flex-wrap:nowrap}
+.tabbar button{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs,.subnav,.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.tabs button,.subnav button,.chips button{flex:none;white-space:nowrap}
+h1,h2,h3,p,span,b,small,label{overflow-wrap:break-word}
+
+/* ===== অডিট ঠিক: ফর্ম থিম, ডেস্কটপ চওড়া, চার্ট 0, সংখ্যা কাটা =====
+   থিম মূল সাইটের একই: html[data-theme] (cs-theme / সিস্টেম পছন্দ) */
+:root{--field:#101014;color-scheme:dark}
+html[data-theme="light"]{
+  --bg:#f4f4f1;--bg2:#ffffff;--card:#ffffff;--card2:#f7f7f4;
+  --line:#dededa;--text:#17171b;--muted:#62626c;--field:#ffffff;
+  --shadow:0 8px 24px rgba(23,23,27,.10);color-scheme:light;
+}
+html[data-theme="light"] body{background:var(--bg)}
+html[data-theme="light"] .topbar{background:rgba(255,255,255,.92)}
+html[data-theme="light"] .tabbar{background:rgba(255,255,255,.95)}
+html[data-theme="light"] .topbar-title span,
+html[data-theme="light"] .pill,
+html[data-theme="light"] .bar-val,
+html[data-theme="light"] code{color:#8a6d00}
+html[data-theme="light"] .user-meta,
+html[data-theme="light"] .auth-tabs{background:rgba(0,0,0,.04)}
+html[data-theme="light"] .dialog{background:var(--card)}
+
+/* সব ইনপুট এক ধাঁচে, থিম অনুযায়ী (ডার্কে সাদা নয়) */
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{
+  width:100%;max-width:100%;min-height:44px;box-sizing:border-box;
+  background:var(--field);color:var(--text);
+  border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px;font-family:inherit;font-size:var(--fs-body);
+  line-height:1.5;outline:0;
+}
+textarea{min-height:92px;resize:vertical}
+select{cursor:pointer}
+select option{background:var(--card);color:var(--text)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,31,.18)}
+input:-webkit-autofill{-webkit-text-fill-color:var(--text);
+  -webkit-box-shadow:0 0 0 1000px var(--field) inset;caret-color:var(--text)}
+.search-box input{background:transparent;border:0;box-shadow:none;min-height:0}
+.toolbar select{width:auto;flex:none}
+@media(max-width:767px){
+  input:not([type="checkbox"]),select,textarea{font-size:16px}
+}
+
+/* প্রিমিয়াম/ল্যান্ডিং ফর্ম: লেবেল উপরে, মান নিচে — এক ধাঁচে */
+.field{display:grid;gap:6px;margin:0 0 14px;min-width:0}
+.field>span{font-size:var(--fs-ui);font-weight:700;color:var(--muted);
+  line-height:1.4}
+form[data-dup="premium-form"] h4,form[data-dup="landing-form"] h4{
+  font-size:var(--fs-body);margin:18px 0 10px;padding-top:14px;
+  border-top:1px solid var(--line)}
+form[data-dup="landing-form"] .btn-ghost{margin-bottom:8px}
+form[data-dup="premium-form"] .muted,
+form[data-dup="landing-form"] .muted{margin-top:10px}
+
+/* স্লাইডার/ফিচার/ধাপ সম্পাদনার সারি */
+.lp-edit-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;align-items:stretch}
+.lp-edit-row input{flex:1 1 150px;min-width:0;width:auto}
+.lp-edit-row input[data-f="icon"]{flex:0 1 72px;text-align:center}
+.lp-edit-btns{display:flex;gap:4px;flex:none}
+.lp-edit-btns button{min-width:42px;min-height:44px;padding:8px 10px;
+  border-radius:10px;border:1px solid var(--line);background:var(--card2);
+  color:var(--text);cursor:pointer;font-family:inherit}
+[data-dup="lp-slider-list"]:empty::after,
+[data-dup="lp-features-list"]:empty::after,
+[data-dup="lp-steps-list"]:empty::after{
+  content:"কোনো আইটেম নেই — নিচের বাটনে যোগ করুন";
+  display:block;color:var(--muted);font-size:var(--fs-ui);
+  border:1.5px dashed var(--line);border-radius:12px;
+  padding:14px;text-align:center;margin-bottom:10px}
+
+/* ৭ দিনের চার্ট: 0 হলে স্তম্ভ নেই, ট্র্যাকের ভরা কলামও নয় */
+.bar-track{background:transparent;border-bottom:2px solid var(--line);
+  border-radius:0;overflow:visible}
+.bar{min-height:0}
+.bar.zero{height:0!important;min-height:0;background:transparent}
+
+/* ইউজার সংখ্যার প্রথম অক্ষর যেন না কাটে */
+.stat-card{overflow:visible;min-width:0}
+.stat-card strong{display:block;font-size:clamp(26px,6vw,34px);
+  line-height:1.3;padding-inline-start:3px;overflow:visible;white-space:nowrap}
+.list-count{padding-inline-start:3px}
+
+/* ডেস্কটপ: চওড়া লেআউট, দুপাশে বিশাল ফাঁকা নয় */
+@media(min-width:1024px){
+  .content{max-width:1180px;padding:24px 28px 124px}
+  .topbar{padding-left:max(28px,calc((100% - 1180px)/2 + 28px));
+    padding-right:max(28px,calc((100% - 1180px)/2 + 28px))}
+  .tabbar{left:50%;right:auto;transform:translateX(-50%);
+    width:min(720px,calc(100% - 32px));bottom:14px;
+    border:1px solid var(--line);border-radius:20px;
+    padding:8px;box-shadow:var(--shadow)}
+  .toast{bottom:112px}
+  .gate-card{max-width:460px}
+  .chart{height:190px}
+  .bar-track{max-width:72px}
+  /* ফর্মের ঘর দুই কলামে, টেক্সটএরিয়া পুরো চওড়া */
+  form[data-dup="premium-form"],form[data-dup="landing-form"]{
+    display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+  form[data-dup="premium-form"] .field:has(>textarea),
+  form[data-dup="landing-form"] .field:has(>textarea),
+  form[data-dup="premium-form"] .btn-big,
+  form[data-dup="landing-form"] .btn-big,
+  form[data-dup="premium-form"] .muted,
+  form[data-dup="landing-form"] .muted,
+  form[data-dup="landing-form"] h4,
+  form[data-dup="landing-form"] [data-dup$="-list"]{grid-column:1/-1}
+  form[data-dup="landing-form"] .btn-ghost{justify-self:start}
+  /* তালিকা দুই কলামে */
+  #user-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #user-list .user-card,#user-list .empty{margin-bottom:0}
+  #user-list .empty{grid-column:1/-1}
+  #tab-announcements:not(.hidden){display:grid;
+    grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+  #tab-announcements .page-title{grid-column:1/-1}
+  #ann-form{margin-bottom:0}
+  #ann-list .ann-card{margin-bottom:13px}
+}
+
+/* ===== v2.38: ব্যাকগ্রাউন্ড ছবি লেখার উপর নয়, ন্যাভ ফর্ম ঢাকবে না ===== */
+.splash.gone{display:none!important}
+@media(min-width:768px){.splash{display:none!important}}
+.content{padding-bottom:150px}
+html{scroll-padding-bottom:150px}
+@media(min-width:1024px){.content{padding-bottom:160px}}
+.lp-edit-row textarea{flex:1 1 100%;min-height:64px;width:100%}
+.lp-edit-row input[data-f="title"]{flex:1 1 160px}
+
+/* ===== v2.39: ভাসমান বটম ন্যাভ স্ক্রলে ফর্ম ঢাকবে না ===== */
+.content{padding-bottom:230px}
+html{scroll-padding-bottom:230px}
+.content input,.content select,.content textarea,.content button{scroll-margin-bottom:230px}
+@media(min-width:1024px){.content{padding-bottom:240px}html{scroll-padding-bottom:240px}}
+
+/* ===== v2.49 সব পৃষ্ঠার একদম নিচে ফুটার (Dark) ===== */
+body{display:flex;flex-direction:column}
+.gate{min-height:0;flex:1}
+#app{flex:1}
+.dev-footer{flex:none;border-top:1px solid var(--line);background:var(--bg2);
+  padding:18px 16px 112px;color:var(--muted);font-size:var(--fs-ui);line-height:1.8}
+.dev-wrap{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;max-width:1180px;margin:0 auto}
+.dev-icon img{width:72px;height:72px;border-radius:18px;display:block}
+.dev-info{min-width:0}
+.dev-info>div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev-title{color:var(--text);font-weight:800;font-size:var(--fs-title)}
+.dev-footer a{color:var(--yellow);font-weight:600;text-decoration:none;white-space:nowrap}
+.dev-footer a:hover{text-decoration:underline}
+.dev-actions{grid-column:1/-1}
+.dev-sites{text-align:center}
+.dev-sites span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev-long{display:none}
+html[data-theme="light"] .dev-footer a{color:#8a6d00}
+@media(min-width:1024px){
+  .dev-footer{overflow:hidden;padding:12px 14px 96px;
+    display:flex;align-items:flex-start;font-size:min(12px,.88vw);line-height:1}
+  .dev-wrap{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;
+    gap:clamp(8px,1vw,16px);width:100%;max-width:none}
+  .dev-icon{display:flex;align-items:center;flex:none;line-height:0}
+  .dev-icon img{width:28px;height:28px;border-radius:8px}
+  .dev-info{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(8px,1vw,16px);
+    flex:1 1 auto;min-width:0;justify-content:space-between}
+  .dev-info>div{white-space:nowrap;overflow:visible}
+  .dev-title{font-size:inherit}
+  .dev-actions{flex:none}
+  .dev-sites{display:flex;flex-wrap:nowrap;gap:clamp(8px,1vw,16px);text-align:left}
+  .dev-sites span{display:inline;white-space:nowrap;overflow:visible}
+}
+
+/* ===== v2.53 অ্যাডমিন লগইন: এক বক্সে বামে ব্র্যান্ড+Google, পাশে ফর্ম (Dark-এর ডেমো) ===== */
+.gate-card.gate-login{max-width:880px;padding:0;overflow:hidden}
+.gate-brand{padding:28px 24px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gate-brand .logo-card{width:150px;max-width:60%}
+.gate-brand #btn-login{width:100%}
+.gate-form{padding:24px;border-top:1px solid var(--line)}
+.gate-form .auth-div{margin-top:2px}
+@media(min-width:768px){
+  .gate-card.gate-login{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .gate-brand{padding:36px 32px;border-right:1px solid var(--line)}
+  .gate-form{padding:32px;border-top:0;display:flex;flex-direction:column;justify-content:center}
+}
+
+/* ===== v2.55 মোবাইল অ্যাডমিন লগইন আগের এক-কলাম লেআউট (Dark) ===== */
+@media(max-width:767px){
+  .gate-card.gate-login{max-width:430px;padding:22px 20px;overflow:visible}
+  .gate-brand{padding:0}
+  .gate-form{padding:0;border-top:0}
+  .gate-form .auth-div{margin-top:18px}
+}
+
+/* ফাইল আপলোড (গাইড ভিডিও ও স্লাইডার ছবি) */
+.lp-upload{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.lp-upload .muted{flex:1 1 100%;margin:0}
+.lp-file-btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.lp-upload-status{font-size:var(--fs-ui,13px);font-weight:700;color:#b8860b}
+.lp-edit-row .lp-file-btn{flex:none;min-width:42px;min-height:44px;justify-content:center;padding:8px 10px;border-radius:9px;border:1px solid var(--line,#333);background:transparent;color:inherit;font-size:17px}
+.lp-thumb{flex:none;width:56px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--line,#333)}
+
+/* v2.58 গাইড ভিডিও আপলোড লিংকের ঘরের সঙ্গেই একই লেআউটে */
+.guide-video-field>.muted{margin:0}
+.guide-video-link-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;min-width:0}
+.guide-video-link-row>input{flex:1 1 260px;min-width:0;width:auto}
+.guide-video-upload-btn{flex:0 1 auto;justify-content:center;text-align:center;white-space:normal}
+@media(max-width:560px){
+  .guide-video-link-row>input,.guide-video-upload-btn{flex-basis:100%}
+}
+@media(min-width:1024px){
+  form[data-dup="landing-form"] .guide-video-field{grid-column:1/-1}
+}
+
+/* ===== v2.63 মোবাইল ফুটার সেন্টারে (Dark) — ডেস্কটপ অপরিবর্তিত ===== */
+@media(max-width:767px){
+  .dev-footer{text-align:center}
+  .dev-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .dev-icon img{margin-left:auto;margin-right:auto}
+  .dev-info{text-align:center;max-width:100%}
+  .dev-info>div{text-align:center}
+  .dev-title{text-align:center}
+  .dev-actions{grid-column:1/-1;width:100%;text-align:center}
+  .dev-sites{text-align:center}
+  .dev-sites span{display:block;text-align:center}
+}
+
+/* ===== v2.64 মোবাইল ফুটার: Social লাইন এক লাইনে, নিচের গ্যাপ নেই (Dark ডেমো) ===== */
+@media(max-width:767px){
+  .dev-footer{padding-bottom:76px}
+  .dev-sites>span{display:block;text-align:center;white-space:nowrap;overflow:visible;
+    font-size:min(13px,3.05vw);line-height:1.7;letter-spacing:-.2px}
+  .dev-sites .dev-long{display:inline!important}
+  .dev-sites .dev-short{display:none!important}
+  .dev-sites a{white-space:nowrap}
+}
+
+/* ===== v2.68 মোবাইলে ফুটারের নিচের গ্যাপ নেই (Dark) =====
+   শুধু মোবাইল (≤767px), ডেস্কটপ অপরিবর্তিত। কন্টেন্টের বাড়তি
+   নিচের ফাঁকা (230px) সরানো — ফুটারই ট্যাববারের জায়গা দেয়।
+   ড্যাশবোর্ডে ফুটারে শুধু ট্যাববারের জায়গাটুকু; লগইন/সেটআপ/
+   denied পৃষ্ঠায় ট্যাববার নেই বলে গ্যাপ একদম নেই। */
+@media(max-width:767px){
+  .content{padding-bottom:16px}
+  .dev-footer{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+  body:has(#app.hidden) .dev-footer{padding-bottom:12px}
+}
+
+.dl-help p{margin:0 0 6px}
+.dl-help ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.dl-help li{line-height:1.55}
+.dl-help strong{color:var(--text)}
+
+/* পেমেন্ট লোগো/QR প্রিভিউ (প্রিমিয়াম কার্ড) */
+.prem-pay-thumb{width:64px;height:44px;object-fit:contain;background:#fff;padding:3px}
+.prem-pay-qr{width:64px;height:64px;object-fit:contain;background:#fff;padding:3px}
+
+/* ===== v3.27 মোবাইল ফুটার: সেন্টারে এক লেআউট বক্স, বামে লোগো+নাম, ডানে যোগাযোগ (Dark) =====
+   শুধু মোবাইল (≤767px) নতুন ডিজাইন; ডেস্কটপের এক-লাইন ফুটার আগের মতোই। */
+.dev-dev-label-full{display:none}
+.dev-paylogos{display:none}
+@media(min-width:768px){
+  .dev-footer .dev-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .dev-footer .dev-left{display:flex;align-items:center;gap:12px;min-width:0}
+  .dev-footer .dev-brand{display:flex;align-items:center;gap:14px;white-space:nowrap}
+  .dev-footer .dev-right{display:flex;align-items:center;gap:14px;white-space:nowrap;min-width:0}
+}
+@media(min-width:1024px){
+  .dev-footer .dev-left,.dev-footer .dev-brand{gap:clamp(8px,1vw,16px)}
+  .dev-footer .dev-right{flex:1 1 auto;justify-content:space-between;gap:clamp(8px,1vw,16px)}
+  .dev-footer .dev-line{white-space:nowrap;line-height:1}
+  .dev-footer .dev-brand .dev-title{font-size:inherit;font-weight:800;margin:0;white-space:nowrap}
+}
+@media(min-width:1024px) and (max-width:1279px){
+  .dev-footer .dev-brand .dev-title{display:none!important}
+}
+@media(max-width:767px){
+  .dev-footer{text-align:left}
+  .dev-footer .dev-wrap{display:grid!important;grid-template-columns:minmax(76px,26%) minmax(0,1fr)!important;
+    gap:10px;align-items:center;justify-items:stretch;max-width:560px;margin:0 auto;
+    padding:14px 10px;border:1px solid rgba(128,128,140,.35);border-radius:18px;
+    background:rgba(128,128,140,.08);box-sizing:border-box;text-align:left}
+  .dev-footer .dev-left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0}
+  .dev-footer .dev-icon img{width:52px;height:52px;border-radius:16px;margin:0;box-shadow:none}
+  .dev-footer .dev-brand{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+  .dev-footer .dev-brand .dev-title{font-size:13.5px;line-height:1.25;text-align:center;margin:0}
+  .dev-footer .dev-developer{font-size:10.5px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+  .dev-footer .dev-dev-label-full{display:inline}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-right{display:flex;flex-direction:column;gap:6px;min-width:0;
+    font-size:min(11px,2.95vw);line-height:1.5;text-align:left}
+  .dev-footer .dev-line{text-align:left;white-space:nowrap;overflow-wrap:normal;letter-spacing:-.2px}
+  .dev-footer .dev-right a{white-space:nowrap;word-break:normal}
+  .dev-footer .dev-social{font-size:min(9.5px,2.1vw)}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:none!important}
+  /* পেমেন্ট লোগো: Social লেখার নিচে, লেখার দৈর্ঘ্য/সেন্টার অনুযায়ী এক লাইনে (শুধু মোবাইল) */
+  .dev-footer .dev-paylogos{display:flex;gap:4px;width:76%;margin:3px auto 0;align-items:center;justify-content:center}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+
+/* প্রমোশন পোস্টার সম্পাদনার সারি (প্যাকেজ পৃষ্ঠার স্লাইডার) */
+.lp-edit-row[data-kind="promo"]{border:1px solid var(--line);border-radius:14px;
+  padding:10px;background:var(--card2,transparent)}
+.lp-edit-row[data-kind="promo"] .lp-thumb{width:96px;height:54px}
+.lp-edit-row[data-kind="promo"] textarea{min-height:96px}
+form[data-dup="promo-form"] .btn-ghost{margin-bottom:8px}
+form[data-dup="promo-form"] .muted{margin-top:10px}
+[data-dup="promo-list"]:empty::after{
+  content:"কোনো পোস্টার নেই — নিচের বাটনে যোগ করুন";
+  display:block;color:var(--muted);font-size:var(--fs-ui);
+  border:1.5px dashed var(--line);border-radius:12px;
+  padding:14px;text-align:center;margin-bottom:10px}
+@media(min-width:1024px){
+  form[data-dup="promo-form"]{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+  form[data-dup="promo-form"] .dl-help,
+  form[data-dup="promo-form"] [data-dup="promo-list"],
+  form[data-dup="promo-form"] .btn-big,
+  form[data-dup="promo-form"] .muted{grid-column:1/-1}
+  form[data-dup="promo-form"] .btn-ghost{justify-self:start}
+}
+
+/* ===== v3.41 মোবাইল ফুটার: একই বক্স ডিজাইনে সবকিছু সেন্টারে (Dark) =====
+   শুধু মোবাইল (≤767px); ডেস্কটপ ফুটার অপরিবর্তিত। */
+@media(max-width:767px){
+  .dev-footer{text-align:center!important}
+  .dev-footer .dev-wrap{display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;width:100%;max-width:560px;margin:0 auto;padding:16px 12px;box-sizing:border-box;
+    border:1px solid rgba(128,128,140,.35);border-radius:18px;background:rgba(128,128,140,.08);text-align:center}
+  .dev-footer .dev-left,.dev-footer .dev-brand,.dev-footer .dev-right{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:100%;min-width:0;text-align:center}
+  .dev-footer .dev-left{gap:8px}
+  .dev-footer .dev-brand{gap:3px}
+  .dev-footer .dev-icon{display:flex;justify-content:center;width:100%}
+  .dev-footer .dev-icon img{width:56px;height:56px;border-radius:16px;margin:0 auto;box-shadow:none}
+  .dev-footer .dev-brand .dev-title{font-size:15px;line-height:1.25;text-align:center;margin:0}
+  .dev-footer .dev-developer{font-size:11px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+  .dev-footer .dev-dev-label-full{display:inline}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-right{gap:5px;font-size:min(12px,3.2vw);line-height:1.55}
+  .dev-footer .dev-line{width:100%;text-align:center;white-space:nowrap;overflow-wrap:normal;letter-spacing:-.2px}
+  .dev-footer .dev-right a{white-space:nowrap;word-break:normal}
+  .dev-footer .dev-social{font-size:min(10.5px,2.75vw)}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:none!important}
+  .dev-footer .dev-paylogos{display:flex;gap:4px;width:min(76%,340px);margin:4px auto 0;
+    align-items:center;justify-content:center}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+
+/* ===== v3.45 মোবাইল ফুটার: Dark-এর ডেমো ছবির ডিজাইন (শুধু মোবাইল ≤767px) =====
+   বামে লোগো + রঙিন নাম (Cartoon/Studio/Bangla আলাদা লাইনে) + ডেভেলপার,
+   মাঝে বিভাজক রেখা, ডানে যোগাযোগের লাইন ও Social-এর নিচে পেমেন্ট লোগো।
+   নাম্বার ও সব লিংক একই ফন্ট সাইজের; লম্বা Social লাইনটা এক লাইনে ফিট
+   রাখতে শুধু অনুভূমিকভাবে চাপানো (ফন্ট সাইজ একই)। ডেস্কটপ অপরিবর্তিত। */
+@media(max-width:767px){
+  .dev-footer{text-align:left!important}
+  .dev-footer .dev-wrap{display:grid!important;grid-template-columns:minmax(72px,26%) minmax(0,1fr)!important;
+    flex-direction:initial;align-items:center;justify-content:initial;justify-items:stretch;
+    gap:0;width:100%;max-width:560px;margin:0 auto;padding:16px 12px;box-sizing:border-box;
+    border:1px solid rgba(128,128,140,.4);border-radius:22px;background:rgba(128,128,140,.08);text-align:left}
+  .dev-footer .dev-left{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:auto;min-width:0;gap:9px;text-align:center;padding-right:10px;box-sizing:border-box}
+  .dev-footer .dev-icon{display:flex;justify-content:center;width:auto}
+  .dev-footer .dev-icon img{width:62px;height:62px;border-radius:16px;margin:0;box-shadow:none}
+  .dev-footer .dev-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:auto;min-width:0;gap:5px;text-align:center}
+  .dev-footer .dev-brand .dev-title{font-size:18px;font-weight:800;line-height:1.18;text-align:center;margin:0}
+  .dev-footer .dev-title-word{display:block}
+  .dev-footer .dev-title-word-2{color:#3d8bff}
+  .dev-footer .dev-title-word-3{color:#FFD21F}
+  .dev-footer .dev-developer{font-size:min(10px,2.6vw);line-height:1.5;text-align:center;white-space:nowrap;letter-spacing:-.3px}
+  .dev-footer .dev-dev-label-full{display:block}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-developer b{display:block;font-size:1.08em}
+  .dev-footer .dev-right{display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+    width:auto;min-width:0;gap:11px;text-align:left;border-left:1px solid rgba(128,128,140,.45);
+    padding-left:12px;box-sizing:border-box;font-size:min(12.5px,3.15vw);line-height:1.35}
+  .dev-footer .dev-line{width:auto;text-align:left;white-space:nowrap;overflow-wrap:normal;
+    letter-spacing:-.2px;font-size:1em!important;color:#ececf1}
+  html[data-theme="light"] .dev-footer .dev-line{color:#2c2c34}
+  .dev-footer .dev-right a{white-space:nowrap;word-break:normal;font-size:1em!important;font-weight:700}
+  .dev-footer .dev-social{font-size:1em!important;width:max-content;max-width:none;
+    transform:scaleX(.695);transform-origin:left center}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:none!important}
+  .dev-footer .dev-paylogos{display:flex;gap:5px;width:100%;margin:1px 0 0;
+    align-items:center;justify-content:center}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+
+/* ডিভাইস অনুযায়ী রেসপনসিভ (Dark, 2026-12-28) */
+img,video{max-width:100%}
+p,li,td,th{overflow-wrap:break-word}
+h1{font-size:clamp(20px,5.6vw,30px);line-height:1.25}
+h2{font-size:clamp(17px,4.6vw,23px);line-height:1.3}
+@media(max-width:767px){
+  button,.btn{min-height:44px}
+  input,select,textarea{font-size:16px}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* ===== অ্যাডমিন গোছানো: লেখা/লেআউট/বাটন অনুযায়ী টেক্সট সাইজ (Dark, 2026-12-28) ===== */
+.page-title{font-size:20px;font-weight:800;line-height:1.3;margin:6px 2px 14px}
+.card{padding:16px;margin:0 0 14px}
+.card-head{margin:0 0 10px;align-items:flex-start}
+.card-head h3,.form-card h3{font-size:16px;font-weight:800;line-height:1.4}
+.card-sub{font-size:12.5px;line-height:1.65;margin-top:3px}
+.hint{font-size:12.5px;line-height:1.65}
+.muted{font-size:12.5px;line-height:1.6}
+.field{margin:0 0 12px;gap:5px}
+.field>span,label{font-size:13px;font-weight:700;line-height:1.45}
+input:not([type="checkbox"]):not([type="radio"]),select,textarea{font-size:14px}
+.btn{font-size:13.5px;font-weight:700;line-height:1.35;padding:10px 16px;min-height:42px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center}
+.btn-sm{font-size:12.5px;padding:8px 13px;min-height:38px}
+.btn-big{font-size:15px;min-height:50px}
+.row .btn,.form-actions .btn{flex:1 1 auto}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 0;font-size:14px;font-weight:700;line-height:1.45}
+.stat-card strong{font-size:26px}
+.stat-label{font-size:12px;line-height:1.45}
+.badge{font-size:11.5px;padding:3px 10px}
+.user-name{font-size:14.5px}
+.user-email,.user-meta{font-size:12.5px;line-height:1.55}
+.tabbar button{font-size:12.5px;font-weight:700;padding:9px 4px;line-height:1.35}
+code{word-break:break-all}
+.card p,.card li{line-height:1.65}
+details summary{font-size:14px;font-weight:700;line-height:1.5;cursor:pointer;padding:6px 0}
+@media(max-width:767px){
+  .card{padding:14px 13px}
+  .page-title{font-size:19px}
+  .card-head h3,.form-card h3{font-size:15.5px}
+  input:not([type="checkbox"]):not([type="radio"]),select,textarea{font-size:16px}
+  .btn{min-height:44px}
+  .btn-sm{min-height:40px}
+}
+@media(min-width:768px){
+  .btn{min-height:38px}
+  .btn-big{min-height:48px}
+}
+
+/* ডেস্কটপ ফুটার = মোবাইল ফুটারের ডিজাইন, স্ক্রিন ফ্রেম অনুযায়ী বড় (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer{height:auto!important;overflow:visible;text-align:left!important;
+    padding:22px 18px 26px;font-size:14px;line-height:1.5}
+  .dev-footer .dev-wrap{display:grid!important;grid-template-columns:minmax(200px,30%) minmax(0,1fr)!important;
+    align-items:center;justify-items:stretch;gap:0;width:100%;max-width:920px;margin:0 auto;
+    padding:26px 30px;box-sizing:border-box;border:1px solid rgba(128,128,140,.4);
+    border-radius:26px;background:rgba(128,128,140,.08);text-align:left}
+  .dev-footer .dev-left{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;text-align:center;padding-right:24px;box-sizing:border-box;min-width:0}
+  .dev-footer .dev-icon{display:flex;justify-content:center;width:auto}
+  .dev-footer .dev-icon img{width:96px;height:96px;border-radius:22px;margin:0;box-shadow:none}
+  .dev-footer .dev-brand{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-width:0}
+  .dev-footer .dev-brand .dev-title{font-size:27px;font-weight:800;line-height:1.18;text-align:center;margin:0}
+  .dev-footer .dev-title-word{display:block}
+  .dev-footer .dev-title-word-2{color:#3d8bff}
+  .dev-footer .dev-title-word-3{color:#FFD21F}
+  html[data-theme="light"] .dev-footer .dev-title-word-3{color:#b45309}
+  .dev-footer .dev-developer{font-size:14px;line-height:1.55;text-align:center;white-space:nowrap}
+  .dev-footer .dev-dev-label-full{display:block}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-developer b{display:block;font-size:1.1em}
+  .dev-footer .dev-right{display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+    gap:14px;text-align:left;border-left:1px solid rgba(128,128,140,.45);
+    padding-left:30px;box-sizing:border-box;font-size:16px;line-height:1.4;min-width:0}
+  .dev-footer .dev-line{width:auto;text-align:left;white-space:nowrap;font-size:1em!important;color:#ececf1}
+  html[data-theme="light"] .dev-footer .dev-line{color:#2c2c34}
+  .dev-footer .dev-right a{white-space:nowrap;font-size:1em!important;font-weight:700}
+  .dev-footer .dev-social{font-size:1em!important;transform:none;width:auto}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:block!important}
+  .dev-footer .dev-paylogos{display:flex;gap:8px;width:min(100%,460px);margin:2px 0 0;
+    align-items:center;justify-content:flex-start}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+
+/* হেডার = স্টুডিও প্যানেলের হেডার ডিজাইন (Dark, 2026-12-28) */
+.topbar{background:rgba(11,11,13,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);box-shadow:none;padding:10px 18px}
+html[data-theme="light"] .topbar{background:rgba(255,255,255,.94)}
+.topbar-title strong{font-size:20px;font-weight:800;letter-spacing:.3px}
+@media(max-width:560px){.topbar{padding:10px 12px}.topbar-title strong{font-size:17px}}
+
+/* হেডার: ট্যাবলেট/মাঝারি স্ক্রিনেও রেসপনসিভ (Dark, 2026-12-28) */
+@media(min-width:561px) and (max-width:900px){
+  .topbar{padding:10px 14px}
+  .topbar-title strong{font-size:18px}
+}
+
+/* কোনো লিংকে আন্ডারলাইন থাকবে না (Dark, 2026-12-28) */
+a,a:hover,a:focus,a:active{text-decoration:none!important}
+
+/* ডেস্কটপ ফুটার: Dark-এর অনুমোদিত ডেমো ডিজাইন (2026-12-28), শুধু ডেস্কটপ */
+.dev-slogan{display:none}
+@media(min-width:768px){
+  .dev-footer{padding:16px 18px 20px!important}
+  .dev-footer .dev-wrap{display:grid!important;width:100%!important;max-width:none!important;
+    grid-template-columns:minmax(330px,1.25fr) minmax(250px,1fr) minmax(280px,1.1fr)!important;
+    grid-template-rows:auto auto;column-gap:0;row-gap:8px;align-items:start;
+    padding:18px 26px!important;border:1px solid rgba(128,128,140,.4);border-radius:24px;
+    background:rgba(128,128,140,.08);box-sizing:border-box;text-align:left}
+  .dev-footer .dev-left{grid-column:1;grid-row:1/3;display:grid!important;
+    grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:10px;
+    align-items:start;text-align:left;padding:0 26px 0 0;min-width:0}
+  .dev-footer .dev-icon{grid-column:1;grid-row:1;display:block;width:auto}
+  .dev-footer .dev-icon img{width:56px;height:56px;border-radius:15px;margin:0}
+  .dev-footer .dev-brand{grid-column:2;grid-row:1;display:block;text-align:left;min-width:0}
+  .dev-footer .dev-brand .dev-title{font-size:24px;font-weight:800;line-height:1.2;text-align:left;margin:2px 0 3px;white-space:nowrap}
+  .dev-footer .dev-title-word{display:inline}
+  .dev-footer .dev-developer{font-size:14.5px;line-height:1.4;text-align:left;white-space:nowrap;color:#a6a6b0}
+  html[data-theme="light"] .dev-footer .dev-developer{color:#5a6270}
+  .dev-footer .dev-dev-label-full{display:inline}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-developer b{display:inline;font-size:1em;color:#ececf1}
+  html[data-theme="light"] .dev-footer .dev-developer b{color:#2c2c34}
+  .dev-footer .dev-slogan{display:block;grid-column:1/3;grid-row:2;margin-left:30px;
+    font-size:16.5px;line-height:1.55;color:#FFD21F;white-space:nowrap}
+  html[data-theme="light"] .dev-footer .dev-slogan{color:#b45309}
+  .dev-footer .dev-right{display:contents!important}
+  .dev-footer .dev-line{font-size:15.5px!important;line-height:1.4;text-align:left;
+    white-space:nowrap;padding-left:26px;border-left:1px solid rgba(128,128,140,.45);min-width:0}
+  .dev-footer .dev-label{display:block;font-weight:800;color:#ececf1;font-size:1.02em}
+  html[data-theme="light"] .dev-footer .dev-label{color:#2c2c34}
+  .dev-footer .dev-value{display:block}
+  .dev-footer .dev-line a{color:#FFD21F;font-weight:600;font-size:1em!important}
+  html[data-theme="light"] .dev-footer .dev-line a{color:#b45309}
+  .dev-footer .dev-mobile{grid-column:2;grid-row:1}
+  .dev-footer .dev-email{grid-column:2;grid-row:2}
+  .dev-footer .dev-facebook{grid-column:3;grid-row:1}
+  .dev-footer .dev-social{grid-column:3;grid-row:2;transform:none!important;width:auto}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting,.dev-footer .dev-paylogos{display:none!important}
+}
+@media(min-width:768px) and (max-width:1100px){
+  .dev-footer .dev-wrap{grid-template-columns:minmax(280px,1.2fr) minmax(210px,1fr) minmax(230px,1.05fr)!important;padding:16px 18px!important}
+  .dev-footer .dev-left{padding-right:16px;grid-template-columns:48px minmax(0,1fr);column-gap:10px}
+  .dev-footer .dev-icon img{width:48px;height:48px}
+  .dev-footer .dev-brand .dev-title{font-size:20px}
+  .dev-footer .dev-developer{font-size:12.5px}
+  .dev-footer .dev-slogan{font-size:13.5px;margin-left:18px}
+  .dev-footer .dev-line{font-size:13px!important;padding-left:16px}
+}
+
+/* ফুটার লেআউট ট্যাব: মোবাইল / ডেস্কটপ (Dark, 2026-12-28) */
+.ft-layout-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:rgba(127,127,127,.12);border-radius:12px;padding:5px;margin:0 0 10px}
+.ft-layout-btn{background:transparent;color:var(--muted);border:0;border-radius:9px;
+  font-weight:800;min-height:42px}
+.ft-layout-btn.on{background:#FFD21F;color:#4a3800}
+
+/* ডেস্কটপ ফুটার নতুন লেআউট: স্লোগান এক লাইনে, নিচে ৪ ট্যাব লোগোসহ এক লাইনে (Dark-এর অনুমোদিত ডেমো, 2026-12-28), শুধু ডেস্কটপ */
+.dev-cicon{display:none}
+.dev-ctext{display:contents}
+@media(min-width:768px){
+  .dev-footer{padding:12px 18px 14px!important}
+  .dev-footer .dev-wrap{display:block!important;padding:12px 24px 12px!important}
+  .dev-footer .dev-left{display:flex!important;align-items:center;gap:16px;padding:0;grid-column:auto;grid-row:auto}
+  .dev-footer .dev-icon img{width:54px;height:54px}
+  .dev-footer .dev-brand{flex:none}
+  .dev-footer .dev-slogan{grid-column:auto;grid-row:auto;margin:0 0 0 14px;padding-left:26px;
+    border-left:1px solid rgba(128,128,140,.45);font-size:17px;line-height:1.4;white-space:nowrap}
+  .dev-footer .dev-right{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));
+    margin-top:11px;padding-top:11px;border-top:1px solid rgba(128,128,140,.45)}
+  .dev-footer .dev-line{display:flex;align-items:center;gap:12px;padding-left:28px;font-size:14.5px!important}
+  .dev-footer .dev-mobile{grid-column:auto;grid-row:auto;border-left:0;padding-left:0}
+  .dev-footer .dev-email,.dev-footer .dev-facebook,.dev-footer .dev-social{grid-column:auto;grid-row:auto}
+  .dev-footer .dev-mobile .dev-label{margin-left:3px}
+  .dev-footer .dev-cicon{display:flex;flex:none;width:38px;height:38px;align-items:center;justify-content:center;
+    border:1.5px solid #FFD21F;border-radius:11px;color:#FFD21F;background:rgba(128,128,140,.10)}
+  html[data-theme="light"] .dev-footer .dev-cicon{border-color:#b45309;color:#b45309}
+  .dev-footer .dev-cicon svg{width:21px;height:21px}
+  .dev-footer .dev-cicon-fb{font-size:26px;font-weight:800;color:#4da3ff;line-height:1}
+  .dev-footer .dev-ctext{display:block;min-width:0}
+}
+@media(min-width:768px) and (max-width:1250px){
+  .dev-footer .dev-slogan{font-size:13.5px;padding-left:16px;margin-left:6px}
+  .dev-footer .dev-line{font-size:12px!important;gap:8px;padding-left:12px}
+  .dev-footer .dev-cicon{width:34px;height:34px;border-radius:9px}
+  .dev-footer .dev-cicon svg{width:19px;height:19px}
+  .dev-footer .dev-brand .dev-title{font-size:20px}
+  .dev-footer .dev-developer{font-size:12.5px}
+  .dev-footer .dev-icon img{width:46px;height:46px}
+}
+
+/* ডেস্কটপ ফুটার হুবহু ডেমোর মতো পাশাপাশি (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer .dev-left{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;text-align:left!important}
+  .dev-footer .dev-brand{display:block!important;text-align:left!important}
+  .dev-footer .dev-brand .dev-title{display:block!important}
+  .dev-footer .dev-slogan{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .dev-footer .dev-right{flex-direction:initial}
+}
+
+/* ডেস্কটপ ফুটার চ্যাপ্টা: ডিজাইন একই, হাইট কম (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer{padding:8px 18px 10px!important}
+  .dev-footer .dev-wrap{padding:8px 22px 8px!important;border-radius:18px}
+  .dev-footer .dev-left{gap:12px}
+  .dev-footer .dev-icon img{width:42px;height:42px;border-radius:12px}
+  .dev-footer .dev-brand .dev-title{font-size:20px;line-height:1.12;margin:0}
+  .dev-footer .dev-developer{font-size:12.5px;line-height:1.25}
+  .dev-footer .dev-slogan{font-size:15px}
+  .dev-footer .dev-right{margin-top:7px;padding-top:7px}
+  .dev-footer .dev-line{font-size:13px!important;line-height:1.3;gap:10px}
+  .dev-footer .dev-cicon{width:32px;height:32px;border-radius:9px}
+  .dev-footer .dev-cicon svg{width:18px;height:18px}
+  .dev-footer .dev-cicon-fb{font-size:22px}
+}
+@media(min-width:768px) and (max-width:1250px){
+  .dev-footer .dev-slogan{font-size:12.5px}
+  .dev-footer .dev-line{font-size:11.5px!important}
+  .dev-footer .dev-cicon{width:28px;height:28px}
+  .dev-footer .dev-brand .dev-title{font-size:17px}
+  .dev-footer .dev-icon img{width:38px;height:38px}
+}
+
+/* ডেস্কটপ ফুটার সবকিছু অনেক ছোট, হাইট অনেক কম (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer{padding:6px 14px 8px!important}
+  .dev-footer .dev-wrap{padding:6px 18px 6px!important;border-radius:14px}
+  .dev-footer .dev-left{gap:9px}
+  .dev-footer .dev-icon img{width:32px;height:32px;border-radius:9px}
+  .dev-footer .dev-brand .dev-title{font-size:16px;line-height:1.1}
+  .dev-footer .dev-developer{font-size:11px;line-height:1.2}
+  .dev-footer .dev-slogan{font-size:12.5px;padding-left:18px;margin-left:8px}
+  .dev-footer .dev-right{margin-top:5px;padding-top:5px}
+  .dev-footer .dev-line{font-size:11.5px!important;line-height:1.25;gap:8px;padding-left:20px}
+  .dev-footer .dev-mobile{padding-left:0}
+  .dev-footer .dev-cicon{width:25px;height:25px;border-radius:7px;border-width:1px}
+  .dev-footer .dev-cicon svg{width:15px;height:15px}
+  .dev-footer .dev-cicon-fb{font-size:17px}
+}
+@media(min-width:768px) and (max-width:1250px){
+  .dev-footer .dev-slogan{font-size:11px}
+  .dev-footer .dev-line{font-size:10.5px!important;padding-left:12px}
+  .dev-footer .dev-mobile{padding-left:0}
+  .dev-footer .dev-brand .dev-title{font-size:14.5px}
+  .dev-footer .dev-icon img{width:29px;height:29px}
+}
+
+/* ডেস্কটপ ফুটার রেসপনসিভ নয়, হুবহু ডেমো ছবির মতো ফিক্সড সাইজ (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer{padding:10px 16px 12px!important}
+  .dev-footer .dev-wrap{padding:10px 24px 10px!important;border-radius:18px;overflow-x:auto}
+  .dev-footer .dev-left{gap:14px;min-width:1060px}
+  .dev-footer .dev-icon img{width:46px;height:46px;border-radius:13px}
+  .dev-footer .dev-brand .dev-title{font-size:22px;line-height:1.12}
+  .dev-footer .dev-developer{font-size:13.5px;line-height:1.25}
+  .dev-footer .dev-slogan{font-size:16.5px;padding-left:24px;margin-left:12px;overflow:visible;text-overflow:clip}
+  .dev-footer .dev-right{margin-top:8px;padding-top:8px;min-width:1060px}
+  .dev-footer .dev-line{font-size:13.5px!important;line-height:1.3;gap:10px;padding-left:24px}
+  .dev-footer .dev-mobile{padding-left:0}
+  .dev-footer .dev-cicon{width:34px;height:34px;border-radius:9px;border-width:1.5px}
+  .dev-footer .dev-cicon svg{width:19px;height:19px}
+  .dev-footer .dev-cicon-fb{font-size:23px}
+}
+
+/* ডেস্কটপ ফুটার হাইট লক: লোড শেষে বড় হবে না (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer .dev-wrap{height:96px;box-sizing:border-box;overflow:hidden}
+  .dev-footer .dev-icon img{width:46px!important;height:46px!important}
+}
+
+/* চ্যাপ্টা/ছোট করা অফ: ডেস্কটপ ফুটার হুবহু ডেমো ছবির সাইজে (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer{padding:14px 18px 16px!important}
+  .dev-footer .dev-wrap{height:auto;padding:14px 26px 14px!important;border-radius:22px;overflow-x:auto}
+  .dev-footer .dev-left{gap:16px}
+  .dev-footer .dev-icon img{width:56px!important;height:56px!important;border-radius:15px}
+  .dev-footer .dev-brand .dev-title{font-size:25px;line-height:1.15}
+  .dev-footer .dev-developer{font-size:15px;line-height:1.3}
+  .dev-footer .dev-slogan{font-size:18px;padding-left:28px;margin-left:14px}
+  .dev-footer .dev-right{margin-top:11px;padding-top:11px}
+  .dev-footer .dev-line{font-size:15px!important;line-height:1.35;gap:12px;padding-left:26px}
+  .dev-footer .dev-mobile{padding-left:0}
+  .dev-footer .dev-cicon{width:40px;height:40px;border-radius:11px}
+  .dev-footer .dev-cicon svg{width:22px;height:22px}
+  .dev-footer .dev-cicon-fb{font-size:27px}
+}
+
+/* ডেস্কটপ ভার্সনে কোনো ফুটার থাকবে না (Dark, 2026-12-28); মোবাইল আগের মতোই */
+@media(min-width:768px){
+  .dev-footer{display:none!important}
+}

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartoon Studio Bangla — Gmail লগইন</title>
+<style>
+  @font-face{font-family:"SolaimanLipi";src:url("fonts/SolaimanLipi.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"SolaimanLipi";src:url("fonts/SolaimanLipi-Bold.ttf") format("truetype");font-weight:600 900;font-style:normal;font-display:swap}
+  body{margin:0;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b0b0d;color:#fff;font-family:"SolaimanLipi","Hind Siliguri","Noto Sans Bengali","Nirmala UI",system-ui,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;text-align:center;padding:24px}
+  .card{max-width:400px;width:100%;margin:auto 0}
+  .card img{width:84px;height:84px;border-radius:20px}
+  .spin{width:44px;height:44px;margin:18px auto;border:4px solid #333;border-top-color:#FFD21F;border-radius:50%;animation:r .9s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  button{font-family:inherit;background:#FFD21F;color:#111;border:0;border-radius:12px;padding:14px 26px;font-size:var(--fs-title);font-weight:700;cursor:pointer;width:100%}
+  a{color:#FFD21F}
+  .muted{color:#aaa;font-size:var(--fs-body);line-height:1.6}
+  .dev-footer{width:100%;box-sizing:border-box;margin:28px -24px -24px;padding:16px 14px;border-top:1px solid #2b2b33;color:#a6a6b0;font-size:13px;line-height:1.8;text-align:left}
+  .dev-wrap{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;max-width:1180px;margin:0 auto}
+  .dev-icon img{width:64px;height:64px;border-radius:16px;display:block}
+  .dev-title{color:#fff;font-weight:800;font-size:15px}
+  .dev-footer a{color:#FFD21F;text-decoration:none;white-space:nowrap}
+  .dev-sites{grid-column:1/-1;text-align:center}
+  .dev-long{display:none}
+  @media(max-width:767px){
+    .dev-footer{text-align:center}
+    .dev-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+    .dev-icon img{margin-left:auto;margin-right:auto}
+    .dev-info{text-align:center;max-width:100%}
+    .dev-info>div{text-align:center}
+    .dev-sites{text-align:center}
+    .dev-sites>span{display:block;text-align:center;white-space:nowrap;
+      font-size:min(13px,3.05vw);line-height:1.7;letter-spacing:-.2px}
+    .dev-sites .dev-long{display:inline!important}
+    .dev-sites .dev-short{display:none!important}
+    .dev-footer{padding-bottom:12px}
+  }
+  @media(min-width:1024px){
+    .dev-footer{padding:0 14px;height:42px;display:flex;align-items:center;font-size:min(12px,.88vw);line-height:1}
+    .dev-wrap{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(8px,1vw,16px);width:100%;max-width:none}
+    .dev-icon img{width:28px;height:28px;border-radius:8px}
+    .dev-info{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(8px,1vw,16px);flex:1;justify-content:space-between;white-space:nowrap}
+    .dev-title{font-size:inherit}
+    .dev-actions{flex:none}
+    .dev-sites{display:flex;gap:clamp(8px,1vw,16px);white-space:nowrap}
+  }
+
+/* ===== v3.27 মোবাইল ফুটার: সেন্টারে এক লেআউট বক্স, বামে লোগো+নাম, ডানে যোগাযোগ (Dark) =====
+   শুধু মোবাইল (≤767px) নতুন ডিজাইন; ডেস্কটপের এক-লাইন ফুটার আগের মতোই। */
+.dev-dev-label-full{display:none}
+@media(min-width:768px){
+  .dev-footer .dev-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .dev-footer .dev-left{display:flex;align-items:center;gap:12px;min-width:0}
+  .dev-footer .dev-brand{display:flex;align-items:center;gap:14px;white-space:nowrap}
+  .dev-footer .dev-right{display:flex;align-items:center;gap:14px;white-space:nowrap;min-width:0}
+}
+@media(min-width:1024px){
+  .dev-footer .dev-left,.dev-footer .dev-brand{gap:clamp(8px,1vw,16px)}
+  .dev-footer .dev-right{flex:1 1 auto;justify-content:space-between;gap:clamp(8px,1vw,16px)}
+  .dev-footer .dev-line{white-space:nowrap;line-height:1}
+  .dev-footer .dev-brand .dev-title{font-size:inherit;font-weight:800;margin:0;white-space:nowrap}
+}
+@media(min-width:1024px) and (max-width:1279px){
+  .dev-footer .dev-brand .dev-title{display:none!important}
+}
+.dev-paylogos{display:none}
+@media(max-width:767px){
+  .dev-footer{text-align:left}
+  .dev-footer .dev-wrap{display:grid!important;grid-template-columns:minmax(104px,36%) minmax(0,1fr)!important;
+    gap:14px;align-items:center;justify-items:stretch;max-width:560px;margin:0 auto;
+    padding:16px 14px;border:1px solid rgba(128,128,140,.35);border-radius:18px;
+    background:rgba(128,128,140,.08);box-sizing:border-box;text-align:left}
+  .dev-footer .dev-left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0}
+  .dev-footer .dev-icon img{width:64px;height:64px;border-radius:16px;margin:0;box-shadow:none}
+  .dev-footer .dev-brand{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+  .dev-footer .dev-brand .dev-title{font-size:15px;line-height:1.25;text-align:center;margin:0}
+  .dev-footer .dev-developer{font-size:11.5px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+  .dev-footer .dev-dev-label-full{display:inline}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-right{display:flex;flex-direction:column;gap:5px;min-width:0;
+    font-size:12px;line-height:1.5;text-align:left}
+  .dev-footer .dev-line{text-align:left;overflow-wrap:anywhere}
+  .dev-footer .dev-right a{white-space:normal;word-break:break-word}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:none!important}
+  .dev-footer .dev-paylogos{display:flex;gap:4px;width:76%;margin:3px auto 0;align-items:center;justify-content:center}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+  .site-header{position:sticky;top:0;z-index:50;width:100%;
+    background:rgba(11,11,13,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,210,31,.35);box-shadow:0 6px 22px rgba(0,0,0,.28)}
+  html[data-theme="light"] .site-header{background:rgba(255,255,255,.92);
+    border-bottom-color:rgba(20,24,29,.12);box-shadow:0 6px 22px rgba(20,24,29,.08)}
+  .header-in{width:100%;max-width:1180px;margin:0 auto;padding:9px 18px;
+    display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .header-brand{display:flex;align-items:center;gap:11px;min-width:0;color:inherit}
+  html[data-theme="light"] .header-brand{color:#14181d}
+  .header-brand img{width:44px;height:44px;border-radius:12px;display:block;flex:none}
+  .header-brand .hb-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .header-brand .hb-name{font-size:18px;font-weight:700;white-space:nowrap}
+  .header-brand .hb-name .blue{color:#38bdf8}
+  .header-brand .hb-name .yellow{color:#ffd21f}
+  html[data-theme="light"] .header-brand .hb-name .yellow{color:#b45309}
+  .header-brand .hb-sub{font-size:11.5px;color:#a6a6b0;white-space:nowrap}
+  html[data-theme="light"] .header-brand .hb-sub{color:#5a6270}
+  .header-nav{display:flex;align-items:center;gap:8px;flex:none}
+  .header-nav a{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;
+    border:1px solid rgba(128,128,140,.45);border-radius:99px;padding:8px 16px;color:inherit;white-space:nowrap}
+  html[data-theme="light"] .header-nav a{color:#14181d}
+  .header-nav a:hover{border-color:#ffd21f}
+  .header-nav a.primary{background:linear-gradient(135deg,#ffd21f,#ffb300);color:#4a3800;border-color:transparent}
+  .header-nav a.on{background:linear-gradient(120deg,#4c1d95,#7c3aed 55%,#b45309);color:#fff;border-color:transparent}
+  @media(max-width:560px){
+    /* মোবাইলে হেডার দুই সারিতে: উপরে লোগো+পুরো নাম, নিচে তিন বাটন সমান ভাগে —
+       নামের উপর বাটন উঠে যাওয়া বন্ধ (Dark-এর স্ক্রিনশট, 2026-12-28) */
+    .header-in{padding:8px 12px;gap:8px;flex-wrap:wrap;row-gap:8px}
+    .header-brand{gap:9px;flex:1 1 auto}
+    .header-brand img{width:38px;height:38px;border-radius:10px}
+    .header-brand .hb-name{font-size:16px}
+    .header-brand .hb-sub{font-size:11px}
+    .header-nav{gap:7px;width:100%}
+    .header-nav a{flex:1;justify-content:center;font-size:12.5px;padding:7px 6px}
+  }
+  .site-header{width:calc(100% + 48px);margin:-24px -24px 24px;text-align:left}
+  .header-nav a{text-decoration:none}
+
+/* ===== v3.41 মোবাইল ফুটার: একই বক্স ডিজাইনে সবকিছু সেন্টারে (Dark) =====
+   শুধু মোবাইল (≤767px); ডেস্কটপ ফুটার অপরিবর্তিত। */
+@media(max-width:767px){
+  .dev-footer{text-align:center!important}
+  .dev-footer .dev-wrap{display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;width:100%;max-width:560px;margin:0 auto;padding:16px 12px;box-sizing:border-box;
+    border:1px solid rgba(128,128,140,.35);border-radius:18px;background:rgba(128,128,140,.08);text-align:center}
+  .dev-footer .dev-left,.dev-footer .dev-brand,.dev-footer .dev-right{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:100%;min-width:0;text-align:center}
+  .dev-footer .dev-left{gap:8px}
+  .dev-footer .dev-brand{gap:3px}
+  .dev-footer .dev-icon{display:flex;justify-content:center;width:100%}
+  .dev-footer .dev-icon img{width:56px;height:56px;border-radius:16px;margin:0 auto;box-shadow:none}
+  .dev-footer .dev-brand .dev-title{font-size:15px;line-height:1.25;text-align:center;margin:0}
+  .dev-footer .dev-developer{font-size:11px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+  .dev-footer .dev-dev-label-full{display:inline}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-right{gap:5px;font-size:min(12px,3.2vw);line-height:1.55}
+  .dev-footer .dev-line{width:100%;text-align:center;white-space:nowrap;overflow-wrap:normal;letter-spacing:-.2px}
+  .dev-footer .dev-right a{white-space:nowrap;word-break:normal}
+  .dev-footer .dev-social{font-size:min(10.5px,2.75vw)}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:none!important}
+  .dev-footer .dev-paylogos{display:flex;gap:4px;width:min(76%,340px);margin:4px auto 0;
+    align-items:center;justify-content:center}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+
+/* ===== v3.45 মোবাইল ফুটার: Dark-এর ডেমো ছবির ডিজাইন (শুধু মোবাইল ≤767px) =====
+   বামে লোগো + রঙিন নাম (Cartoon/Studio/Bangla আলাদা লাইনে) + ডেভেলপার,
+   মাঝে বিভাজক রেখা, ডানে যোগাযোগের লাইন ও Social-এর নিচে পেমেন্ট লোগো।
+   নাম্বার ও সব লিংক একই ফন্ট সাইজের; লম্বা Social লাইনটা এক লাইনে ফিট
+   রাখতে শুধু অনুভূমিকভাবে চাপানো (ফন্ট সাইজ একই)। ডেস্কটপ অপরিবর্তিত। */
+@media(max-width:767px){
+  .dev-footer{text-align:left!important}
+  .dev-footer .dev-wrap{display:grid!important;grid-template-columns:minmax(72px,26%) minmax(0,1fr)!important;
+    flex-direction:initial;align-items:center;justify-content:initial;justify-items:stretch;
+    gap:0;width:100%;max-width:560px;margin:0 auto;padding:16px 12px;box-sizing:border-box;
+    border:1px solid rgba(128,128,140,.4);border-radius:22px;background:rgba(128,128,140,.08);text-align:left}
+  .dev-footer .dev-left{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:auto;min-width:0;gap:9px;text-align:center;padding-right:10px;box-sizing:border-box}
+  .dev-footer .dev-icon{display:flex;justify-content:center;width:auto}
+  .dev-footer .dev-icon img{width:62px;height:62px;border-radius:16px;margin:0;box-shadow:none}
+  .dev-footer .dev-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:auto;min-width:0;gap:5px;text-align:center}
+  .dev-footer .dev-brand .dev-title{font-size:18px;font-weight:800;line-height:1.18;text-align:center;margin:0}
+  .dev-footer .dev-title-word{display:block}
+  .dev-footer .dev-title-word-2{color:#3d8bff}
+  .dev-footer .dev-title-word-3{color:#FFD21F}
+  .dev-footer .dev-developer{font-size:min(10px,2.6vw);line-height:1.5;text-align:center;white-space:nowrap;letter-spacing:-.3px}
+  .dev-footer .dev-dev-label-full{display:block}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-developer b{display:block;font-size:1.08em}
+  .dev-footer .dev-right{display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+    width:auto;min-width:0;gap:11px;text-align:left;border-left:1px solid rgba(128,128,140,.45);
+    padding-left:12px;box-sizing:border-box;font-size:min(12.5px,3.15vw);line-height:1.35}
+  .dev-footer .dev-line{width:auto;text-align:left;white-space:nowrap;overflow-wrap:normal;
+    letter-spacing:-.2px;font-size:1em!important;color:#ececf1}
+  html[data-theme="light"] .dev-footer .dev-line{color:#2c2c34}
+  .dev-footer .dev-right a{white-space:nowrap;word-break:normal;font-size:1em!important;font-weight:700}
+  .dev-footer .dev-social{font-size:1em!important;width:max-content;max-width:none;
+    transform:scaleX(.695);transform-origin:left center}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:none!important}
+  .dev-footer .dev-paylogos{display:flex;gap:5px;width:100%;margin:1px 0 0;
+    align-items:center;justify-content:center}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+
+  /* সেম ফুটার (Dark, 2026-12-28): প্রিমিয়াম/পেমেন্ট/প্রমোশন/লগইন/রেজিস্ট্রেশন/ডাউনলোড সব পৃষ্ঠায় একই */
+  .dev-footer{width:100%;margin-top:30px;padding:18px 14px 22px;border-top:1px solid rgba(128,128,140,.3);
+    color:#a6a6b0;font-size:12px;line-height:1.7;text-align:left}
+  html[data-theme="light"] .dev-footer{color:#5a6270}
+  .dev-wrap{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;max-width:1180px;margin:0 auto}
+  .dev-icon img{width:64px;height:64px;border-radius:16px;display:block}
+  .dev-title{font-weight:700;font-size:13px;color:#f2f2f5}
+  html[data-theme="light"] .dev-title{color:#14181d}
+  .dev-footer a{white-space:nowrap}
+  .dev-sites{grid-column:1/-1;text-align:center}
+  .dev-long{display:none}
+  @media(max-width:767px){
+    .hero h1{font-size:25px}
+    .plans,.offers,.grid2{grid-template-columns:1fr}
+    .kv{grid-template-columns:128px 1fr}
+    .dig{min-width:38px;font-size:17px}
+    .dev-footer{text-align:center;padding-bottom:12px}
+    .dev-wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+    .dev-icon img{margin-left:auto;margin-right:auto}
+    .dev-info{text-align:center;max-width:100%}
+    .dev-info>div{text-align:center}
+    .dev-sites{text-align:center}
+    .dev-sites>span{display:block;text-align:center;white-space:nowrap;font-size:min(12px,2.9vw);line-height:1.7;letter-spacing:-.2px}
+    .dev-sites .dev-long{display:inline!important}
+    .dev-sites .dev-short{display:none!important}
+  }
+  @media(min-width:1024px){
+    .dev-footer{padding:0 14px;height:42px;display:flex;align-items:center;font-size:min(11px,.82vw);line-height:1}
+    .dev-wrap{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(8px,1vw,16px);width:100%;max-width:none}
+    .dev-icon img{width:28px;height:28px;border-radius:8px}
+    .dev-info{display:flex;flex-wrap:nowrap;align-items:center;gap:clamp(8px,1vw,16px);flex:1;justify-content:space-between;white-space:nowrap}
+    .dev-title{font-size:inherit}
+    .dev-actions{flex:none}
+    .dev-sites{display:flex;gap:clamp(8px,1vw,16px);white-space:nowrap}
+  }
+  @media(prefers-reduced-motion:reduce){.hero::after,.hero .crown,.colon,.flip{animation:none!important}}
+
+/* ===== v3.27 মোবাইল ফুটার: সেন্টারে এক লেআউট বক্স, বামে লোগো+নাম, ডানে যোগাযোগ (Dark) =====
+   শুধু মোবাইল (≤767px) নতুন ডিজাইন; ডেস্কটপের এক-লাইন ফুটার আগের মতোই। */
+.dev-dev-label-full{display:none}
+.dev-paylogos{display:none}
+@media(min-width:768px){
+  .dev-footer .dev-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .dev-footer .dev-left{display:flex;align-items:center;gap:12px;min-width:0}
+  .dev-footer .dev-brand{display:flex;align-items:center;gap:14px;white-space:nowrap}
+  .dev-footer .dev-right{display:flex;align-items:center;gap:14px;white-space:nowrap;min-width:0}
+}
+@media(min-width:1024px){
+  .dev-footer .dev-left,.dev-footer .dev-brand{gap:clamp(8px,1vw,16px)}
+  .dev-footer .dev-right{flex:1 1 auto;justify-content:space-between;gap:clamp(8px,1vw,16px)}
+  .dev-footer .dev-line{white-space:nowrap;line-height:1}
+  .dev-footer .dev-brand .dev-title{font-size:inherit;font-weight:800;margin:0;white-space:nowrap}
+}
+@media(min-width:1024px) and (max-width:1279px){
+  .dev-footer .dev-brand .dev-title{display:none!important}
+}
+@media(max-width:767px){
+  .dev-footer{text-align:left}
+  .dev-footer .dev-wrap{display:grid!important;grid-template-columns:minmax(76px,26%) minmax(0,1fr)!important;
+    gap:10px;align-items:center;justify-items:stretch;max-width:560px;margin:0 auto;
+    padding:14px 10px;border:1px solid rgba(128,128,140,.35);border-radius:18px;
+    background:rgba(128,128,140,.08);box-sizing:border-box;text-align:left}
+  .dev-footer .dev-left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;min-width:0}
+  .dev-footer .dev-icon img{width:52px;height:52px;border-radius:16px;margin:0;box-shadow:none}
+  .dev-footer .dev-brand{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+  .dev-footer .dev-brand .dev-title{font-size:13.5px;line-height:1.25;text-align:center;margin:0}
+  .dev-footer .dev-developer{font-size:10.5px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+  .dev-footer .dev-dev-label-full{display:inline}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-right{display:flex;flex-direction:column;gap:6px;min-width:0;
+    font-size:min(11px,2.95vw);line-height:1.5;text-align:left}
+  .dev-footer .dev-line{text-align:left;white-space:nowrap;overflow-wrap:normal;letter-spacing:-.2px}
+  .dev-footer .dev-right a{white-space:nowrap;word-break:normal}
+  .dev-footer .dev-social{font-size:min(9.5px,2.1vw)}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:none!important}
+  /* পেমেন্ট লোগো: Social লেখার নিচে, লেখার দৈর্ঘ্য/সেন্টার অনুযায়ী এক লাইনে (শুধু মোবাইল) */
+  .dev-footer .dev-paylogos{display:flex;gap:4px;width:76%;margin:3px auto 0;align-items:center;justify-content:center}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+
+/* ===== v3.41 মোবাইল ফুটার: একই বক্স ডিজাইনে সবকিছু সেন্টারে (Dark) =====
+   শুধু মোবাইল (≤767px); ডেস্কটপ ফুটার অপরিবর্তিত। */
+@media(max-width:767px){
+  .dev-footer{text-align:center!important}
+  .dev-footer .dev-wrap{display:flex!important;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;width:100%;max-width:560px;margin:0 auto;padding:16px 12px;box-sizing:border-box;
+    border:1px solid rgba(128,128,140,.35);border-radius:18px;background:rgba(128,128,140,.08);text-align:center}
+  .dev-footer .dev-left,.dev-footer .dev-brand,.dev-footer .dev-right{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:100%;min-width:0;text-align:center}
+  .dev-footer .dev-left{gap:8px}
+  .dev-footer .dev-brand{gap:3px}
+  .dev-footer .dev-icon{display:flex;justify-content:center;width:100%}
+  .dev-footer .dev-icon img{width:56px;height:56px;border-radius:16px;margin:0 auto;box-shadow:none}
+  .dev-footer .dev-brand .dev-title{font-size:15px;line-height:1.25;text-align:center;margin:0}
+  .dev-footer .dev-developer{font-size:11px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+  .dev-footer .dev-dev-label-full{display:inline}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-right{gap:5px;font-size:min(12px,3.2vw);line-height:1.55}
+  .dev-footer .dev-line{width:100%;text-align:center;white-space:nowrap;overflow-wrap:normal;letter-spacing:-.2px}
+  .dev-footer .dev-right a{white-space:nowrap;word-break:normal}
+  .dev-footer .dev-social{font-size:min(10.5px,2.75vw)}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:none!important}
+  .dev-footer .dev-paylogos{display:flex;gap:4px;width:min(76%,340px);margin:4px auto 0;
+    align-items:center;justify-content:center}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+
+/* ===== v3.45 মোবাইল ফুটার: Dark-এর ডেমো ছবির ডিজাইন (শুধু মোবাইল ≤767px) =====
+   বামে লোগো + রঙিন নাম (Cartoon/Studio/Bangla আলাদা লাইনে) + ডেভেলপার,
+   মাঝে বিভাজক রেখা, ডানে যোগাযোগের লাইন ও Social-এর নিচে পেমেন্ট লোগো।
+   নাম্বার ও সব লিংক একই ফন্ট সাইজের; লম্বা Social লাইনটা এক লাইনে ফিট
+   রাখতে শুধু অনুভূমিকভাবে চাপানো (ফন্ট সাইজ একই)। ডেস্কটপ অপরিবর্তিত। */
+@media(max-width:767px){
+  .dev-footer{text-align:left!important}
+  .dev-footer .dev-wrap{display:grid!important;grid-template-columns:minmax(72px,26%) minmax(0,1fr)!important;
+    flex-direction:initial;align-items:center;justify-content:initial;justify-items:stretch;
+    gap:0;width:100%;max-width:560px;margin:0 auto;padding:16px 12px;box-sizing:border-box;
+    border:1px solid rgba(128,128,140,.4);border-radius:22px;background:rgba(128,128,140,.08);text-align:left}
+  .dev-footer .dev-left{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:auto;min-width:0;gap:9px;text-align:center;padding-right:10px;box-sizing:border-box}
+  .dev-footer .dev-icon{display:flex;justify-content:center;width:auto}
+  .dev-footer .dev-icon img{width:62px;height:62px;border-radius:16px;margin:0;box-shadow:none}
+  .dev-footer .dev-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:auto;min-width:0;gap:5px;text-align:center}
+  .dev-footer .dev-brand .dev-title{font-size:18px;font-weight:800;line-height:1.18;text-align:center;margin:0}
+  .dev-footer .dev-title-word{display:block}
+  .dev-footer .dev-title-word-2{color:#3d8bff}
+  .dev-footer .dev-title-word-3{color:#FFD21F}
+  .dev-footer .dev-developer{font-size:min(10px,2.6vw);line-height:1.5;text-align:center;white-space:nowrap;letter-spacing:-.3px}
+  .dev-footer .dev-dev-label-full{display:block}
+  .dev-footer .dev-dev-label-short{display:none}
+  .dev-footer .dev-developer b{display:block;font-size:1.08em}
+  .dev-footer .dev-right{display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+    width:auto;min-width:0;gap:11px;text-align:left;border-left:1px solid rgba(128,128,140,.45);
+    padding-left:12px;box-sizing:border-box;font-size:min(12.5px,3.15vw);line-height:1.35}
+  .dev-footer .dev-line{width:auto;text-align:left;white-space:nowrap;overflow-wrap:normal;
+    letter-spacing:-.2px;font-size:1em!important;color:#ececf1}
+  html[data-theme="light"] .dev-footer .dev-line{color:#2c2c34}
+  .dev-footer .dev-right a{white-space:nowrap;word-break:normal;font-size:1em!important;font-weight:700}
+  .dev-footer .dev-social{font-size:1em!important;width:max-content;max-width:none;
+    transform:scaleX(.695);transform-origin:left center}
+  .dev-footer .dev-social .dev-long{display:inline!important}
+  .dev-footer .dev-social .dev-short{display:none!important}
+  .dev-footer .dev-hosting{display:none!important}
+  .dev-footer .dev-paylogos{display:flex;gap:5px;width:100%;margin:1px 0 0;
+    align-items:center;justify-content:center}
+  .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+}
+  body{padding:0}.card{padding:24px 16px}.dev-footer{margin-top:auto}
+  /* ডিভাইস অনুযায়ী রেসপনসিভ (Dark, 2026-12-28) */
+  img,video{max-width:100%}
+  p,li,td,th,dd,dt{overflow-wrap:break-word}
+  h1{font-size:clamp(22px,6vw,32px);line-height:1.25}
+  h2{font-size:clamp(17px,4.8vw,22px);line-height:1.3}
+  @media(max-width:767px){
+    body{font-size:15px}
+    button,.cta{min-height:46px}
+    .header-nav a{min-height:40px}
+    .wrap{padding:14px 12px 8px}
+    table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  }
+
+  /* ডেস্কটপ ফুটার = মোবাইল ফুটারের ডিজাইন, স্ক্রিন ফ্রেম অনুযায়ী বড় (Dark, 2026-12-28) */
+  @media(min-width:768px){
+    .dev-footer{height:auto!important;overflow:visible;text-align:left!important;
+      padding:22px 18px 26px;font-size:14px;line-height:1.5}
+    .dev-footer .dev-wrap{display:grid!important;grid-template-columns:minmax(200px,30%) minmax(0,1fr)!important;
+      align-items:center;justify-items:stretch;gap:0;width:100%;max-width:920px;margin:0 auto;
+      padding:26px 30px;box-sizing:border-box;border:1px solid rgba(128,128,140,.4);
+      border-radius:26px;background:rgba(128,128,140,.08);text-align:left}
+    .dev-footer .dev-left{display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:12px;text-align:center;padding-right:24px;box-sizing:border-box;min-width:0}
+    .dev-footer .dev-icon{display:flex;justify-content:center;width:auto}
+    .dev-footer .dev-icon img{width:96px;height:96px;border-radius:22px;margin:0;box-shadow:none}
+    .dev-footer .dev-brand{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-width:0}
+    .dev-footer .dev-brand .dev-title{font-size:27px;font-weight:800;line-height:1.18;text-align:center;margin:0}
+    .dev-footer .dev-title-word{display:block}
+    .dev-footer .dev-title-word-2{color:#3d8bff}
+    .dev-footer .dev-title-word-3{color:#FFD21F}
+    html[data-theme="light"] .dev-footer .dev-title-word-3{color:#b45309}
+    .dev-footer .dev-developer{font-size:14px;line-height:1.55;text-align:center;white-space:nowrap}
+    .dev-footer .dev-dev-label-full{display:block}
+    .dev-footer .dev-dev-label-short{display:none}
+    .dev-footer .dev-developer b{display:block;font-size:1.1em}
+    .dev-footer .dev-right{display:flex;flex-direction:column;align-items:stretch;justify-content:center;
+      gap:14px;text-align:left;border-left:1px solid rgba(128,128,140,.45);
+      padding-left:30px;box-sizing:border-box;font-size:16px;line-height:1.4;min-width:0}
+    .dev-footer .dev-line{width:auto;text-align:left;white-space:nowrap;font-size:1em!important;color:#ececf1}
+    html[data-theme="light"] .dev-footer .dev-line{color:#2c2c34}
+    .dev-footer .dev-right a{white-space:nowrap;font-size:1em!important;font-weight:700}
+    .dev-footer .dev-social{font-size:1em!important;transform:none;width:auto}
+    .dev-footer .dev-social .dev-long{display:inline!important}
+    .dev-footer .dev-social .dev-short{display:none!important}
+    .dev-footer .dev-hosting{display:block!important}
+    .dev-footer .dev-paylogos{display:flex;gap:8px;width:min(100%,460px);margin:2px 0 0;
+      align-items:center;justify-content:flex-start}
+    .dev-footer .dev-paylogos img{flex:1 1 0;min-width:0;width:100%;height:auto;display:block}
+  }
+
+  /* হেডার ব্র্যান্ডে আন্ডারলাইন নয়, বাটন আঁটসাঁট (Dark-এর স্ক্রিনশট, 2026-12-28) */
+  .header-brand,.header-brand:hover{text-decoration:none}
+  .header-nav a{text-decoration:none;min-height:0}
+  @media(max-width:560px){.header-nav a{padding:8px 6px;font-size:13px}}
+
+  /* হেডার = স্টুডিও প্যানেলের হেডার ডিজাইন, সব পৃষ্ঠায় (Dark, 2026-12-28) */
+  .site-header{background:rgba(11,11,13,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(128,128,140,.35);box-shadow:none}
+  html[data-theme="light"] .site-header{background:rgba(255,255,255,.94);
+    border-bottom:1px solid rgba(20,24,29,.14);box-shadow:none}
+  .header-in{padding:10px 18px;gap:18px}
+  .header-brand{gap:12px;text-decoration:none}
+  .header-brand img{width:42px;height:42px;border-radius:12px;box-shadow:0 6px 18px rgba(124,108,255,.4)}
+  .header-brand .hb-name{font-size:20px;font-weight:800;letter-spacing:.3px;line-height:1.2}
+  .header-brand .hb-sub{font-size:13px;line-height:1.3;margin-top:1px}
+  .header-nav{gap:4px}
+  .header-nav a{background:transparent;border:1px solid transparent;border-radius:999px;
+    padding:7px 15px;font-size:14px;font-weight:600;color:#a6a6b0;text-decoration:none;min-height:0}
+  html[data-theme="light"] .header-nav a{color:#5a6270}
+  .header-nav a:hover{color:#fff;border-color:transparent}
+  html[data-theme="light"] .header-nav a:hover{color:#14181d}
+  .header-nav a.primary{background:#FFD21F;color:#141414;font-weight:800;border-color:transparent}
+  .header-nav a.on{background:#FFD21F;color:#141414;font-weight:800;border-color:transparent}
+  @media(max-width:560px){
+    .header-in{padding:10px 12px;gap:8px}
+    .header-brand img{width:38px;height:38px}
+    .header-brand .hb-name{font-size:17px}
+    .header-brand .hb-sub{font-size:11px}
+    .header-nav{gap:4px}
+    .header-nav a{padding:7px 6px;font-size:13.5px}
+  }
+
+  /* হেডার: ট্যাবলেট/মাঝারি স্ক্রিনেও রেসপনসিভ (Dark, 2026-12-28) */
+  @media(min-width:561px) and (max-width:900px){
+    .header-in{padding:10px 14px;gap:12px}
+    .header-brand img{width:40px;height:40px}
+    .header-brand .hb-name{font-size:18px}
+    .header-brand .hb-sub{font-size:12px}
+    .header-nav a{padding:7px 11px;font-size:13.5px}
+  }
+  @media(min-width:1400px){
+    .header-in{max-width:1320px}
+  }
+
+  /* কোনো লিংকে আন্ডারলাইন থাকবে না (Dark, 2026-12-28) */
+  a,a:hover,a:focus,a:active{text-decoration:none!important}
+
+  /* ডেস্কটপ ফুটার: Dark-এর অনুমোদিত ডেমো ডিজাইন (2026-12-28), শুধু ডেস্কটপ */
+  .dev-slogan{display:none}
+  @media(min-width:768px){
+    .dev-footer{padding:16px 18px 20px!important}
+    .dev-footer .dev-wrap{display:grid!important;width:100%!important;max-width:none!important;
+      grid-template-columns:minmax(330px,1.25fr) minmax(250px,1fr) minmax(280px,1.1fr)!important;
+      grid-template-rows:auto auto;column-gap:0;row-gap:8px;align-items:start;
+      padding:18px 26px!important;border:1px solid rgba(128,128,140,.4);border-radius:24px;
+      background:rgba(128,128,140,.08);box-sizing:border-box;text-align:left}
+    .dev-footer .dev-left{grid-column:1;grid-row:1/3;display:grid!important;
+      grid-template-columns:56px minmax(0,1fr);column-gap:14px;row-gap:10px;
+      align-items:start;text-align:left;padding:0 26px 0 0;min-width:0}
+    .dev-footer .dev-icon{grid-column:1;grid-row:1;display:block;width:auto}
+    .dev-footer .dev-icon img{width:56px;height:56px;border-radius:15px;margin:0}
+    .dev-footer .dev-brand{grid-column:2;grid-row:1;display:block;text-align:left;min-width:0}
+    .dev-footer .dev-brand .dev-title{font-size:24px;font-weight:800;line-height:1.2;text-align:left;margin:2px 0 3px;white-space:nowrap}
+    .dev-footer .dev-title-word{display:inline}
+    .dev-footer .dev-developer{font-size:14.5px;line-height:1.4;text-align:left;white-space:nowrap;color:#a6a6b0}
+    html[data-theme="light"] .dev-footer .dev-developer{color:#5a6270}
+    .dev-footer .dev-dev-label-full{display:inline}
+    .dev-footer .dev-dev-label-short{display:none}
+    .dev-footer .dev-developer b{display:inline;font-size:1em;color:#ececf1}
+    html[data-theme="light"] .dev-footer .dev-developer b{color:#2c2c34}
+    .dev-footer .dev-slogan{display:block;grid-column:1/3;grid-row:2;margin-left:30px;
+      font-size:16.5px;line-height:1.55;color:#FFD21F;white-space:nowrap}
+    html[data-theme="light"] .dev-footer .dev-slogan{color:#b45309}
+    .dev-footer .dev-right{display:contents!important}
+    .dev-footer .dev-line{font-size:15.5px!important;line-height:1.4;text-align:left;
+      white-space:nowrap;padding-left:26px;border-left:1px solid rgba(128,128,140,.45);min-width:0}
+    .dev-footer .dev-label{display:block;font-weight:800;color:#ececf1;font-size:1.02em}
+    html[data-theme="light"] .dev-footer .dev-label{color:#2c2c34}
+    .dev-footer .dev-value{display:block}
+    .dev-footer .dev-line a{color:#FFD21F;font-weight:600;font-size:1em!important}
+    html[data-theme="light"] .dev-footer .dev-line a{color:#b45309}
+    .dev-footer .dev-mobile{grid-column:2;grid-row:1}
+    .dev-footer .dev-email{grid-column:2;grid-row:2}
+    .dev-footer .dev-facebook{grid-column:3;grid-row:1}
+    .dev-footer .dev-social{grid-column:3;grid-row:2;transform:none!important;width:auto}
+    .dev-footer .dev-social .dev-long{display:inline!important}
+    .dev-footer .dev-social .dev-short{display:none!important}
+    .dev-footer .dev-hosting,.dev-footer .dev-paylogos{display:none!important}
+  }
+  @media(min-width:768px) and (max-width:1100px){
+    .dev-footer .dev-wrap{grid-template-columns:minmax(280px,1.2fr) minmax(210px,1fr) minmax(230px,1.05fr)!important;padding:16px 18px!important}
+    .dev-footer .dev-left{padding-right:16px;grid-template-columns:48px minmax(0,1fr);column-gap:10px}
+    .dev-footer .dev-icon img{width:48px;height:48px}
+    .dev-footer .dev-brand .dev-title{font-size:20px}
+    .dev-footer .dev-developer{font-size:12.5px}
+    .dev-footer .dev-slogan{font-size:13.5px;margin-left:18px}
+    .dev-footer .dev-line{font-size:13px!important;padding-left:16px}
+  }
+
+/* ডেস্কটপ ফুটার নতুন লেআউট: স্লোগান এক লাইনে, নিচে ৪ ট্যাব লোগোসহ এক লাইনে (Dark-এর অনুমোদিত ডেমো, 2026-12-28), শুধু ডেস্কটপ */
+.dev-cicon{display:none}
+.dev-ctext{display:contents}
+@media(min-width:768px){
+  .dev-footer{padding:12px 18px 14px!important}
+  .dev-footer .dev-wrap{display:block!important;padding:12px 24px 12px!important}
+  .dev-footer .dev-left{display:flex!important;align-items:center;gap:16px;padding:0;grid-column:auto;grid-row:auto}
+  .dev-footer .dev-icon img{width:54px;height:54px}
+  .dev-footer .dev-brand{flex:none}
+  .dev-footer .dev-slogan{grid-column:auto;grid-row:auto;margin:0 0 0 14px;padding-left:26px;
+    border-left:1px solid rgba(128,128,140,.45);font-size:17px;line-height:1.4;white-space:nowrap}
+  .dev-footer .dev-right{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));
+    margin-top:11px;padding-top:11px;border-top:1px solid rgba(128,128,140,.45)}
+  .dev-footer .dev-line{display:flex;align-items:center;gap:12px;padding-left:28px;font-size:14.5px!important}
+  .dev-footer .dev-mobile{grid-column:auto;grid-row:auto;border-left:0;padding-left:0}
+  .dev-footer .dev-email,.dev-footer .dev-facebook,.dev-footer .dev-social{grid-column:auto;grid-row:auto}
+  .dev-footer .dev-mobile .dev-label{margin-left:3px}
+  .dev-footer .dev-cicon{display:flex;flex:none;width:38px;height:38px;align-items:center;justify-content:center;
+    border:1.5px solid #FFD21F;border-radius:11px;color:#FFD21F;background:rgba(128,128,140,.10)}
+  html[data-theme="light"] .dev-footer .dev-cicon{border-color:#b45309;color:#b45309}
+  .dev-footer .dev-cicon svg{width:21px;height:21px}
+  .dev-footer .dev-cicon-fb{font-size:26px;font-weight:800;color:#4da3ff;line-height:1}
+  .dev-footer .dev-ctext{display:block;min-width:0}
+}
+@media(min-width:768px) and (max-width:1250px){
+  .dev-footer .dev-slogan{font-size:13.5px;padding-left:16px;margin-left:6px}
+  .dev-footer .dev-line{font-size:12px!important;gap:8px;padding-left:12px}
+  .dev-footer .dev-cicon{width:34px;height:34px;border-radius:9px}
+  .dev-footer .dev-cicon svg{width:19px;height:19px}
+  .dev-footer .dev-brand .dev-title{font-size:20px}
+  .dev-footer .dev-developer{font-size:12.5px}
+  .dev-footer .dev-icon img{width:46px;height:46px}
+}
+
+
+/* ডেস্কটপ ফুটার হুবহু ডেমোর মতো পাশাপাশি (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer .dev-left{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;text-align:left!important}
+  .dev-footer .dev-brand{display:block!important;text-align:left!important}
+  .dev-footer .dev-brand .dev-title{display:block!important}
+  .dev-footer .dev-slogan{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .dev-footer .dev-right{flex-direction:initial}
+}
+
+
+/* ডেস্কটপ ফুটার চ্যাপ্টা: ডিজাইন একই, হাইট কম (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer{padding:8px 18px 10px!important}
+  .dev-footer .dev-wrap{padding:8px 22px 8px!important;border-radius:18px}
+  .dev-footer .dev-left{gap:12px}
+  .dev-footer .dev-icon img{width:42px;height:42px;border-radius:12px}
+  .dev-footer .dev-brand .dev-title{font-size:20px;line-height:1.12;margin:0}
+  .dev-footer .dev-developer{font-size:12.5px;line-height:1.25}
+  .dev-footer .dev-slogan{font-size:15px}
+  .dev-footer .dev-right{margin-top:7px;padding-top:7px}
+  .dev-footer .dev-line{font-size:13px!important;line-height:1.3;gap:10px}
+  .dev-footer .dev-cicon{width:32px;height:32px;border-radius:9px}
+  .dev-footer .dev-cicon svg{width:18px;height:18px}
+  .dev-footer .dev-cicon-fb{font-size:22px}
+}
+@media(min-width:768px) and (max-width:1250px){
+  .dev-footer .dev-slogan{font-size:12.5px}
+  .dev-footer .dev-line{font-size:11.5px!important}
+  .dev-footer .dev-cicon{width:28px;height:28px}
+  .dev-footer .dev-brand .dev-title{font-size:17px}
+  .dev-footer .dev-icon img{width:38px;height:38px}
+}
+
+
+/* ডেস্কটপ ফুটার সবকিছু অনেক ছোট, হাইট অনেক কম (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer{padding:6px 14px 8px!important}
+  .dev-footer .dev-wrap{padding:6px 18px 6px!important;border-radius:14px}
+  .dev-footer .dev-left{gap:9px}
+  .dev-footer .dev-icon img{width:32px;height:32px;border-radius:9px}
+  .dev-footer .dev-brand .dev-title{font-size:16px;line-height:1.1}
+  .dev-footer .dev-developer{font-size:11px;line-height:1.2}
+  .dev-footer .dev-slogan{font-size:12.5px;padding-left:18px;margin-left:8px}
+  .dev-footer .dev-right{margin-top:5px;padding-top:5px}
+  .dev-footer .dev-line{font-size:11.5px!important;line-height:1.25;gap:8px;padding-left:20px}
+  .dev-footer .dev-mobile{padding-left:0}
+  .dev-footer .dev-cicon{width:25px;height:25px;border-radius:7px;border-width:1px}
+  .dev-footer .dev-cicon svg{width:15px;height:15px}
+  .dev-footer .dev-cicon-fb{font-size:17px}
+}
+@media(min-width:768px) and (max-width:1250px){
+  .dev-footer .dev-slogan{font-size:11px}
+  .dev-footer .dev-line{font-size:10.5px!important;padding-left:12px}
+  .dev-footer .dev-mobile{padding-left:0}
+  .dev-footer .dev-brand .dev-title{font-size:14.5px}
+  .dev-footer .dev-icon img{width:29px;height:29px}
+}
+
+
+/* ডেস্কটপ ফুটার রেসপনসিভ নয়, হুবহু ডেমো ছবির মতো ফিক্সড সাইজ (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer{padding:10px 16px 12px!important}
+  .dev-footer .dev-wrap{padding:10px 24px 10px!important;border-radius:18px;overflow-x:auto}
+  .dev-footer .dev-left{gap:14px;min-width:1060px}
+  .dev-footer .dev-icon img{width:46px;height:46px;border-radius:13px}
+  .dev-footer .dev-brand .dev-title{font-size:22px;line-height:1.12}
+  .dev-footer .dev-developer{font-size:13.5px;line-height:1.25}
+  .dev-footer .dev-slogan{font-size:16.5px;padding-left:24px;margin-left:12px;overflow:visible;text-overflow:clip}
+  .dev-footer .dev-right{margin-top:8px;padding-top:8px;min-width:1060px}
+  .dev-footer .dev-line{font-size:13.5px!important;line-height:1.3;gap:10px;padding-left:24px}
+  .dev-footer .dev-mobile{padding-left:0}
+  .dev-footer .dev-cicon{width:34px;height:34px;border-radius:9px;border-width:1.5px}
+  .dev-footer .dev-cicon svg{width:19px;height:19px}
+  .dev-footer .dev-cicon-fb{font-size:23px}
+}
+
+
+/* ডেস্কটপ ফুটার হাইট লক: লোড শেষে বড় হবে না (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer .dev-wrap{height:96px;box-sizing:border-box;overflow:hidden}
+  .dev-footer .dev-icon img{width:46px!important;height:46px!important}
+}
+
+
+/* চ্যাপ্টা/ছোট করা অফ: ডেস্কটপ ফুটার হুবহু ডেমো ছবির সাইজে (Dark, 2026-12-28) */
+@media(min-width:768px){
+  .dev-footer{padding:14px 18px 16px!important}
+  .dev-footer .dev-wrap{height:auto;padding:14px 26px 14px!important;border-radius:22px;overflow-x:auto}
+  .dev-footer .dev-left{gap:16px}
+  .dev-footer .dev-icon img{width:56px!important;height:56px!important;border-radius:15px}
+  .dev-footer .dev-brand .dev-title{font-size:25px;line-height:1.15}
+  .dev-footer .dev-developer{font-size:15px;line-height:1.3}
+  .dev-footer .dev-slogan{font-size:18px;padding-left:28px;margin-left:14px}
+  .dev-footer .dev-right{margin-top:11px;padding-top:11px}
+  .dev-footer .dev-line{font-size:15px!important;line-height:1.35;gap:12px;padding-left:26px}
+  .dev-footer .dev-mobile{padding-left:0}
+  .dev-footer .dev-cicon{width:40px;height:40px;border-radius:11px}
+  .dev-footer .dev-cicon svg{width:22px;height:22px}
+  .dev-footer .dev-cicon-fb{font-size:27px}
+}
+
+
+/* ডেস্কটপ ভার্সনে কোনো ফুটার থাকবে না (Dark, 2026-12-28); মোবাইল আগের মতোই */
+@media(min-width:768px){
+  .dev-footer{display:none!important}
+}
+
+</style>
+<style>@media(max-width:560px){body .card{box-sizing:border-box;max-width:100%}body .site-header{width:100%;margin:0}.site-header .header-in{flex-wrap:wrap;row-gap:8px;box-sizing:border-box;width:100%}.site-header .header-brand{flex:1 1 100%}.site-header .header-nav{width:100%;gap:7px}.site-header .header-nav a{flex:1;justify-content:center;padding:7px 4px;font-size:12.5px}}</style>
+<style>html:not([data-theme="light"]) .dev-footer a{color:#FFD21F}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-in">
+    <a class="header-brand" href="/" aria-label="Cartoon Studio Bangla — হোম">
+      <img src="logo.png" alt="Cartoon Studio Bangla logo" width="44" height="44">
+      <span class="hb-text">
+        <span class="hb-name">Cartoon <span class="blue">Studio</span> <span class="yellow">Bangla</span></span>
+        <span class="hb-sub">বাংলা কার্টুন ভিডিও এডিটর</span>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="প্রধান নেভিগেশন">
+      <a href="/">🏠 হোম</a>
+      <a class="primary" href="/">🎬 স্টুডিও</a>
+      <a href="premium.html">👑 প্রিমিয়াম</a>
+    </nav>
+  </div>
+</header>
+<div class="card">
+  <img src="/icon-192.png" alt="">
+  <h2>Cartoon Studio Bangla</h2>
+  <p id="msg">Gmail দিয়ে লগইন হচ্ছে…</p>
+  <div class="spin" id="spin"></div>
+  <p><button id="go" type="button" hidden>Gmail দিয়ে লগইন করুন</button></p>
+  <p class="muted" id="hint"></p>
+</div>
+<footer class="dev-footer">
+  <div class="dev-wrap">
+    <div class="dev-icon"><img src="icon-512.png" alt="Cartoon Studio Bangla" width="512" height="512"></div>
+    <div class="dev-info">
+      <div class="dev-title">Cartoon Studio Bangla</div>
+      <div>Developer: <b>Md Ashik Ahmed</b></div>
+      <div>Mobile<span class="dev-long"> number</span>: <a href="tel:+8801303216921">+8801303216921</a> (<a href="https://wa.me/8801303216921" target="_blank" rel="noopener">WhatsApp</a>)</div>
+      <div><span class="dev-long">Support </span>Email: <a href="mailto:cartoonstudiobangla@yahoo.com">cartoonstudiobangla@yahoo.com</a></div>
+      <div>Facebook: <a href="https://facebook.com/mdashikahmed02" target="_blank" rel="noopener">facebook.com/mdashikahmed02</a></div>
+    </div>
+    <div class="dev-actions">
+      <div class="dev-sites">
+        <span><span class="dev-long">Social Media Service Provider: </span><span class="dev-short">Social: </span><a href="https://ashikcreativestudio.vercel.app" target="_blank" rel="noopener">ashikcreativestudio.vercel.app</a></span>
+        <span><span class="dev-long">Domain And Hosting: </span><span class="dev-short">Hosting: </span><a href="https://dharahost.vercel.app" target="_blank" rel="noopener">dharahost.vercel.app</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="/js/auth-config.js?v=218"></script>
+<script src="/js/footer.js?v=218"></script>
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(location.search);
+  var app = q.get("app") || "web"; /* user | admin | web */
+  var FB = (window.CS_CONFIG || {}).firebase || {};
+  var msg = document.getElementById("msg");
+  var spin = document.getElementById("spin");
+  var goBtn = document.getElementById("go");
+  var hint = document.getElementById("hint");
+
+  firebase.initializeApp(FB);
+  var auth = firebase.auth();
+  var provider = new firebase.auth.GoogleAuthProvider();
+  var finishing = false;
+
+  function b64urlJson(obj) {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(obj))))
+      .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function fsFields(obj) {
+    var out = {};
+    Object.keys(obj).forEach(function (k) {
+      var v = obj[k];
+      out[k] = typeof v === "boolean" ? { booleanValue: v } : { stringValue: String(v == null ? "" : v) };
+    });
+    return out;
+  }
+
+  /* প্রোফাইল সেভ + ব্লক যাচাই (Firestore REST) */
+  function upsertProfile(user, idToken) {
+    var FS = "https://firestore.googleapis.com/v1/projects/" + FB.projectId +
+      "/databases/(default)/documents";
+    var now = new Date().toISOString();
+    var base = {
+      name: user.displayName || "", email: user.email || "",
+      avatar_url: user.photoURL || "",
+      platform: app === "web" ? "web" : "android",
+      last_login_at: now
+    };
+    var headers = { "Content-Type": "application/json", "Authorization": "Bearer " + idToken };
+    return fetch(FS + "/users/" + encodeURIComponent(user.uid), { headers: headers })
+      .then(function (r) {
+        if (r.status === 404) {
+          var create = Object.assign({}, base, { status: "active", created_at: now, trialStart: now });
+          return fetch(FS + "/users?documentId=" + encodeURIComponent(user.uid), {
+            method: "POST", headers: headers,
+            body: JSON.stringify({ fields: fsFields(create) })
+          }).then(function () { return "active"; });
+        }
+        return r.json().then(function (doc) {
+          var status = doc && doc.fields && doc.fields.status
+            ? doc.fields.status.stringValue : "active";
+          var mask = Object.keys(base).map(function (k) {
+            return "updateMask.fieldPaths=" + encodeURIComponent(k);
+          }).join("&");
+          return fetch(FS + "/users/" + encodeURIComponent(user.uid) + "?" + mask, {
+            method: "PATCH", headers: headers,
+            body: JSON.stringify({ fields: fsFields(base) })
+          }).then(function () { return status; });
+        });
+      });
+  }
+
+  function finish(user) {
+    if (finishing || !user) return;
+    finishing = true;
+    msg.textContent = "লগইন হয়েছে, অ্যাপে ফিরিয়ে নেওয়া হচ্ছে…";
+    user.getIdToken().then(function (idToken) {
+      return upsertProfile(user, idToken).catch(function () { return "active"; })
+        .then(function (status) {
+          if (status === "blocked" || status === "deleted") {
+            spin.hidden = true;
+            msg.textContent = "আপনার অ্যাকাউন্টটি বন্ধ করা হয়েছে। প্রয়োজনে অ্যাডমিনের সাথে যোগাযোগ করুন।";
+            auth.signOut();
+            return;
+          }
+          var session = {
+            idToken: idToken,
+            refreshToken: user.refreshToken,
+            expiresAt: Date.now() + 55 * 60 * 1000,
+            user: {
+              uid: user.uid, email: user.email || "",
+              name: user.displayName || "", picture: user.photoURL || ""
+            }
+          };
+          var data = b64urlJson(session);
+          if (app === "web") {
+            location.href = "/#csauth=" + data;
+            return;
+          }
+          if (app === "adminweb") {
+            location.href = "/admin.html#csauth=" + data;
+            return;
+          }
+          var scheme = app === "admin" ? "csbanglaadmin" : "cartoonstudiobangla";
+          var pkg = app === "admin"
+            ? "com.mdashikahmed.cartoonstudiobangla.admin"
+            : "com.mdashikahmed.cartoonstudio";
+          var target = "intent://auth#csauth=" + data +
+            "#Intent;scheme=" + scheme + ";package=" + pkg + ";end";
+          hint.innerHTML = 'অ্যাপ না খুললে <a href="' + scheme + "://auth#csauth=" + data +
+            '">এখানে চাপুন</a>';
+          setTimeout(function () { location.href = target; }, 400);
+        });
+    }).catch(function () {
+      finishing = false;
+      spin.hidden = true;
+      msg.textContent = "লগইন সম্পূর্ণ হয়নি — আবার চেষ্টা করুন।";
+      goBtn.hidden = false;
+    });
+  }
+
+  function startLogin() {
+    goBtn.hidden = true;
+    spin.hidden = false;
+    msg.textContent = "Gmail দিয়ে লগইন হচ্ছে…";
+    try { sessionStorage.setItem("cs-auth-tried", "1"); } catch (e) { }
+    auth.signInWithRedirect(provider).catch(function () {
+      spin.hidden = true;
+      msg.textContent = "লগইন শুরু হয়নি — আবার চেষ্টা করুন।";
+      goBtn.hidden = false;
+    });
+  }
+  goBtn.addEventListener("click", startLogin);
+
+  auth.getRedirectResult().then(function (result) {
+    if (result && result.user) { finish(result.user); return; }
+    if (auth.currentUser) { finish(auth.currentUser); return; }
+    var tried = false;
+    try { tried = sessionStorage.getItem("cs-auth-tried") === "1"; } catch (e) { }
+    if (!tried) startLogin();
+    else {
+      spin.hidden = true;
+      msg.textContent = "লগইন করতে নিচের বাটনে চাপুন।";
+      goBtn.hidden = false;
+    }
+  }).catch(function () {
+    spin.hidden = true;
+    msg.textContent = "লগইন হয়নি — আবার চেষ্টা করুন।";
+    goBtn.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

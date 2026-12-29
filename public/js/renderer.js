@@ -24,7 +24,9 @@ function normalizeProject(raw) {
   if (raw && Array.isArray(raw)) raw = { shots: raw };
   if (raw && raw.project && typeof raw.project === 'object') raw = raw.project;
   if (!raw || typeof raw !== 'object') throw new Error('JSON একটি অবজেক্ট হতে হবে');
-  const meta = Object.assign({ title: 'Untitled', fps: 30, watermark: 'Cartoon Studio', subtitles: true }, raw.meta || {});
+  const meta = Object.assign({ title: 'Untitled', fps: 30, watermark: 'Cartoon Studio Bangla', subtitles: true, aspect: '16:9' }, raw.meta || {});
+  if (raw.aspect && !raw.meta?.aspect) meta.aspect = raw.aspect;
+  meta.aspect = ASPECT_DIMS[meta.aspect] ? meta.aspect : '16:9';
   const chars = {};
   for (const [id, v] of Object.entries(raw.characters || {})) chars[id] = typeof v === 'string' ? { preset: v } : Object.assign({}, v);
   const shots = []; let start = 0;
@@ -32,7 +34,7 @@ function normalizeProject(raw) {
     s = s || {};
     const sh = {
       id: s.id || i + 1, bg: s.bg || 'village_day', bgColor: s.bgColor, grade: s.grade, shotType: s.shot || 'wide', blur: _n(s.blur, 0),
-      narration: s.narration || '',
+      narration: s.narration || '', ambience: s.ambience, music: s.music, sfx: Array.isArray(s.sfx) ? s.sfx : [],
       camera: Object.assign({ zoom: [1, 1.08], focus: [.5, .5], pan: [0, 0], shake: [] }, s.camera || {}),
       actors: [], elements: [], transition: { type: 'cut', dur: .6 }
     };
@@ -83,7 +85,7 @@ function shotIndexAt(proj, T) {
 function lineAmp(line, tt) {
   if (tt < 0 || tt > line.dur) return 0;
   const au = line.audio && Assets.audio[line.audio];
-  if (au && au.env) return au.env[Math.floor(tt / .04)] || 0;
+  if (au && au.env) { const x = tt / .04, i = Math.floor(x), f = x - i; return (au.env[i] || 0) * (1 - f) + (au.env[i + 1] || 0) * f; }
   const s = tt * 6.2, i = Math.floor(s), fr = s - i;
   if (hash01(i * 3 + String(line.text || '').length) < .12) return 0;
   return (.3 + .7 * Math.abs(Math.sin(fr * Math.PI))) * (.55 + .45 * hash01(i + 99));
@@ -104,10 +106,19 @@ const AUTO_GESTURES = {
 function actorState(proj, shot, a, u, S0) {
   const sp = resolveChar(a.char, proj.chars[a.char]);
   const type = SHOT_TYPES[shot.shotType] || SHOT_TYPES.wide;
-  const scale = (a.scale || 1) * type.scale * sp.scale;
+  /* 9:16-তে চরিত্র বড় ও মাঝখানে ঘেঁষা, পা নিচের নিরাপদ জায়গার ওপরে */
+  const nAct = S0 || 1;
+  const scale = (a.scale || 1) * type.scale * sp.scale * (isPortrait() ? (nAct >= 3 ? .86 : nAct === 2 ? 1.0 : 1.14) : 1);
   let x = a.x * W, feetY;
-  if (a.y != null) feetY = a.y * H; else if (type.feetY) feetY = type.feetY * H; else feetY = type.headY + 316 * scale;
-  if (a.walk) { const w = a.walk, k = easeInOut(clamp((u - (w.at || 0)) / (w.dur || 2))); x = lerp(a.x * W, w.to[0] * W, k); if (w.to[1] != null) feetY = lerp(feetY, w.to[1] * H, k); }
+  if (isPortrait()) x = W / 2 + (x - W / 2) * .74; /* পাশের চরিত্র মাঝের দিকে ঘেঁষে — কাটবে না */
+  const halfW = Math.min(W / 2 - 10, 122 * scale);
+  x = clamp(x, halfW, W - halfW);
+  if (a.y != null) feetY = isPortrait() ? H * (.60 + .32 * a.y) : a.y * H;
+  else if (isPortrait()) feetY = H * (shot.shotType === 'closeup' ? 1.16 : shot.shotType === 'medium' ? .93 : .905);
+  else if (type.feetY) feetY = type.feetY * H; else feetY = type.headY + 316 * scale;
+  if (a.walk) { const w = a.walk, k = easeInOut(clamp((u - (w.at || 0)) / (w.dur || 2)));
+    const fitX = v => { let vx = v * W; if (isPortrait()) vx = W / 2 + (vx - W / 2) * .74; return clamp(vx, halfW, W - halfW); };
+    x = lerp(fitX(a.x), fitX(w.to[0]), k); if (w.to[1] != null) feetY = lerp(feetY, w.to[1] * H, k); }
   const walking = a.walk && u >= (a.walk.at || 0) && u <= (a.walk.at || 0) + (a.walk.dur || 2);
   let alpha = 1, sMul = 1;
   if (a.enter) {
@@ -125,7 +136,7 @@ function actorState(proj, shot, a, u, S0) {
   a.lines.forEach((l, i) => { if (u >= l.start && u <= l.start + l.dur) { line = l; li = i; } });
   const tt = line ? u - line.start : 0;
   const amp = line ? (lineAmp(line, tt) + lineAmp(line, tt - .05) + lineAmp(line, tt + .05)) / 3 : 0;
-  const mouth = line ? mouthFrom(lineAmp(line, tt), tt) : (a.mouth || 0);
+  const mouth = line ? mouthFrom(amp, tt) : 0; /* শুধু বক্তার মুখ, মসৃণ এনভেলপে; ন্যারেশনে কারো মুখ নয় */
   // gesture
   const seed = hash01(a.char.length * 31 + a.char.charCodeAt(0)) * 10;
   const t = u + seed;
@@ -170,6 +181,40 @@ function softBG(img, r) {
 let _scratch = null;
 function scratchFor(w, h) { if (!_scratch || _scratch.width !== w || _scratch.height !== h) _scratch = makeCanvas(w, h); return _scratch; }
 
+/* ব্যাকগ্রাউন্ড (1280×720) ফ্রেমে ফিট করে বসানো — রেশিও বদলালে দুই পাশ কাটবে না।
+   9:16-তে: পেছনে ঝাপসা cover ভরাট, সামনে প্রায় পুরো প্রস্থের স্পষ্ট ছবি
+   (মাত্র ~১৮% পাশ ছাঁটা, আগের cover-এ ~৬৮% কেটে যেত), ওপর-নিচ নরম মিশে যায়।
+   fg (সামনের স্তর) শুধু স্পষ্ট ছবির মাপেই বসে, ঝাপসা ভরাট ছাড়া। */
+let _fitScratch = null;
+function drawCover(ctx, img, fg) {
+  if (!isPortrait()) {
+    const sc = Math.max(W / img.width, H / img.height);
+    const dw = img.width * sc, dh = img.height * sc;
+    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    return;
+  }
+  const dw = Math.round(W * 1.22), dh = Math.round(dw * img.height / img.width);
+  const dx = (W - dw) / 2, dy = Math.round(H * .47 - dh / 2);
+  if (!fg) {
+    const sc = Math.max(W / img.width, H / img.height) * 1.06;
+    ctx.save(); ctx.filter = 'blur(16px) brightness(.82)';
+    ctx.drawImage(img, (W - img.width * sc) / 2, (H - img.height * sc) / 2, img.width * sc, img.height * sc);
+    ctx.restore();
+  }
+  if (!_fitScratch) _fitScratch = makeCanvas(dw, dh);
+  if (_fitScratch.width !== dw || _fitScratch.height !== dh) { _fitScratch.width = dw; _fitScratch.height = dh; }
+  const g = _fitScratch.getContext('2d');
+  g.clearRect(0, 0, dw, dh); g.globalCompositeOperation = 'source-over';
+  g.drawImage(img, 0, 0, dw, dh);
+  if (!fg) { /* ওপর-নিচের ধার ঝাপসা ভরাটে মিশিয়ে দেওয়া */
+    g.globalCompositeOperation = 'destination-in';
+    const gr = g.createLinearGradient(0, 0, 0, dh), f = Math.min(.3, 130 / dh);
+    gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(f, 'rgba(0,0,0,1)');
+    gr.addColorStop(1 - f, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, dw, dh); g.globalCompositeOperation = 'source-over';
+  }
+  ctx.drawImage(_fitScratch, dx, dy);
+}
 function renderShot(ctx, proj, shot, u, S) {
   CUR_CHARS = proj.chars;
   const B = getBG(shot.bg, shot.bgColor);
@@ -193,17 +238,17 @@ function renderShot(ctx, proj, shot, u, S) {
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
   ctx.save(); ctx.translate(fx + bx, fy + by); ctx.scale(zb, zb); ctx.translate(-fx, -fy);
   if (shot.blur) ctx.filter = `blur(${shot.blur}px)`;
-  ctx.drawImage(bgImg, 0, 0); ctx.filter = 'none'; ctx.restore();
+  drawCover(ctx, bgImg); ctx.filter = 'none'; ctx.restore();
   ctx.translate(fx + px, fy + py); ctx.scale(zc, zc); ctx.translate(-fx, -fy);
   if (shot.shotType !== 'wide') { ctx.fillStyle = 'rgba(255,244,222,.24)'; ctx.fillRect(0, 0, W, H); }
-  const states = shot.actors.map(a => actorState(proj, shot, a, u)).map((s, i) => ({ s, a: shot.actors[i] }));
+  const states = shot.actors.map(a => actorState(proj, shot, a, u, shot.actors.length)).map((s, i) => ({ s, a: shot.actors[i] }));
   states.forEach(({ s, a }) => { if (!anchors[a.char]) anchors[a.char] = s.head; });
   shot.elements.forEach(e => { if (ELEMENTS[e.type].space === 'world' && !e.front) drawElement(ctx, e, u, env); });
   states.slice().sort((p, q) => p.s.st.y - q.s.st.y).forEach(({ s }) => {
     if (depth && !s.st.noShadow && !s.st.lie && !s.sp.ghost && s.st.alpha > .5) { ctx.fillStyle = 'rgba(30,15,5,.15)'; ctx.beginPath(); ctx.ellipse(s.st.x + 46 * s.st.scale, s.st.y + 2, 112 * s.st.scale, 17 * s.st.scale, -.04, 0, Math.PI * 2); ctx.fill(); }
     drawCharacter(ctx, s.sp, s.st);
   });
-  if (B.fg) ctx.drawImage(B.fg, 0, 0);
+  if (B.fg) drawCover(ctx, B.fg, true);
   shot.elements.forEach(e => { if (ELEMENTS[e.type].space === 'world' && e.front) drawElement(ctx, e, u, env); });
   ctx.restore();
   // grade & vignette (identity camera)
@@ -212,7 +257,7 @@ function renderShot(ctx, proj, shot, u, S) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     const cw = ctx.canvas.width, ch = ctx.canvas.height; applyGrade(ctx, grade, cw, ch, scratchFor(cw, ch)); ctx.restore();
   }
-  const vg = ctx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95);
+  const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .45, W / 2, H / 2, Math.max(W, H) * .72);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${grade === 'night' ? .38 : .22})`);
   ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   shot.elements.forEach(e => { if (ELEMENTS[e.type].space !== 'world') drawElement(ctx, e, u, env); });
@@ -220,7 +265,12 @@ function renderShot(ctx, proj, shot, u, S) {
     const l = a.lines.find(l => u >= l.start && u <= l.start + l.dur); if (!l || shot.elements.some(e => e.type === 'speech' && e.text === l.text)) return;
     bubble(ctx, l.text, (s.head.x - fx) * zc + fx + px, (s.head.y - 34 * s.st.scale - fy) * zc + fy + py, clamp((u - l.start) / .15));
   });
-  if (proj.meta.subtitles && shot.narration) drawElement(ctx, { type: 'subtitle', text: shot.narration, at: 0, dur: shot.duration }, u, env);
+  if (proj.meta.subtitles) { /* সাবটাইটেল = চলমান ডায়ালগ লাইন, না থাকলে ন্যারেশন — হুবহু লেখা ও সময় */
+    let sub = null;
+    shot.actors.forEach(a => (a.lines || []).forEach(l => { if (l.text && u >= l.start && u <= l.start + l.dur) sub = { text: l.text, at: l.start, dur: l.dur }; }));
+    if (!sub && shot.narration) sub = { text: shot.narration, at: shot.narrAt || 0, dur: shot.narrDur || shot.duration };
+    if (sub) drawElement(ctx, { type: 'subtitle', text: sub.text, at: sub.at, dur: sub.dur }, u, env);
+  }
 }
 
 /* ---------- transitions ---------- */
@@ -251,7 +301,7 @@ function composeTransition(ctx, A, Bc, type, p, T, S) {
 let _A = null, _B = null;
 function drawWatermark(ctx, proj) {
   const wm = proj.meta.watermark; if (!wm) return;
-  ctx.save(); ctx.font = `700 19px Poppins,${FONT}`; const tw = ctx.measureText(wm).width, w = tw + 54, h = 38, x = W - 27 - w, y = 25;
+  ctx.save(); ctx.font = `700 19px ${FONT}`; const tw = ctx.measureText(wm).width, w = tw + 54, h = 38, x = W - 27 - w, y = 96; /* প্রিভিউ ব্যাজ/ফুলস্ক্রিনের নিচে, ঢাকা পড়বে না */
   ctx.globalAlpha = .92; ctx.fillStyle = '#1e1223'; rr(ctx, x, y, w, h, h / 2); ctx.fill(); ctx.globalAlpha = 1;
   ctx.fillStyle = '#eb4138'; ctx.beginPath(); ctx.arc(x + 20, y + h / 2, 9, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x + 17, y + h / 2 - 4.5); ctx.lineTo(x + 24, y + h / 2); ctx.lineTo(x + 17, y + h / 2 + 4.5); ctx.closePath(); ctx.fill();
@@ -280,5 +330,6 @@ function renderFrame(ctx, proj, T, S = 1) {
 function envelopeFromBuffer(buf) {
   const ch = buf.getChannelData(0), step = Math.max(1, Math.floor(buf.sampleRate * .04)), env = []; let mx = 0;
   for (let i = 0; i < ch.length; i += step) { let s = 0, n = 0; for (let j = i; j < Math.min(i + step, ch.length); j += 8) { s += ch[j] * ch[j]; n++; } const r = Math.sqrt(s / Math.max(1, n)); env.push(r); if (r > mx) mx = r; }
-  const k = mx > 0 ? 1 / (mx * .75) : 1; return env.map(v => Math.min(1, v * k));
+  const sorted = [...env].sort((a, b) => a - b), peak = sorted[Math.floor(sorted.length * .98)] || mx;
+  const k = peak > 0 ? 1 / (peak * .8) : 1; return env.map(v => Math.max(0, Math.min(1, v * k - .06))); /* নয়েজ গেট: বিরতিতে মুখ বন্ধ */
 }

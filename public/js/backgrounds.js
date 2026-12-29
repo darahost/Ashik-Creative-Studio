@@ -224,8 +224,12 @@ function getBG(id, color) {
   const key = id + '|' + (color || '');
   if (_bgCache[key]) return _bgCache[key];
   const def = BACKGROUNDS[id] || BACKGROUNDS.village_day;
+  /* ব্যাকগ্রাউন্ড সবসময় 1280×720 জগতে আঁকা — চলতি রেশিও (9:16) দিয়ে আঁকলে
+     ছবি কেটে/সরে যেত আর ক্যাশে থেকে যেত */
+  const _W = W, _H = H; W = 1280; H = 720;
   const bg = makeCanvas(); def.draw(bg.getContext('2d'), { color });
   let fg = null; if (def.fg) { fg = makeCanvas(); def.fg(fg.getContext('2d')); }
+  W = _W; H = _H;
   return (_bgCache[key] = { bg, fg, grade: def.grade });
 }
 

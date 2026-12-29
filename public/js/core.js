@@ -1,7 +1,23 @@
 'use strict';
 /* Cartoon Studio — core helpers */
-const W = 1280, H = 720;
-const FONT = '"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda","Kalpurush",system-ui,sans-serif';
+/* ভিডিওর সাইজ: 16:9 (YouTube) = 1280×720, 9:16 (Shorts/Reels) = 720×1280।
+   W/H প্রজেক্টের সাইজ অনুযায়ী বদলায়; ব্যাকগ্রাউন্ড ছবি সবসময় 1280×720-তে
+   আঁকা হয়, তারপর cover করে বসানো হয় (renderer.js)। */
+let W = 1280, H = 720, ASPECT = '16:9';
+const ASPECT_DIMS = { '16:9': [1280, 720], '9:16': [720, 1280] };
+const isPortrait = () => ASPECT === '9:16';
+/* প্রপস ফ্রেমের ভেতরে ফিট: প্রয়োজনে ছোট করে, দুই পাশ কাটবে না (রেশিও বদলালেও) */
+function fitWorld(x, w, s) {
+  if (w > 0 && w * s > W - 24) s = (W - 24) / w;
+  const half = Math.min(W / 2 - 8, (w || 0) * s / 2 + 6);
+  return [clamp(x, half, W - half), s];
+}
+function setAspect(a) {
+  ASPECT = ASPECT_DIMS[a] ? a : '16:9';
+  [W, H] = ASPECT_DIMS[ASPECT];
+  return ASPECT;
+}
+const FONT = '"SolaimanLipi","Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda","Kalpurush",system-ui,sans-serif';
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeInOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
@@ -34,7 +50,7 @@ function shade(hex, amt) {
 }
 const BN = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
 const bn = n => String(n).replace(/[0-9]/g, d => BN[+d]);
-function makeCanvas(w = W, h = H) {
+function makeCanvas(w = 1280, h = 720) { /* ডিফল্ট ব্যাকগ্রাউন্ডের মাপ */
   const c = document.createElement('canvas'); c.width = w; c.height = h; return c;
 }
 function text(ctx, str, x, y, o = {}) {

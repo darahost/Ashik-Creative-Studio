@@ -134,7 +134,7 @@ Object.keys(MORE).forEach(id => {
     draw(ctx, el, p, env) {
       let [x, y] = elPos(el, this.defPos, env), moving = false;
       if (el.move && Array.isArray(el.move.to)) { const k = clamp((p.u - (el.move.at || 0)) / (el.move.dur || p.dur)); x = lerp(x, el.move.to[0] * W, k); y = lerp(y, el.move.to[1] * H, k); moving = k > 0 && k < 1; }
-      const s = +el.size > 0 && +el.size < 8 ? +el.size : 1;
+      let s = +el.size > 0 && +el.size < 8 ? +el.size : 1; [x, s] = fitWorld(x, w, s);
       ctx.save(); ctx.globalAlpha *= p.f; ctx.translate(x, y); ctx.scale(el.flip ? -s : s, s);
       drawProp(ctx, id, el, p.u, moving ? p.u * 7 * (el.flip ? -1 : 1) : 0, moving); ctx.restore();
     }
