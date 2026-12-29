@@ -1,0 +1,70 @@
+(() => {
+  const view = $id('view'), status = $id('status'), nav = $id('nav');
+  const button = (textContent, onclick, className = '') => el('button', { type: 'button', textContent, className, onclick });
+  const say = t => status.textContent = t;
+  const check = ({ error }) => { if (error) { say('হয়নি: ' + error.message); return false; } say('সেভ হয়েছে'); return true; };
+  const field = (label, props) => { const i = el(props.rows ? 'textarea' : 'input', props); return [el('label', {}, label, i), i]; };
+
+  async function payments() {
+    const { data, error } = await SB.from('payments').select('*, profiles(full_name,email,phone)').order('status', { ascending: false }).order('id', { ascending: false }).limit(200);
+    if (error) return say(error.message);
+    const order = { pending: 0, approved: 1, rejected: 2 };
+    data.sort((a, b) => order[a.status] - order[b.status] || b.id - a.id);
+    const ST = { pending: 'অপেক্ষমাণ', approved: 'অনুমোদিত', rejected: 'বাতিল' };
+    const review = async (p, ok) => {
+      if (!confirm(ok ? `TrxID ${p.trx_id} এর ৳${p.amount} আপনার ${p.method === 'bkash' ? 'বিকাশ' : 'নগদ'}-এ এসেছে, নিশ্চিত?` : 'পেমেন্টটি বাতিল করবেন?')) return;
+      if (check(await SB.rpc('review_payment', { p_id: p.id, p_approve: ok }))) payments();
+    };
+    view.replaceChildren(...(data.length ? data.map(p => el('div', { className: 'pay ' + p.status },
+      el('b', { textContent: `৳${p.amount} · ${p.method === 'bkash' ? 'বিকাশ' : 'নগদ'} · ${p.plan_name} · ${ST[p.status]}` }),
+      el('span', { textContent: `TrxID ${p.trx_id} · পাঠিয়েছেন ${p.sender}` }),
+      el('span', { textContent: `${p.profiles?.full_name || ''} · ${p.profiles?.email || ''} · ${bdDate(p.created_at)}` }),
+      p.status === 'pending' ? el('div', { className: 'acts' }, button('অনুমোদন', () => review(p, true), 'primary'), button('বাতিল', () => review(p, false), 'danger')) : null))
+      : [el('p', { textContent: 'এখনো কোনো পেমেন্ট আসেনি।' })]));
+  }
+  async function users() {
+    const { data, error } = await SB.from('profiles').select('*').order('created_at', { ascending: false }).limit(500);
+    if (error) return say(error.message);
+    const gift = async (u, days) => { if (!confirm(days ? `${u.full_name}-কে ${days} দিন দেবেন?` : `${u.full_name}-এর সাবস্ক্রিপশন বন্ধ করবেন?`)) return; if (check(await SB.rpc('admin_set_sub', { p_user: u.id, p_days: days }))) users(); };
+    view.replaceChildren(el('p', { className: 'hint', textContent: `মোট ${data.length} জন` }), ...data.map(u => {
+      const on = u.sub_until && new Date(u.sub_until) > new Date();
+      return el('div', { className: 'pay ' + (on ? 'approved' : '') }, el('b', { textContent: `${u.full_name || '(নাম নেই)'}${u.role === 'admin' ? ' · এডমিন' : ''}` }),
+        el('span', { textContent: `${u.email} · ${u.phone}` }), el('span', { textContent: on ? `${u.plan_name}, ${bdDate(u.sub_until)} পর্যন্ত` : 'সাবস্ক্রিপশন নেই' }),
+        el('div', { className: 'acts' }, button('+৩০ দিন', () => gift(u, 30)), on ? button('বন্ধ করুন', () => gift(u, 0), 'danger') : null));
+    }));
+  }
+  async function plans() {
+    const { data, error } = await SB.from('plans').select('*').order('sort');
+    if (error) return say(error.message);
+    const row = p => {
+      const name = el('input', { value: p.name || '', placeholder: 'প্ল্যানের নাম', ariaLabel: 'নাম' }), price = el('input', { type: 'number', value: p.price || '', placeholder: 'দাম ৳', ariaLabel: 'দাম' }),
+        days = el('input', { type: 'number', value: p.days || '', placeholder: 'দিন', ariaLabel: 'দিন' }), act = el('input', { type: 'checkbox', checked: p.active !== false });
+      const save = button(p.id ? 'সেভ' : 'যোগ করুন', async () => {
+        const row = { name: name.value.trim(), price: +price.value, days: +days.value, active: act.checked };
+        if (!row.name || !row.price || !row.days) return say('নাম, দাম ও দিন দিন');
+        if (check(await (p.id ? SB.from('plans').update(row).eq('id', p.id) : SB.from('plans').insert({ ...row, sort: data.length + 1 })))) plans();
+      }, 'primary');
+      return el('div', { className: 'row' }, name, price, days, el('label', { className: 'chk' }, act, 'চালু'), save);
+    };
+    view.replaceChildren(...data.map(row), el('h3', { textContent: 'নতুন প্ল্যান' }), row({}));
+  }
+  async function settings() {
+    const { data, error } = await SB.from('settings').select('*').single();
+    if (error) return say(error.message);
+    const [a, bkash] = field('বিকাশ পার্সোনাল নম্বর', { value: data.bkash, type: 'tel' }), [b, nagad] = field('নগদ পার্সোনাল নম্বর', { value: data.nagad, type: 'tel' }),
+      [c, note] = field('পেমেন্টের সময় দেখানোর নির্দেশনা', { value: data.note, rows: 3 }), [d, contact] = field('যোগাযোগ (ফোন/ফেসবুক)', { value: data.contact });
+    const gate = el('input', { type: 'checkbox', checked: data.gate_render });
+    view.replaceChildren(el('div', { className: 'panel acc-form' }, a, b, c, d, el('label', { className: 'chk' }, gate, 'ভিডিও রেন্ডার শুধু সাবস্ক্রাইবারদের জন্য'),
+      button('সেভ করুন', async () => check(await SB.from('settings').update({ bkash: bkash.value.trim(), nagad: nagad.value.trim(), note: note.value.trim(), contact: contact.value.trim(), gate_render: gate.checked }).eq('id', 1)), 'primary')));
+  }
+
+  (async () => {
+    const { data: { session } } = await SB.auth.getSession();
+    const me = session && (await SB.from('profiles').select('role').eq('id', session.user.id).maybeSingle()).data;
+    if (me?.role !== 'admin') return say('এই পেজ শুধু এডমিনের জন্য। সাইটে গিয়ে এডমিন অ্যাকাউন্টে লগইন করুন।');
+    say(''); nav.hidden = false;
+    const tabs = { 'পেমেন্ট': payments, 'ইউজার': users, 'প্ল্যান': plans, 'সেটিংস': settings };
+    Object.entries(tabs).forEach(([name, fn]) => nav.append(button(name, e => { [...nav.children].forEach(x => x.classList.toggle('on', x === e.target)); say(''); view.replaceChildren(); fn(); })));
+    nav.firstChild.click();
+  })();
+})();

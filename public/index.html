@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartoon Studio — বাংলা কার্টুন ভিডিও স্টুডিও</title>
+<meta name="claude:search" content="A browser-based Bangla 2D cartoon video studio. It has a library of flat vector village characters, backgrounds and on-screen elements; you write a story, have Claude turn it into a JSON scene file, and the page plays it as an animated preview with lip-synced talking characters and renders it to a video. Dark editor look with a canvas player, shot list and library tabs. Similar to a storyboard-to-video animation maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div><b>Cartoon Studio</b><small>বাংলা কার্টুন ভিডিও স্টুডিও</small></div></div>
+  <nav id="tabs">
+    <button data-tab="studio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>স্টুডিও</span></button>
+    <button data-tab="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>লাইব্রেরি</span></button>
+    <button data-tab="script"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span>গল্প লিখুন</span></button>
+    <button data-tab="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v13"/></svg><span>গাইড</span></button>
+  </nav>
+  <div class="top-actions"><button id="bUndo" title="আগের অবস্থা (Ctrl+Z)">↶</button><button id="bRedo" title="আবার করুন (Ctrl+Y)">↷</button><button id="bNew">＋ নতুন</button><label class="filebtn">📂 খুলুন<input id="fOpen" type="file" accept=".json,application/json"></label><button id="bExport" class="primary">⬇ প্রজেক্ট সেভ</button></div>
+</header>
+
+<main>
+<!-- ============ STUDIO ============ -->
+<section id="tab-studio" class="tab on">
+  <div class="steps" id="steps">
+    <button type="button" data-go="script"><i>১</i><span><b>গল্প লিখুন</b><small>বাংলায় গল্প দিন, দৃশ্যে সাজানো হবে</small></span></button>
+    <button type="button" data-go="stage"><i>২</i><span><b>প্রিভিউ দেখুন</b><small>চরিত্র, দৃশ্য ও সংলাপ ঠিক করুন</small></span></button>
+    <button type="button" data-go="renderPanel"><i>৩</i><span><b>ভিডিও বানান</b><small>রেন্ডার করে ফোনে সেভ করুন</small></span></button>
+    <button type="button" class="x" data-go="close" aria-label="ধাপগুলো লুকান">✕</button>
+  </div>
+  <div class="studio-grid">
+    <div class="col-main">
+      <div class="stage"><canvas id="stage" width="1280" height="720"></canvas><div id="loading" class="loading">লোড হচ্ছে…</div></div>
+      <div class="controls">
+        <button id="bRestart" title="শুরুতে যান">⏮</button>
+        <button id="bPlay" class="primary">▶ চালান</button>
+        <input id="seek" type="range" min="0" max="1000" value="0">
+        <span id="timeLbl" class="mono">0:00 / 0:00</span>
+        <span id="shotLbl" class="chip">শট –</span>
+        <select id="rate" title="প্রিভিউ গতি"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+        <button id="bFull" title="পুরো পর্দা">⛶</button>
+      </div>
+      <div id="timeline" class="timeline"></div>
+      <p class="hint">টিপস: থামানো অবস্থায় প্রিভিউয়ের ওপর ক্যারেক্টার বা অবজেক্ট টেনে জায়গা বদলান।</p>
+      <div class="row-tools">
+        <label class="chk"><input type="checkbox" id="cSubs"> সাবটাইটেল (বর্ণনা)</label>
+        <label class="chk"><input type="checkbox" id="cTts"> ভয়েস প্রিভিউ (ব্রাউজার TTS, রেন্ডারে আসে না)</label>
+        <label class="chk">ওয়াটারমার্ক <input id="wmText" class="mini" type="text" placeholder="চ্যানেলের নাম"></label>
+        <button id="bPng" class="ghost">📷 ফ্রেম PNG</button>
+      </div>
+
+      <div class="panel" id="renderPanel">
+        <h3>রেন্ডার (ভিডিও ফাইল)</h3>
+        <div class="row-tools">
+          <label>কোয়ালিটি
+            <select id="qSel"><option value="1">720p (1280×720)</option><option value="1.5" selected>1080p (1920×1080)</option></select>
+          </label>
+          <button id="bRender" class="primary">⏺ রেন্ডার শুরু করুন</button>
+          <div class="bar"><div id="rBar"></div></div><span id="rStat" class="mono"></span>
+        </div>
+        <p class="hint">রেন্ডার রিয়েল-টাইমে হয় (ভিডিও যত বড়, সময় তত)। রেন্ডারের সময় এই ট্যাব খোলা ও সামনে রাখুন। শেষে ভিডিও সেভ করার বাটন আসবে (Chrome/Edge-এ MP4 অথবা WebM)।</p>
+        <div id="rOut" class="rout" hidden>
+          <video id="rVideo" controls playsinline></video>
+          <div><button id="bSaveVid" class="primary">⬇ ভিডিও সেভ করুন</button> <span id="rInfo" class="mono"></span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>অডিও (ঐচ্ছিক)</h3>
+        <div class="audio-grid">
+          <label class="drop">বর্ণনা/ভয়েসওভার (পুরো ভিডিওর একটি ফাইল)<input id="fNarr" type="file" accept="audio/*"><span id="nNarr" class="mono"></span></label>
+          <label class="drop">ব্যাকগ্রাউন্ড মিউজিক<input id="fBgm" type="file" accept="audio/*"><span id="nBgm" class="mono"></span></label>
+          <label class="drop wide">চরিত্রের সংলাপ ক্লিপ (একাধিক ফাইল; JSON-এ "audio": "ফাইলের নাম" দিন, মুখ অডিও অনুযায়ী নড়বে)<input id="fLines" type="file" accept="audio/*" multiple><span id="nLines" class="mono"></span></label>
+        </div>
+        <div class="row-tools">
+          <label class="chk"><input type="checkbox" id="sndOn" checked> গল্প অনুযায়ী আবহ শব্দ ও সুর</label>
+          <label class="chk">আবহ <input id="ambVol" type="range" min="0" max="100" value="45"></label>
+          <label class="chk">সুর <input id="musVol" type="range" min="0" max="100" value="35"></label>
+          <label class="chk"><input type="checkbox" id="cDepth" checked> 2.5D গভীরতা</label>
+        </div>
+        <p class="hint">কথা বলার সময় শব্দ ও সুর নিজে থেকে কমে যায়। নিজের মিউজিক ফাইল দিলে তৈরি করা সুর বন্ধ থাকে।</p>
+        <label class="chk">আপলোড করা মিউজিকের ভলিউম <input id="bgmVol" type="range" min="0" max="100" value="25"></label>
+      </div>
+    </div>
+
+    <aside class="col-side">
+      <div class="panel" id="editor">
+        <h3>শট এডিটর <small id="edShot"></small></h3>
+        <div class="btns tight"><button id="eAdd">＋ শট</button><button id="eDup">⧉ কপি</button><button id="eUp">↑</button><button id="eDown">↓</button><button id="eDel" class="danger">🗑 মুছুন</button></div>
+        <div class="form">
+          <label>ব্যাকগ্রাউন্ড <select id="eBg"></select></label>
+          <label>ফ্রেমিং <select id="eType"><option value="wide">ওয়াইড</option><option value="medium">মিডিয়াম</option><option value="closeup">ক্লোজআপ</option></select></label>
+          <label>ট্রানজিশন <select id="eTr"></select></label>
+          <label>সময় (সেকেন্ড) <input id="eDur" type="number" min="0.5" step="0.5"></label>
+          <label>আবহ শব্দ <select id="eAmb"></select></label>
+          <label>সুর <select id="eMus"></select></label>
+          <label class="full">বর্ণনা <textarea id="eNarr" rows="2"></textarea></label>
+        </div>
+        <h4>ক্যারেক্টার</h4>
+        <div class="adder"><select id="eChar"></select><button id="eCharAdd">＋ যোগ</button></div>
+        <div id="eActors" class="items"></div>
+        <h4>অবজেক্ট ও এলিমেন্ট</h4>
+        <div class="adder"><select id="eEl"></select><button id="eElAdd">＋ যোগ</button></div>
+        <div id="eEls" class="items"></div>
+      </div>
+      <div class="panel">
+        <h3>শট তালিকা <small id="projTitle"></small></h3>
+        <div id="warns" class="warns" hidden></div>
+        <ol id="shotList" class="shot-list"></ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section id="tab-library" class="tab">
+  <div class="subnav" id="libNav">
+    <button data-lib="chars" class="on">👥 ক্যারেক্টার</button>
+    <button data-lib="bgs">🏞️ ব্যাকগ্রাউন্ড</button>
+    <button data-lib="els">🧱 অবজেক্ট ও এলিমেন্ট</button>
+    <button data-lib="acts">🎭 অভিনয় (অঙ্গভঙ্গি/এক্সপ্রেশন/ট্রানজিশন)</button>
+  </div>
+  <div class="libbar"><input id="libSearch" type="search" placeholder="খুঁজুন… (যেমন: সাইকেল, গরু, ডাক্তার)"><span id="libCount" class="chip"></span></div>
+  <div id="lib-chars" class="lib on">
+    <div class="lib-split">
+      <div><p class="hint">কার্ডে ক্লিক করলে ডানে লাইভ অ্যানিমেটেড প্রিভিউ ও কাস্টমাইজ করার অপশন আসবে। <code>id</code> টা JSON-এর "characters" এ বসাতে হয়।</p><div id="charGrid" class="grid"></div></div>
+      <div class="panel sticky" id="charEdit">
+        <h3 id="ceTitle">ক্যারেক্টার</h3>
+        <canvas id="cePrev" width="360" height="460"></canvas>
+        <div class="form">
+          <label>এক্সপ্রেশন <select id="ceExpr"></select></label>
+          <label>অঙ্গভঙ্গি <select id="ceGest"></select></label>
+          <label class="chk"><input type="checkbox" id="ceTalk" checked> কথা বলছে (মুখ/হাত/শরীর নড়বে)</label>
+          <label>ত্বক <select id="ceSkin"></select></label>
+          <label>উপরের পোশাক <input type="color" id="ceTop"></label>
+          <label>নিচের পোশাক <input type="color" id="ceBottom"></label>
+          <label>চুল <input type="color" id="ceHair"></label>
+          <label>দাড়ি/গোঁফ <select id="ceBeard"><option value="">নেই</option><option value="short">ছোট দাড়ি</option><option value="moustache">গোঁফ</option><option value="full">লম্বা দাড়ি</option></select></label>
+          <label>মাথার পোশাক <select id="ceHead"><option value="">নেই</option><option value="ghomta">ঘোমটা</option><option value="cap">ক্যাপ</option><option value="topi">টুপি</option></select></label>
+          <label class="chk"><input type="checkbox" id="ceGlass"> চশমা</label>
+        </div>
+        <textarea id="ceJson" rows="5" readonly></textarea>
+        <button id="ceCopy" class="primary">📋 JSON কপি</button>
+      </div>
+    </div>
+  </div>
+  <div id="lib-bgs" class="lib"><p class="hint">"bg" ফিল্ডে এই id লিখুন। রাত/সন্ধ্যা/সেপিয়ার রঙ স্বয়ংক্রিয়ভাবে চরিত্রের উপরেও পড়ে।</p><div id="bgGrid" class="grid wide"></div></div>
+  <div id="lib-els" class="lib"><p class="hint">প্রতিটি এলিমেন্ট শটের "elements" তালিকায় বসে: <code>at</code> (শুরুর সেকেন্ড), <code>dur</code> (কতক্ষণ), <code>pos</code>/<code>anchor</code>।</p><div class="cats" id="elCats"></div><div id="elGrid" class="grid"></div></div>
+  <div id="lib-acts" class="lib">
+    <h3>অঙ্গভঙ্গি (gesture)</h3><div id="gestGrid" class="grid small"></div>
+    <h3>এক্সপ্রেশন (expression)</h3><div id="exprGrid" class="grid small"></div>
+    <h3>ট্রানজিশন (transition) ও কালার-গ্রেড</h3><div id="trList" class="list"></div>
+  </div>
+</section>
+
+<!-- ============ SCRIPT -> JSON ============ -->
+<section id="tab-script" class="tab">
+  <div class="script-grid">
+    <div class="panel">
+      <h3>১. আপনার গল্প লিখুন</h3>
+      <textarea id="story" rows="14" placeholder="যেমন: রাতের বেলা ছেলে মাকে বলল সে মিতুকে বিয়ে করতে চায়। মা রেগে চড় মারলেন। ১৭ বছর আগে দুই পরিবারের অদল-বদল বিয়ে হয়েছিল… (গল্প, চরিত্র, সময়, স্থান, সংলাপের ধরন যা খুশি লিখুন)"></textarea>
+      <div class="form two">
+        <label>দৈর্ঘ্য <select id="optLen"><option>২ মিনিট</option><option selected>৩ মিনিট</option><option>৪ মিনিট</option><option>৫ মিনিট</option></select></label>
+        <label>চ্যানেল নাম <input id="optWm" type="text" placeholder="ওয়াটারমার্কে যাবে"></label>
+        <label>সংলাপের ভাষা <select id="optDialect"></select></label>
+        <label class="chk"><input type="checkbox" id="optDlg" checked> চরিত্র নিজে সংলাপ বলবে (২০–৩০%)</label>
+        <label class="chk"><input type="checkbox" id="optNarr" checked> বর্ণনা (narration) লিখবে</label>
+      </div>
+      <div class="btns">
+        <button id="bGen" class="primary" hidden>✨ Claude দিয়ে JSON বানান</button>
+        <button id="bPrompt" class="ghost">📋 Claude-কে দেওয়ার প্রম্পট কপি করুন</button>
+      </div>
+      <p class="hint" id="genHint">Claude-এর ভিতরে এই পেজ খুললে ✨ বাটন কাজ করে। অন্য জায়গায় হলে প্রম্পট কপি করে Claude চ্যাটে পেস্ট করুন, যে JSON আসবে সেটা ডানের ঘরে বসান।</p>
+      <details><summary>প্রম্পট দেখুন/হাতে কপি করুন</summary><textarea id="promptBox" rows="8" readonly></textarea></details>
+    </div>
+    <div class="panel">
+      <h3>২. JSON (Claude যা দেবে এখানে বসান)</h3>
+      <textarea id="jsonBox" rows="22" spellcheck="false"></textarea>
+      <div class="btns">
+        <button id="bLoad" class="primary">▶ স্টুডিওতে লোড করুন</button>
+        <button id="bSample" class="ghost">নমুনা প্রজেক্ট</button>
+        <label class="ghost filebtn">📂 JSON ফাইল খুলুন<input id="fJson" type="file" accept=".json,application/json"></label>
+        <button id="bSaveJson" class="ghost">⬇ JSON সেভ</button>
+      </div>
+      <div id="jsonMsg" class="msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUIDE ============ -->
+<section id="tab-guide" class="tab">
+  <div class="guide">
+    <h2>কীভাবে কাজ করে</h2>
+    <ol>
+      <li><b>লাইব্রেরি</b> ট্যাবে ক্যারেক্টার, ব্যাকগ্রাউন্ড, এলিমেন্ট ও অভিনয়ের id দেখুন।</li>
+      <li><b>গল্প লিখুন</b> ট্যাবে গল্প লিখুন। ✨ বাটন (বা প্রম্পট কপি করে Claude চ্যাট) দিয়ে JSON বানান।</li>
+      <li>JSON লোড করলে <b>স্টুডিও</b> ট্যাবে কার্টুন ভিডিও প্রিভিউ চলে: চরিত্র কথা বলে, মুখ-হাত-শরীর নড়ে, লেবেল/ইনফোগ্রাফিক আসে, ⏪/⏩ গ্লিচ ট্রানজিশন হয়।</li>
+      <li>ভয়েস থাকলে আপলোড করুন (বর্ণনা, মিউজিক, চরিত্রের সংলাপ ক্লিপ)। সংলাপ ক্লিপ দিলে মুখ অডিওর সাথে মিলে নড়ে; না দিলে লেখা অনুযায়ী স্বয়ংক্রিয় মুখ নড়ে।</li>
+      <li><b>রেন্ডার</b> চাপলে ভিডিও ফাইল (MP4/WebM) তৈরি হয়।</li>
+    </ol>
+    <h2>কথা বলা ও অভিনয়</h2>
+    <p>শটের actor-এ <code>"gesture": "auto"</code> এবং <code>"lines"</code> দিলে ওই চরিত্র নিজেই সংলাপ বলে: মুখ ৬ ধরনের আকারে খোলে-বন্ধ হয় (অডিওর জোর অনুযায়ী), মাথা ও শরীর দোলে, এক্সপ্রেশন (রাগ/দুঃখ/খুশি) অনুযায়ী হাতের ভঙ্গি আপনা-আপনি বদলায় (আঙুল তোলা, হাত নাড়া, কোমরে হাত, গালে হাত ইত্যাদি)। অন্য চরিত্ররা শ্রোতা, তারা চোখ পিটপিট করে ও শ্বাস নেয়।</p>
+    <h2>JSON কাঠামো</h2>
+    <pre id="schemaPre"></pre>
+    <h2>জানা দরকার</h2>
+    <ul>
+      <li>ভিডিও রেন্ডার ব্রাউজারেই হয় (রিয়েল-টাইম রেকর্ডিং)। শেষ ফাইল Chrome/Edge-এ MP4 বা WebM। প্রয়োজনে CapCut/ffmpeg দিয়ে MP4 করে নিন।</li>
+      <li>ব্রাউজারের "ভয়েস প্রিভিউ" শুধু শোনার জন্য, রেন্ডারে যোগ হয় না। চূড়ান্ত ভয়েসের জন্য TTS/শিল্পীর অডিও আপলোড করুন।</li>
+      <li>নিজের সাইটে হোস্ট করতে: পুরো ফোল্ডার (বা একক HTML ফাইল) GitHub Pages / যেকোনো স্ট্যাটিক হোস্টে আপলোড করুন।</li>
+      <li>ব্যাকগ্রাউন্ড ও ক্যারেক্টার কোডে আঁকা (SVG-র মতো ভেক্টর), তাই কোনো ছবি ডাউনলোড লাগে না।</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/core.js"></script>
+<script src="js/characters.js"></script>
+<script src="js/backgrounds.js"></script>
+<script src="js/elements.js"></script>
+<script src="js/props.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/props2.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/style2.js"></script>
+<script src="js/pack3.js"></script>
+<script src="js/pack4.js"></script>
+<script src="js/style5.js"></script>
+<script src="js/pack6.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/app.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/flat3d.js"></script>
+<script src="js/flat3d-pack2.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/config.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>
