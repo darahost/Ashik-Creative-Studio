@@ -1,6 +1,6 @@
 /* লগইন, রেজিস্ট্রেশন, সাবস্ক্রিপশন */
 (() => {
-  let me = null, plans = [], conf = { gate_render: true }, ready;
+  let me = null, plans = [], conf = { gate_render: true }, ready, loaded = false;
   const active = () => me && (me.role === 'admin' || (me.sub_until && new Date(me.sub_until) > new Date()));
   const box = el('div', { className: 'panel acc-box' });
   const back = el('div', { id: 'acc', hidden: true }, box);
@@ -67,7 +67,7 @@
     const ST = { pending: 'যাচাই চলছে', approved: 'অনুমোদিত', rejected: 'বাতিল' };
     const cards = el('div', { className: 'plans' }, ...plans.map(p => el('button', { type: 'button', className: 'plan', onclick: () => payView(p) },
       el('b', { textContent: p.name }), el('span', { textContent: '৳' + p.price.toLocaleString('bn-BD') }), el('small', { textContent: p.days.toLocaleString('bn-BD') + ' দিন' }))));
-    const history = (pays || []).map(p => el('div', { className: 'pay ' + p.status }, el('b', { textContent: `${p.plan_name} · ৳${p.amount}` }), el('span', { textContent: `${ST[p.status]} · ${p.trx_id}${p.admin_note ? ' · ' + p.admin_note : ''}` })));
+    const history = (me.role === 'admin' ? [] : pays || []).map(p => el('div', { className: 'pay ' + p.status }, el('b', { textContent: `${p.plan_name} · ৳${p.amount}` }), el('span', { textContent: `${ST[p.status]} · ${p.trx_id}${p.admin_note ? ' · ' + p.admin_note : ''}` })));
     let claim = null;
     if (me.role !== 'admin') {
       const [cl, code] = input('এডমিন কোড', { autocomplete: 'off' });
@@ -78,7 +78,8 @@
     }
     show(head(me.full_name || me.email), el('p', { className: 'chip', textContent: status }),
       me.role === 'admin' ? el('a', { href: 'admin.html', className: 'btnlink', textContent: 'এডমিন প্যানেল খুলুন' }) : null,
-      el('h4', { textContent: 'সাবস্ক্রিপশন নিন' }), cards,
+      me.role === 'admin' ? el('p', { className: 'hint', textContent: 'এডমিন হিসেবে আপনার কোনো সাবস্ক্রিপশন লাগবে না। সাবস্ক্রিপশন শুধু ইউজারদের জন্য।' }) : el('h4', { textContent: 'সাবস্ক্রিপশন নিন' }),
+      me.role === 'admin' ? null : cards,
       history.length ? el('h4', { textContent: 'আপনার পেমেন্ট' }) : null, ...history, claim,
       button('লগআউট', async () => { await SB.auth.signOut(); await refresh(); back.hidden = true; }, 'ghost'));
   }
@@ -110,10 +111,12 @@
   /* রেন্ডার বাটনে সাবস্ক্রিপশন যাচাই */
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('#bRender,#f3render');
-    if (!b || !conf.gate_render || active()) return;
+    if (!b) return;
+    if (loaded && (!conf.gate_render || active())) return;
     e.stopImmediatePropagation(); e.preventDefault();
+    if (!loaded) return ready.then(() => { loaded = true; b.click(); });
     if (me) accountView().then(() => say('ভিডিও বানাতে সাবস্ক্রিপশন লাগবে'));
     else { authView(); say('ভিডিও বানাতে আগে লগইন করুন'); }
   }, true);
-  ready = Promise.all([refresh(), loadPublic()]).catch(() => { });
+  ready = Promise.all([refresh(), loadPublic()]).catch(() => { }).then(() => { loaded = true; });
 })();

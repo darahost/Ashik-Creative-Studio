@@ -29,8 +29,8 @@
     view.replaceChildren(el('p', { className: 'hint', textContent: `মোট ${data.length} জন` }), ...data.map(u => {
       const on = u.sub_until && new Date(u.sub_until) > new Date();
       return el('div', { className: 'pay ' + (on ? 'approved' : '') }, el('b', { textContent: `${u.full_name || '(নাম নেই)'}${u.role === 'admin' ? ' · এডমিন' : ''}` }),
-        el('span', { textContent: `${u.email} · ${u.phone}` }), el('span', { textContent: on ? `${u.plan_name}, ${bdDate(u.sub_until)} পর্যন্ত` : 'সাবস্ক্রিপশন নেই' }),
-        el('div', { className: 'acts' }, button('+৩০ দিন', () => gift(u, 30)), on ? button('বন্ধ করুন', () => gift(u, 0), 'danger') : null));
+        el('span', { textContent: `${u.email} · ${u.phone}` }), el('span', { textContent: u.role === 'admin' ? 'সাবস্ক্রিপশন লাগে না' : on ? `${u.plan_name}, ${bdDate(u.sub_until)} পর্যন্ত` : 'সাবস্ক্রিপশন নেই' }),
+        u.role === 'admin' ? null : el('div', { className: 'acts' }, button('+৩০ দিন', () => gift(u, 30)), on ? button('বন্ধ করুন', () => gift(u, 0), 'danger') : null));
     }));
   }
   async function plans() {
