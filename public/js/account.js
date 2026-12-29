@@ -16,6 +16,15 @@
   const button = (textContent, onclick, className = '') => el('button', { type: 'button', textContent, className, onclick });
   const show = (...nodes) => { msg.textContent = ''; box.replaceChildren(...nodes.filter(Boolean), msg); back.hidden = false; box.scrollTop = 0; };
 
+  /* এডমিনের আপলোড করা থিম; সমস্যা হলে লিংকের শেষে ?theme=off */
+  const off = new URLSearchParams(location.search).get('theme') === 'off';
+  function theme(css) {
+    let t = $id('siteTheme'); if (!t) { t = el('style', { id: 'siteTheme' }); document.head.append(t); }
+    t.textContent = off ? '' : css;
+    try { localStorage.setItem('cartoon-theme', css); } catch (e) { }
+  }
+  try { theme(localStorage.getItem('cartoon-theme') || ''); } catch (e) { }
+
   async function refresh() {
     const { data: { session } } = await SB.auth.getSession();
     me = null;
@@ -24,7 +33,7 @@
   }
   async function loadPublic() {
     const [p, s] = await Promise.all([SB.from('plans').select('*').eq('active', true).order('sort'), SB.from('settings').select('*').single()]);
-    plans = p.data || []; if (s.data) conf = s.data;
+    plans = p.data || []; if (s.data) { conf = s.data; theme(conf.theme_css || ''); }
   }
 
   function authView(mode = 'login') {

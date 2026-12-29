@@ -58,12 +58,47 @@
       button('সেভ করুন', async () => check(await SB.from('settings').update({ bkash: bkash.value.trim(), nagad: nagad.value.trim(), note: note.value.trim(), contact: contact.value.trim(), gate_render: gate.checked }).eq('id', 1)), 'primary')));
   }
 
+  async function themes() {
+    const { data, error } = await SB.from('settings').select('theme_css').single();
+    if (error) return say(error.message);
+    const css = el('textarea', { rows: 14, value: data.theme_css || '', spellcheck: false, placeholder: '/* থিমের CSS */' });
+    const file = el('input', { type: 'file', accept: '.css,text/css' });
+    file.onchange = async () => {
+      const f = file.files[0]; if (!f) return;
+      if (!/\.css$/i.test(f.name)) return say('শুধু .css ফাইল দিন');
+      if (f.size > 90000) return say('ফাইল ৯০ KB-এর বেশি');
+      css.value = await f.text(); say('ফাইল পড়া হয়েছে, "সাইটে চালু করুন" চাপুন');
+    };
+    const COLORS = [['--bg', 'পেছনের রং', '#0b2123'], ['--panel', 'বক্সের রং', '#112f32'], ['--acc', 'প্রধান বাটন', '#ffb524'], ['--hot', 'দ্বিতীয় রং', '#ef4e5e'], ['--tx', 'লেখার রং', '#f7f2e4']];
+    const pickers = COLORS.map(([v, label, def]) => { const found = css.value.match(new RegExp(v + ':\\s*(#[0-9a-fA-F]{6})')); return [v, label, el('input', { type: 'color', value: found ? found[1] : def })]; });
+    const useColors = () => {
+      const picked = pickers.filter(p => p[2].dataset.changed);
+      if (!picked.length) return say('আগে অন্তত একটি রং পাল্টান');
+      const block = '/*colors*/:root{' + picked.map(([v, , i]) => v + ':' + i.value).join(';') + '}/*end*/';
+      const rest = css.value.replace(/\/\*colors\*\/[\s\S]*?\/\*end\*\/\n?/, '');
+      css.value = (rest.trim() ? rest.trimEnd() + '\n' : '') + block; say('রং বসেছে, "সাইটে চালু করুন" চাপুন');
+    };
+    pickers.forEach(p => p[2].oninput = () => p[2].dataset.changed = '1');
+    const save = async text => check(await SB.from('settings').update({ theme_css: text }).eq('id', 1));
+    const download = async () => {
+      const text = await (await fetch('style.css')).text();
+      const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/css' })), download: 'theme.css' }); document.body.append(a); a.click(); a.remove();
+    };
+    view.replaceChildren(
+      el('div', { className: 'panel acc-form' }, el('h3', { textContent: 'থিম ফাইল' }), el('label', {}, 'CSS ফাইল আপলোড', file), button('বর্তমান ডিজাইনের ফাইল ডাউনলোড', download)),
+      el('div', { className: 'panel acc-form' }, el('h3', { textContent: 'শুধু রং বদলান' }), el('div', { className: 'form' }, ...pickers.map(([, label, i]) => el('label', {}, label, i))), button('এই রংগুলো বসান', useColors)),
+      el('div', { className: 'panel acc-form' }, el('label', {}, 'থিমের কোড', css),
+        button('সাইটে চালু করুন', () => save(css.value), 'primary'),
+        button('আসল ডিজাইনে ফিরুন', async () => { if (confirm('আপলোড করা থিম মুছে আসল ডিজাইনে ফিরবেন?') && await save('')) css.value = ''; }, 'danger')),
+      el('p', { className: 'hint', textContent: 'থিম শুধু মূল সাইটে লাগে, এডমিন প্যানেলে নয়। সাইট দেখা না গেলে এখান থেকে আসল ডিজাইনে ফিরুন।' }));
+  }
+
   (async () => {
     const { data: { session } } = await SB.auth.getSession();
     const me = session && (await SB.from('profiles').select('role').eq('id', session.user.id).maybeSingle()).data;
     if (me?.role !== 'admin') return say('এই পেজ শুধু এডমিনের জন্য। সাইটে গিয়ে এডমিন অ্যাকাউন্টে লগইন করুন।');
     say(''); nav.hidden = false;
-    const tabs = { 'পেমেন্ট': payments, 'ইউজার': users, 'প্ল্যান': plans, 'সেটিংস': settings };
+    const tabs = { 'পেমেন্ট': payments, 'ইউজার': users, 'প্ল্যান': plans, 'সেটিংস': settings, 'থিম': themes };
     Object.entries(tabs).forEach(([name, fn]) => nav.append(button(name, e => { [...nav.children].forEach(x => x.classList.toggle('on', x === e.target)); say(''); view.replaceChildren(); fn(); })));
     nav.firstChild.click();
   })();
