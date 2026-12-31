@@ -10,7 +10,7 @@
 <meta name="claude:search" content="A browser-based Bangla 2D cartoon video studio. It has a library of flat vector village characters, backgrounds and on-screen elements; you write a story, have Claude turn it into a JSON scene file, and the page plays it as an animated preview with lip-synced talking characters and renders it to a video. Dark editor look with a canvas player, shot list and library tabs. Similar to a storyboard-to-video animation maker.">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.json?v=218">
+<link rel="manifest" href="manifest.json?v=252">
 <meta property="og:title" content="Cartoon Studio Bangla — বাংলা কার্টুন ভিডিও স্টুডিও">
 <meta property="og:description" content="ফ্রি বাংলা 2D কার্টুন ভিডিও বানানোর অনলাইন স্টুডিও">
 <meta property="og:type" content="website">
@@ -32,7 +32,7 @@ window.__csBootDone=function(){document.documentElement.classList.remove('cs-boo
 setTimeout(function(){if(window.__csBootDone)window.__csBootDone();},12000);</script>
 <link rel="preload" href="fonts/SolaimanLipi.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/SolaimanLipi-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=218">
+<link rel="stylesheet" href="style.css?v=252">
 </head>
 <body>
 <div id="csBoot" role="presentation" aria-hidden="true"><div class="cs-boot-inner"><img src="icon-512.png" alt=""><b>Cartoon Studio Bangla</b><div class="cs-boot-bar"><i></i></div></div></div>
@@ -61,9 +61,28 @@ sp.addEventListener('click',close);setTimeout(close,1800);})();
 <div class="cs-toprow"><a href="download.html" class="fwapp" title="Cartoon Studio Bangla — অ্যাপ ডাউনলোড"><span class="fwapp-shine"></span><span class="fwapp-icon"><img src="logo.png" alt="" width="44" height="44"></span><span class="fwapp-text"><span class="fwapp-new">নতুন</span><span class="fwapp-title">Cartoon Studio <b>Bangla</b></span><span class="fwapp-sub">বাংলা কার্টুন ভিডিও এডিটর — ফোনেই কার্টুন ভিডিও বানান</span></span><span class="fwapp-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><em>ডাউনলোড</em><small>অ্যান্ড্রয়েড ফোন</small></span></span></a>
 <div class="cs-trial-slot" aria-live="polite"></div></div>
 
+  <nav class="wf-tabs" aria-label="কাজের ধাপ">
+    <button type="button" data-wf="home">🏠 হোম ও প্রজেক্ট</button>
+    <button type="button" data-wf="story">✍️ গল্প ও Script</button>
+    <button type="button" data-wf="chars">👥 চরিত্র</button>
+    <button type="button" data-wf="voice">🎙️ Voice</button>
+    <button type="button" data-wf="edit" class="on">🎬 Edit</button>
+  </nav>
 <main>
 <!-- ============ STUDIO ============ -->
 <section id="tab-studio" class="tab on">
+  <div id="wfHome" class="wf-home" hidden>
+    <p class="wf-hello">আসসালামু আলাইকুম 👋</p>
+    <h2>আজ কোন গল্পের কার্টুন বানাবেন?</h2>
+    <p class="wf-sub">শুধু গল্প বা আইডিয়া দিন — সিন, চরিত্র, ভয়েস, মিউজিক সব নিজে তৈরি হবে। শেষে শুধু রেন্ডার।</p>
+    <div class="wf-cards">
+      <button type="button" id="wfNewStory" class="wf-card wf-card-green"><span class="wf-ic">🎬</span><b>নতুন ভিডিও</b><small>গল্প লিখে শুরু করুন</small><em class="wf-new">নতুন</em></button>
+      <a class="wf-card" href="my-videos.html"><span class="wf-ic">🎞️</span><b>আমার ভিডিও</b><small>আগের বানানো ভিডিও</small></a>
+      <button type="button" id="wfOpenProj" class="wf-card"><span class="wf-ic">📂</span><b>প্রজেক্ট খুলুন</b><small>সেভ করা JSON ফাইল</small></button>
+      <a class="wf-card" href="premium.html"><span class="wf-ic">👑</span><b>প্রিমিয়াম</b><small>ট্রায়াল ও প্যাকেজ</small></a>
+    </div>
+  </div>
+
   <div class="studio-grid">
     <div class="col-main">
       <div class="stage"><canvas id="stage" width="854" height="480"></canvas><span class="stage-badge stage-badge-l">🎞️ Preview</span><span class="stage-badge stage-badge-r"><span class="badge-169" id="aspectBadge">16:9</span><button id="bFull2" class="stage-full" title="পুরো পর্দা">🔲</button></span><div id="loading" class="loading">লোড হচ্ছে…</div></div>
@@ -88,6 +107,7 @@ sp.addEventListener('click',close);setTimeout(close,1800);})();
             <div class="tl-ruler" id="tlRuler"></div>
             <div class="tl-track"><span class="tl-label tl-label-v">🎥 V1</span><div class="tl-lane" id="tlShots"></div></div>
             <div class="tl-track"><span class="tl-label tl-label-a">🎵 A1</span><div class="tl-lane tl-lane-audio" id="tlAudio"></div></div>
+            <div class="tl-track"><span class="tl-label tl-label-a">🎼 A2</span><div class="tl-lane tl-lane-music" id="tlMusic"></div></div>
             <div class="tl-track"><span class="tl-label tl-label-cc">💬 CC</span><div class="tl-lane tl-lane-subs" id="tlSubs"></div></div>
             <div class="tl-playhead" id="tlPlayhead"><i></i></div>
           </div>
@@ -215,7 +235,7 @@ sp.addEventListener('click',close);setTimeout(close,1800);})();
 
 <!-- ============ LIBRARY ============ -->
 <section id="tab-library" class="tab">
-  <div class="subnav" id="libNav">
+  <div class="subnav" id="libNav"><button class="lib-back" onclick="document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});document.getElementById('tab-studio').classList.add('on')">⬅️ ব্যাক</button>
     <button data-lib="chars" class="on">👥 ক্যারেক্টার</button>
     <button data-lib="bgs">🏞️ ব্যাকগ্রাউন্ড</button>
     <button data-lib="els">🧱 অবজেক্ট ও এলিমেন্ট</button>
@@ -359,48 +379,48 @@ sp.addEventListener('click',close);setTimeout(close,1800);})();
   </div>
 </footer>
 
-<script defer src="js/core.js?v=218"></script>
-<script defer src="js/characters.js?v=218"></script>
-<script defer src="js/backgrounds.js?v=218"></script>
-<script defer src="js/elements.js?v=218"></script>
-<script defer src="js/props.js?v=218"></script>
-<script defer src="js/extra.js?v=218"></script>
-<script defer src="js/props2.js?v=218"></script>
-<script defer src="js/renderer.js?v=218"></script>
-<script defer src="js/sample.js?v=218"></script>
-<script defer src="js/style2.js?v=218"></script>
-<script defer src="js/pack3.js?v=218"></script>
-<script defer src="js/pack4.js?v=218"></script>
-<script defer src="js/style5.js?v=218"></script>
-<script defer src="js/pack6.js?v=218"></script>
-<script defer src="js/sound.js?v=218"></script>
-<script defer src="js/mp4-muxer.js?v=218"></script>
-<script defer src="js/autostory.js?v=218"></script>
-<script defer src="js/autovoice.js?v=218"></script>
-<script defer src="js/app.js?v=218"></script>
-<script defer src="js/editor.js?v=218"></script>
-<script defer src="js/offline-render.js?v=218"></script>
-<script defer src="js/extras.js?v=218"></script>
-<script defer src="js/proui.js?v=218"></script>
-<script defer src="js/update.js?v=218"></script>
-<script defer src="js/auth-config.js?v=218"></script>
-<script defer src="js/auth.js?v=218"></script>
-<script defer src="js/push.js?v=218"></script>
-<script defer src="js/landing.js?v=218"></script>
-<script defer src="js/sidebar.js?v=218"></script>
-<script defer src="js/desktop.js?v=218"></script>
-<script defer src="js/footer.js?v=218"></script>
+<script defer src="js/core.js?v=252"></script>
+<script defer src="js/characters.js?v=252"></script>
+<script defer src="js/backgrounds.js?v=252"></script>
+<script defer src="js/elements.js?v=252"></script>
+<script defer src="js/props.js?v=252"></script>
+<script defer src="js/extra.js?v=252"></script>
+<script defer src="js/props2.js?v=252"></script>
+<script defer src="js/renderer.js?v=252"></script>
+<script defer src="js/sample.js?v=252"></script>
+<script defer src="js/style2.js?v=252"></script>
+<script defer src="js/pack3.js?v=252"></script>
+<script defer src="js/pack4.js?v=252"></script>
+<script defer src="js/style5.js?v=252"></script>
+<script defer src="js/pack6.js?v=252"></script>
+<script defer src="js/sound.js?v=252"></script>
+<script defer src="js/mp4-muxer.js?v=252"></script>
+<script defer src="js/autostory.js?v=252"></script>
+<script defer src="js/autovoice.js?v=252"></script>
+<script defer src="js/app.js?v=252"></script>
+<script defer src="js/editor.js?v=252"></script>
+<script defer src="js/offline-render.js?v=252"></script>
+<script defer src="js/extras.js?v=252"></script>
+<script defer src="js/proui.js?v=252"></script>
+<script defer src="js/update.js?v=252"></script>
+<script defer src="js/auth-config.js?v=252"></script>
+<script defer src="js/auth.js?v=252"></script>
+<script defer src="js/push.js?v=252"></script>
+<script defer src="js/landing.js?v=252"></script>
+<script defer src="js/sidebar.js?v=252"></script>
+<script defer src="js/desktop.js?v=252"></script>
+<script defer src="js/footer.js?v=252"></script>
 <script>
 /* ফ্ল্যাট+3D lazy-load: 854KB বান্ডল শুধু বাটনে চাপ দিলেই লোড হয় */
 (function(){var b=document.getElementById('f3stub');if(!b)return;var loading=false;
-var pf=false;function prefetch(){if(pf)return;pf=true;['js/flat3d.js','js/flat3d-pack2.js'].forEach(function(u){var l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=u+'?v=218';document.head.appendChild(l);});}
+var pf=false;function prefetch(){if(pf)return;pf=true;['js/flat3d.js','js/flat3d-pack2.js'].forEach(function(u){var l=document.createElement('link');l.rel='prefetch';l.as='script';l.href=u+'?v=252';document.head.appendChild(l);});}
 b.addEventListener('pointerenter',prefetch);b.addEventListener('touchstart',prefetch,{passive:true});
 if(window.requestIdleCallback)requestIdleCallback(prefetch,{timeout:6000});else setTimeout(prefetch,6000);
 b.addEventListener('click',function(){
   var open=document.getElementById('f3open');if(open){open.click();return;}
   if(loading)return;loading=true;var old=b.textContent;b.textContent='🎬 3D লোড হচ্ছে…';b.disabled=true;
-  var sc=document.createElement('script');sc.src='js/flat3d.js?v=218';
-  sc.onload=function(){var p=document.createElement('script');p.src='js/flat3d-pack2.js?v=218';
+  var sc=document.createElement('script');sc.src='js/flat3d.js?v=252';
+  sc.onload=function(){var p=document.createElement('script');p.src='js/flat3d-pack2.js?v=252';
     var done=function(){b.remove();var o=document.getElementById('f3open');if(o)o.click();};
     p.onload=done;p.onerror=done;document.body.appendChild(p);};
   sc.onerror=function(){loading=false;b.disabled=false;b.textContent=old;alert('3D মোড লোড হয়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন');};

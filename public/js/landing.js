@@ -298,8 +298,8 @@
     root.innerHTML =
       '<div class="lp-top"><span class="lp-brand"><img src="icon-192.png" alt="">' +
       '<b>Cartoon <span class="b1">Studio</span> <span class="b2">Bangla</span></b></span>' +
-      '<span class="lp-top-btns"><button type="button" id="lpTheme" title="ডার্ক/লাইট">🌓</button><a class="lp-nav" href="/">🏠 হোম</a>' +
-      '<button type="button" class="lp-studio-btn lp-studio-sm" id="lpStudioBtn2">🎬 স্টুডিও</button><a class="lp-nav" href="premium.html">👑 প্রিমিয়াম</a></span></div>' +
+      '<span class="lp-top-btns"><button type="button" id="lpTheme" title="ডার্ক/লাইট">🌓</button>' +
+      '<button type="button" class="lp-studio-btn lp-studio-sm" id="lpStudioBtn2">🎬 স্টুডিও</button></span></div>' +
       '<a href="download.html" class="fwapp" title="Cartoon Studio Bangla — অ্যাপ ডাউনলোড"><span class="fwapp-shine"></span><span class="fwapp-icon"><img src="logo.png" alt="" width="44" height="44"></span><span class="fwapp-text"><span class="fwapp-new">নতুন</span><span class="fwapp-title">Cartoon Studio <b>Bangla</b></span><span class="fwapp-sub">বাংলা কার্টুন ভিডিও এডিটর — ফোনেই কার্টুন ভিডিও বানান</span></span><span class="fwapp-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><em>ডাউনলোড</em><small>অ্যান্ড্রয়েড ফোন</small></span></span></a><div class="cs-trial-slot" aria-live="polite"></div>' + h;
     root.classList.toggle("lp-anim", anim);
     /* হিরো মোশন/টাইপিং অ্যানিমেশন লুপে চলবে: নামের অক্ষর মোশন,

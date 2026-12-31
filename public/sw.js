@@ -1,12 +1,12 @@
 /* Cartoon Studio — offline PWA service worker */
-const CACHE = 'cartoon-studio-v218';
+const CACHE = 'cartoon-studio-v252';
 const ASSETS = [
-  '/', '/index.html', '/watch.html', '/style.css?v=218', '/manifest.json?v=218', '/fonts/SolaimanLipi.ttf', '/fonts/SolaimanLipi-Bold.ttf', '/logo.png', '/bkash-send-money.jpg', '/nagad-send-money.jpg', '/bkash-logo.jpg', '/nagad-logo.jpg', '/pay-visa.png', '/pay-mastercard.png', '/pay-dbbl-nexus.png', '/pay-bkash.png', '/pay-rocket.png', '/pay-nagad.png',
+  '/', '/index.html', '/watch.html', '/style.css?v=252', '/manifest.json?v=252', '/fonts/SolaimanLipi.ttf', '/fonts/SolaimanLipi-Bold.ttf', '/logo.png', '/bkash-send-money.jpg', '/nagad-send-money.jpg', '/bkash-logo.jpg', '/nagad-logo.jpg', '/pay-visa.png', '/pay-mastercard.png', '/pay-dbbl-nexus.png', '/pay-bkash.png', '/pay-rocket.png', '/pay-nagad.png',
   '/icon-192.png', '/favicon-64.png',
-  '/js/core.js?v=218', '/js/characters.js?v=218', '/js/backgrounds.js?v=218', '/js/elements.js?v=218',
-  '/js/props.js?v=218', '/js/extra.js?v=218', '/js/props2.js?v=218', '/js/renderer.js?v=218',
-  '/js/sample.js?v=218', '/js/style2.js?v=218', '/js/pack3.js?v=218', '/js/pack4.js?v=218', '/js/style5.js?v=218', '/js/pack6.js?v=218', '/js/sound.js?v=218',
-  '/js/autostory.js?v=218', '/js/autovoice.js?v=218', '/js/app.js?v=218', '/js/editor.js?v=218', '/js/offline-render.js?v=218', '/js/extras.js?v=218', '/js/proui.js?v=218', '/js/update.js?v=218', '/js/auth-config.js?v=218', '/js/auth.js?v=218', '/js/push.js?v=218', '/js/sidebar.js?v=218', '/js/desktop.js?v=218', '/js/footer.js?v=218', '/js/landing.js?v=218', '/my-videos.html', '/auth.html', '/download.html', '/premium.html', '/payment.html', '/promo.html', '/auth-callback.html', 
+  '/js/core.js?v=252', '/js/characters.js?v=252', '/js/backgrounds.js?v=252', '/js/elements.js?v=252',
+  '/js/props.js?v=252', '/js/extra.js?v=252', '/js/props2.js?v=252', '/js/renderer.js?v=252',
+  '/js/sample.js?v=252', '/js/style2.js?v=252', '/js/pack3.js?v=252', '/js/pack4.js?v=252', '/js/style5.js?v=252', '/js/pack6.js?v=252', '/js/sound.js?v=252',
+  '/js/autostory.js?v=252', '/js/autovoice.js?v=252', '/js/app.js?v=252', '/js/editor.js?v=252', '/js/offline-render.js?v=252', '/js/extras.js?v=252', '/js/proui.js?v=252', '/js/update.js?v=252', '/js/auth-config.js?v=252', '/js/auth.js?v=252', '/js/push.js?v=252', '/js/sidebar.js?v=252', '/js/desktop.js?v=252', '/js/footer.js?v=252', '/js/landing.js?v=252', '/my-videos.html', '/auth.html', '/download.html', '/premium.html', '/payment.html', '/promo.html', '/auth-callback.html', 
 ];
 
 /* ---------- FCM ওয়েব পুশ: ওয়েবসাইট বন্ধ থাকলেও নোটিফিকেশন ---------- */

@@ -372,3 +372,120 @@ var hb=document.querySelector('#bottomNav button[data-nav="history"]');if(hb)hb.
 
 /* মোবাইল Flat+3D ট্যাব শিট (Dark, 2026-12-28) */
 (function(){document.addEventListener('click',function(e){if(innerWidth>767)return;var btn=e.target.closest&&e.target.closest('#f3d .tool-row button');if(!btn)return;var t=btn.textContent;var sel=/অডিও/.test(t)?'#f3d .audio-panel':/আরও|রেন্ডার/.test(t)?'#f3d .render-panel':'#f3d .edit-panel';var el=document.querySelector(sel);if(!el)return;var was=el.classList.contains('sheet-open');document.querySelectorAll('#f3d .sheet-open').forEach(function(x){x.classList.remove('sheet-open');});if(!was){el.classList.add('sheet-open');if(!el.querySelector('.sheet-close')){var c=document.createElement('button');c.className='sheet-close';c.textContent='✕';c.onclick=function(){el.classList.remove('sheet-open');};el.prepend(c);}}},true);})();
+
+/* হোম স্টুডিও টাইমলাইনে ব্যাকগ্রাউন্ড মিউজিক সারি A2 (Dark, 2026-12-29) */
+(function(){function fill(){var lane=document.getElementById('tlMusic');if(!lane)return;var on=document.getElementById('sndOn');lane.innerHTML='<span class="tl-audio-tag">🎼 ব্যাকগ্রাউন্ড মিউজিক'+(on&&!on.checked?' (বন্ধ)':'')+'</span>';}
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='sndOn')fill();});setInterval(fill,3000);fill();})();
+
+/* থ্রিডি লাইব্রেরিতে ব্যাক বাটন (Dark, 2026-12-29) */
+(function(){setInterval(function(){var p=document.querySelector('#f3d .lib-panel');if(p&&!p.querySelector('.lib-back3d')){var b=document.createElement('button');b.className='lib-back3d';b.textContent='⬅️ ব্যাক';b.style.cssText='margin:6px;padding:7px 16px;border-radius:10px;font-weight:700;cursor:pointer';b.onclick=function(){var t=document.querySelector('#f3d .tool-row button');if(t)t.click();};p.prepend(b);}},2000);})();
+
+/* cartoonstudio.pro workflow ট্যাব (Dark, 2026-12-29) */
+(function(){
+  var nav=document.querySelector('.wf-tabs'); if(!nav)return;
+  function mainTab(name){var b=document.querySelector('#tabs button[data-tab="'+name+'"]');if(b)b.click();}
+  function showSection(id){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});var el=document.getElementById(id);if(el)el.classList.add('on');}
+  function setWf(wf){
+    nav.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.wf===wf);});
+    document.body.dataset.wf=wf;
+    var home=document.getElementById('wfHome');
+    if(wf==='home'){mainTab('studio');if(home)home.hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
+    else if(wf==='story'){if(home)home.hidden=true;mainTab('script');var st=document.getElementById('story');if(st)setTimeout(function(){st.focus();},300);}
+    else if(wf==='chars'){if(home)home.hidden=true;if(innerWidth>=1024){mainTab('studio');var lb=document.querySelector('#libNav button[data-lib="chars"]');if(lb)lb.click();}else{var mb=document.querySelector('#bottomNav button[data-nav="library"]');if(mb)mb.click();else showSection('tab-library');}window.scrollTo({top:0});}
+    else if(wf==='voice'){if(home)home.hidden=true;mainTab('studio');var pane=document.querySelector('.desk-pane[data-pane="audio"]');var vp=document.getElementById('wfVoicePanel'),ap=document.getElementById('audioPanel');if(pane&&innerWidth>=1024){if(vp)pane.prepend(vp);if(ap)pane.appendChild(ap);var dp=document.querySelector('.desk-prop[data-pane="audio"]');if(dp)dp.click();}window.scrollTo({top:0});}
+    else{if(home)home.hidden=true;mainTab('studio');var dp2=document.querySelector('.desk-prop[data-pane="visual"]');if(dp2&&innerWidth>=1024)dp2.click();window.scrollTo({top:0});}
+  }
+  nav.addEventListener('click',function(e){var b=e.target.closest('button[data-wf]');if(b)setWf(b.dataset.wf);});
+  var ns=document.getElementById('wfNewStory'); if(ns)ns.onclick=function(){setWf('story');};
+  var np=document.getElementById('wfNewProj'); if(np)np.onclick=function(){var b=document.getElementById('bNew');if(b)b.click();setWf('edit');};
+  document.body.dataset.wf='edit';
+})();
+
+/* cartoonstudio.pro স্ক্রিনশট লেআউট শেল (Dark, 2026-12-29): সাইডবার+স্টেপার+প্রজেক্ট পিল+ভয়েস টেলিপ্রম্পটার+Back/Next */
+(function(){
+  var order=['home','story','chars','voice','edit'];
+  var labels={home:'🏠 হোম',story:'✍️ গল্প',chars:'👥 চরিত্র',voice:'🎙️ Voice',edit:'🎬 Edit'};
+  /* সাইডবার */
+  var sb=document.createElement('aside');sb.className='wf-side';
+  sb.innerHTML='<div class="wf-side-logo"><img src="logo.png" alt=""><span>Cartoon Studio<br><b>Bangla</b></span></div>'
+    +'<button data-go="home">🏠<span>হোম</span></button>'
+    +'<button id="wfSideNew">➕<span>নতুন ভিডিও</span><em class="wf-new">নতুন</em></button>'
+    +'<button id="wfSideOpen">📂<span>প্রজেক্ট খুলুন</span></button>'
+    +'<button id="wfSideSave">💾<span>প্রজেক্ট সেভ</span></button>'
+    +'<button data-go="story">✍️<span>গল্প</span></button>'
+    +'<button data-go="chars">👥<span>চরিত্র</span></button>'
+    +'<button data-go="voice">🎙️<span>Voice</span></button>'
+    +'<button data-go="edit">🎬<span>Edit</span></button>'
+    +'<a href="my-videos.html">🎞️<span>আমার ভিডিও</span></a>'
+    +'<button id="wfSideHelp">❓<span>সাহায্য / গাইড</span></button>';
+  document.body.appendChild(sb);
+  /* প্রজেক্ট পিল */
+  var pill=document.createElement('span');pill.className='wf-proj-pill';pill.id='wfProjPill';pill.textContent='📁 প্রজেক্ট';
+  var ta=document.querySelector('.top-actions');if(ta)ta.prepend(pill);
+  function syncPill(){var t=document.getElementById('tlTitle');if(t&&t.textContent.trim())pill.textContent='📁 '+t.textContent.trim();}
+  setInterval(syncPill,2000);syncPill();
+  /* Back / Next ফুটার */
+  var foot=document.createElement('div');foot.className='wf-foot';
+  foot.innerHTML='<button id="wfBack">⬅️ পেছনে</button><span id="wfStepLbl"></span><button id="wfNext" class="wf-next">পরের ধাপ ➡️</button>';
+  document.body.appendChild(foot);
+  function go(wf){var b=document.querySelector('.wf-tabs button[data-wf="'+wf+'"]');if(b)b.click();}
+  function cur(){return document.body.dataset.wf||'edit';}
+  function refresh(){
+    var c=cur(),i=order.indexOf(c);
+    sb.querySelectorAll('[data-go]').forEach(function(b){b.classList.toggle('on',b.dataset.go===c);});
+    document.getElementById('wfStepLbl').textContent=labels[c]+' · ধাপ '+(i+1)+' / '+order.length;
+    document.getElementById('wfBack').disabled=i<=0;
+    document.getElementById('wfNext').textContent=i>=order.length-1?'🎞️ রেন্ডার করুন':'পরের ধাপ ➡️';
+  }
+  sb.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)go(b.dataset.go);});
+  document.getElementById('wfSideNew').onclick=function(){go('story');};
+  document.getElementById('wfSideOpen').onclick=function(){var f=document.getElementById('fOpen');if(f)f.click();};
+  document.getElementById('wfSideSave').onclick=function(){var b=document.getElementById('bExport');if(b)b.click();};
+  document.getElementById('wfSideHelp').onclick=function(){var b=document.querySelector('#tabs button[data-tab="guide"]');if(b)b.click();};
+  var op=document.getElementById('wfOpenProj');if(op)op.onclick=function(){var f=document.getElementById('fOpen');if(f)f.click();};
+  document.getElementById('wfBack').onclick=function(){var i=order.indexOf(cur());if(i>0)go(order[i-1]);};
+  document.getElementById('wfNext').onclick=function(){var i=order.indexOf(cur());if(i<order.length-1)go(order[i+1]);else{var r=document.getElementById('bRenderBig');if(r)r.click();}};
+  new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['data-wf']});
+  refresh();
+  /* চরিত্র: কাস্ট কার্ড স্ট্রিপ */
+  var lib=(innerWidth>=1024&&document.getElementById('deskLeftBody'))||document.getElementById('tab-library');
+  if(lib){var cast=document.createElement('div');cast.className='wf-cast';cast.innerHTML='<h3>🎭 এই গল্পের চরিত্র (কাস্ট)</h3><div class="wf-cast-row" id="wfCastRow"></div>';lib.prepend(cast);
+    setInterval(function(){var row=document.getElementById('wfCastRow');var acts=document.getElementById('eActors');if(!row||!acts)return;
+      var names=[].map.call(acts.children,function(x){return x.textContent.trim().slice(0,40);}).filter(Boolean);
+      row.innerHTML=names.length?names.map(function(n){return '<div class="wf-cast-card"><span>👤</span><b>'+n.replace(/</g,'&lt;')+'</b></div>';}).join(''):'<p class="hint">এখনো চরিত্র যোগ হয়নি — নিচের লাইব্রেরি থেকে বাছুন।</p>';},2500);}
+  /* Voice: লাইন তালিকা + টেলিপ্রম্পটার + রেকর্ড */
+  var ap=document.getElementById('wfVoicePanel')||document.getElementById('audioPanel');
+  if(ap){var vp=document.createElement('div');vp.className='panel wf-voice';vp.id='wfVoicePanel';
+    vp.innerHTML='<h3>🎙️ Voice — লাইন ধরে ধরে ভয়েস দিন</h3>'
+    +'<div class="wf-tele" id="wfTele">গল্প তৈরি হলে এখানে লাইন বড় করে দেখাবে।</div>'
+    +'<div class="wf-rec"><button id="wfRecBtn" class="primary">🔴 রেকর্ড শুরু</button><audio id="wfRecAudio" controls hidden></audio><a id="wfRecDl" class="wf-link" hidden download="voice.webm">📥 রেকর্ডিং ডাউনলোড</a><span id="wfRecStat" class="mono"></span></div>'
+    +'<ol class="wf-lines" id="wfLines"></ol>';
+    ap.parentNode.insertBefore(vp,ap);
+    setInterval(function(){var ol=document.getElementById('wfLines');var sl=document.getElementById('shotList');if(!ol||!sl)return;
+      var items=[].map.call(sl.children,function(x){var c=[].map.call(x.children,function(y){return y.textContent.trim();}).filter(Boolean);return c.length?c.join(' · '):x.textContent.trim();}).filter(Boolean);
+      ol.innerHTML=items.map(function(t,i){return '<li data-i="'+i+'">'+t.replace(/</g,'&lt;')+'</li>';}).join('');
+      var tele=document.getElementById('wfTele');var en=document.getElementById('eNarr');
+      if(tele)tele.textContent=(en&&en.value.trim())||items[0]||'গল্প তৈরি হলে এখানে লাইন বড় করে দেখাবে।';},2500);
+    document.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('#wfLines li');if(!li)return;
+      var sl=document.getElementById('shotList');var item=sl&&sl.children[+li.dataset.i];if(item)item.click();
+      document.getElementById('wfTele').textContent=li.textContent;});
+    var rec=null,chunks=[];
+    document.getElementById('wfRecBtn').onclick=async function(){
+      var btn=this,stat=document.getElementById('wfRecStat');
+      if(rec&&rec.state==='recording'){rec.stop();return;}
+      try{var stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        chunks=[];rec=new MediaRecorder(stream);
+        rec.ondataavailable=function(e){chunks.push(e.data);};
+        rec.onstop=function(){stream.getTracks().forEach(function(t){t.stop();});
+          var blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});var url=URL.createObjectURL(blob);
+          var au=document.getElementById('wfRecAudio');au.src=url;au.hidden=false;
+          var dl=document.getElementById('wfRecDl');dl.href=url;dl.hidden=false;
+          btn.textContent='🔴 রেকর্ড শুরু';stat.textContent='রেকর্ডিং তৈরি ✅';};
+        rec.start();btn.textContent='⏹️ থামান';stat.textContent='রেকর্ড হচ্ছে…';
+      }catch(err){stat.textContent='মাইক্রোফোন পাওয়া যায়নি — অনুমতি দিন।';}
+    };}
+})();
+
+/* ফ্ল্যাট+3D খোলা থাকলে 2D-র সাইডবার/ধাপ/নিচের বার লুকানো (ওগুলো 3D স্ক্রিন ঢেকে দিত) */
+(function(){function sync(){var f=document.getElementById('f3d');document.body.classList.toggle('in-f3d',!!(f&&f.getClientRects().length&&getComputedStyle(f).visibility!=='hidden'));}
+setInterval(sync,500);sync();})();

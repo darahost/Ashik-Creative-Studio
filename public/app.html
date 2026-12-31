@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartoon Studio Bangla — বাংলা কার্টুন ভিডিও বানান সহজেই</title>
+<style>
+@font-face{font-family:SolaimanLipi;src:url(fonts/SolaimanLipi.ttf)}@font-face{font-family:SolaimanLipi;src:url(fonts/SolaimanLipi-Bold.ttf);font-weight:700}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:SolaimanLipi,sans-serif;background:#f4f1ff;color:#17233b}
+a{text-decoration:none}
+.nav{position:sticky;top:0;z-index:50;background:#0b1026;color:#fff;display:flex;align-items:center;gap:18px;padding:12px 22px;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.nav .brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:19px}.nav .brand img{width:40px;height:40px;border-radius:12px}
+.nav .brand small{display:block;font-size:11px;color:#f5c518;font-weight:400}
+.nav .links{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}.nav .links a{color:#e7e9ff;font-size:15px}.nav .links a:hover{color:#f5c518}
+.nav .cta{background:linear-gradient(90deg,#7c3aed,#a855f7);color:#fff;padding:9px 18px;border-radius:999px;font-weight:700}
+.hero{background:radial-gradient(800px 400px at 80% -50px,rgba(168,85,247,.55),transparent),linear-gradient(135deg,#0b1026,#1e1b4b);color:#fff;padding:56px 22px 64px}
+.hero-in{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.eyebrow{color:#f5c518;letter-spacing:2px;font-size:13px;font-weight:700}
+.hero h1{font-size:44px;line-height:1.25;margin:12px 0}.hero h1 span{color:#f5c518}
+.hero p{color:#c7cdf5;font-size:17px;line-height:1.7}
+.btn{display:inline-block;background:linear-gradient(90deg,#7c3aed,#a855f7);color:#fff;border:0;border-radius:999px;padding:15px 30px;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn.gold{background:linear-gradient(90deg,#f5c518,#fbbf24);color:#111}
+.btn.green{background:#22c55e;color:#fff}
+.hero-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.hero-card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.hero-card .cap{padding:14px 18px;color:#17233b;font-weight:700;display:flex;justify-content:space-between}
+.marquee{background:#000;color:#f5c518;padding:12px 0;overflow:hidden;white-space:nowrap;font-weight:700}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sec{max-width:1140px;margin:0 auto;padding:56px 22px}
+.sec h2{text-align:center;font-size:32px;margin:6px 0 8px}.sec .sub{text-align:center;color:#6b7280;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(30,27,75,.10)}
+.card .ic{font-size:36px}.card h3{margin:10px 0 6px;font-size:20px}.card p{color:#6b7280;line-height:1.65}
+.price{font-size:34px;font-weight:700;color:#7c3aed}.price small{font-size:15px;color:#6b7280}
+.card.pop{background:linear-gradient(160deg,#4c1d95,#7c3aed);color:#fff;transform:translateY(-8px)}.card.pop p,.card.pop .price small{color:#e9d5ff}.card.pop .price{color:#f5c518}
+.card ul{padding-left:20px;line-height:2}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pgrid figure{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(30,27,75,.10)}
+.pgrid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.pgrid figcaption{padding:12px 16px;font-weight:700}
+.cta2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cta2 .card{background:linear-gradient(135deg,#4c1d95,#a855f7);color:#fff}.cta2 .card p{color:#e9d5ff}
+label{display:block;margin:14px 0 5px;font-weight:700}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd6fe;border-radius:12px;font-family:inherit;font-size:16px;background:#fff}
+.scene{border:1px solid #ddd6fe;border-radius:14px;padding:14px;margin:12px 0;background:#fff}
+.voice{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #ddd6fe;border-radius:14px;margin:9px 0;cursor:pointer;background:#fff}
+.voice.on{border-color:#7c3aed;background:#f5f3ff}.av{width:46px;height:46px;border-radius:50%;background:#ede9fe;display:grid;place-items:center;font-size:23px}
+details{background:#fff;border-radius:14px;padding:16px 20px;margin:10px 0;box-shadow:0 6px 20px rgba(30,27,75,.07)}
+summary{font-weight:700;cursor:pointer;font-size:17px}details p{color:#6b7280;line-height:1.7}
+footer{background:#0b1026;color:#c7cdf5;padding:48px 22px 28px}
+.foot{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer h4{color:#f5c518}footer a{color:#c7cdf5;display:block;line-height:2.1}
+.copy{text-align:center;border-top:1px solid #2e3a75;margin-top:34px;padding-top:18px;font-size:14px}
+section.flow{display:none}section.flow.on{display:block}
+@media(max-width:820px){.hero-in,.grid,.pgrid,.cta2,.foot{grid-template-columns:1fr}.hero h1{font-size:32px}.nav .links{display:none}}
+</style></head><body>
+<nav class="nav">
+  <a class="brand" href="#"><img src="logo.png" alt=""><span>Cartoon Studio Bangla<small>বাংলা কার্টুন ভিডিও এডিটর</small></span></a>
+  <div class="links"><a href="#home">হোম</a><a href="#services">সার্ভিস</a><a href="#packages">প্যাকেজ ও প্রাইসিং</a><a href="#portfolio">পোর্টফোলিও</a><a href="#faq">জিজ্ঞাসা</a><a href="download.html">অ্যাপ ডাউনলোড</a></div>
+  <a class="cta" href="index.html?studio=1">🎬 স্টুডিও খুলুন</a>
+</nav>
+<header class="hero" id="home"><div class="hero-in">
+  <div><div class="eyebrow">CARTOON STUDIO BANGLA</div>
+    <h1>শুধু গল্প লিখুন,<br><span>কার্টুন ভিডিও</span> তৈরি নিজেই!</h1>
+    <p>আপনি শুধু গল্প বা আইডিয়া দেবেন — সিন, ক্যারেক্টার, ভয়েস, মিউজিক সব অ্যাপ নিজেই সাজিয়ে দেবে। তারপর শুধু রেন্ডার দিন। YouTube-এর জন্য 16:9, Shorts/Reels-এর জন্য 9:16।</p>
+    <p><button class="btn gold" onclick="show('create')">➕ নতুন গল্প তৈরি করুন</button> <a class="btn" href="index.html?studio=1">🎬 স্টুডিওতে যান</a></p></div>
+  <div class="hero-card"><img src="demo-rickshawr-ghonti.jpg" alt="কার্টুন ভিডিও"><div class="cap"><span>রিকশার ঘণ্টি</span><span>▶️ ট্রেলার</span></div></div>
+</div></header>
+<div class="marquee"><div>🎬 2D কার্টুন &nbsp;•&nbsp; 🧊 ফ্ল্যাট+3D &nbsp;•&nbsp; 🎙️ অটো ভয়েস &nbsp;•&nbsp; 🎵 ব্যাকগ্রাউন্ড মিউজিক &nbsp;•&nbsp; 📱 Shorts 9:16 &nbsp;•&nbsp; 📺 YouTube 16:9 &nbsp;•&nbsp; 🎬 2D কার্টুন &nbsp;•&nbsp; 🧊 ফ্ল্যাট+3D &nbsp;•&nbsp; 🎙️ অটো ভয়েস &nbsp;•&nbsp; 🎵 ব্যাকগ্রাউন্ড মিউজিক &nbsp;•&nbsp; 📱 Shorts 9:16 &nbsp;•&nbsp; 📺 YouTube 16:9 &nbsp;•&nbsp;</div></div>
+<section class="flow" id="create"><div class="sec">
+  <div class="eyebrow" style="text-align:center">CREATE STORY</div><h2>গল্প তৈরি করুন</h2>
+  <p class="sub">শুধু গল্প বা আইডিয়া লিখুন, বাকি সব অ্যাপ নিজেই তৈরি করবে</p>
+  <div class="card" style="max-width:720px;margin:0 auto">
+    <label>গল্পের আইডিয়া</label><textarea id="idea" rows="5" placeholder="যেমন: গ্রামের এক ছেলে রিকশা চালিয়ে মায়ের চিকিৎসার টাকা জোগাড় করে..."></textarea>
+    <label>শিরোনাম</label><input id="title" placeholder="গল্পের নাম">
+    <label>গল্পের ধরন</label><select id="type"><option>পারিবারিক</option><option>ভূতের গল্প</option><option>শিক্ষামূলক</option><option>মজার</option></select>
+    <label>সিন সংখ্যা</label><input id="scenes" type="number" value="6" min="1" max="30">
+    <label>ভাষা</label><select><option>বাংলা</option></select>
+    <p><button class="btn" style="width:100%" onclick="makeScenes()">✨ সিন তৈরি করুন</button></p>
+  </div></div></section>
+<section class="flow" id="scenesSec"><div class="sec">
+  <div class="eyebrow" style="text-align:center">SCENES</div><h2>সিনসমূহ</h2>
+  <div id="sceneList" style="max-width:720px;margin:0 auto"></div>
+  <p style="text-align:center"><button class="btn" onclick="show('voice')">🎙️ ভয়েস বাছুন ➜</button></p>
+</div></section>
+<section class="flow" id="voice"><div class="sec">
+  <div class="eyebrow" style="text-align:center">VOICE</div><h2>ভয়েস বাছুন</h2>
+  <div id="voices" style="max-width:720px;margin:0 auto"></div>
+  <p style="text-align:center"><button class="btn gold" onclick="goStudio()">🎬 স্টুডিওতে ভিডিও বানান — শুধু রেন্ডার দিন</button></p>
+</div></section>
+<section class="sec" id="services">
+  <div class="eyebrow" style="text-align:center">MY SERVICES</div><h2>আমাদের সার্ভিস</h2>
+  <p class="sub">এক জায়গায় সবকিছু — গল্প থেকে তৈরি ভিডিও</p>
+  <div class="grid">
+    <div class="card"><div class="ic">🎬</div><h3>2D কার্টুন স্টুডিও</h3><p>119টি ক্যারেক্টার, 88টি ব্যাকগ্রাউন্ড, 229টি অবজেক্ট নিয়ে গ্রামবাংলার গল্পের ভিডিও বানান।</p><a class="btn" href="index.html?studio=1">স্টুডিও খুলুন</a></div>
+    <div class="card"><div class="ic">🧊</div><h3>ফ্ল্যাট+3D মোড</h3><p>3D দৃশ্যে ফ্ল্যাট ক্যারেক্টার, বড় লাইব্রেরি, অভিনয় ও ক্যামেরা মুভমেন্টসহ আধুনিক লুক।</p><a class="btn" href="index.html?studio=1">3D খুলুন</a></div>
+    <div class="card"><div class="ic">🎙️</div><h3>অটো ভয়েস ও মিউজিক</h3><p>গল্প দিলেই অটোমেটিক ভয়েস, মুড অনুযায়ী ব্যাকগ্রাউন্ড মিউজিক ও সাউন্ড ইফেক্ট বসে যায়।</p><button class="btn" onclick="show('create')">গল্প দিন</button></div>
+    <div class="card"><div class="ic">📱</div><h3>Shorts / Reels</h3><p>9:16 লম্বা ভিডিও, বড় রঙিন সাবটাইটেলসহ — ফেসবুক ও ইউটিউব শর্টসের জন্য তৈরি।</p><a class="btn" href="index.html?studio=1">বানান</a></div>
+    <div class="card"><div class="ic">🖼️</div><h3>থাম্বনেইল ও SRT</h3><p>এক ক্লিকে থাম্বনেইল ছবি, ফ্রেম PNG আর SRT সাবটাইটেল ফাইল ডাউনলোড করুন।</p><a class="btn" href="index.html?studio=1">ব্যবহার করুন</a></div>
+    <div class="card"><div class="ic">📥</div><h3>অ্যান্ড্রয়েড অ্যাপ</h3><p>ফোনে অ্যাপ ইনস্টল করে যেকোনো জায়গা থেকে কার্টুন ভিডিও বানান।</p><a class="btn green" href="download.html">অ্যাপ ডাউনলোড</a></div>
+  </div></section>
+<section class="sec"><div class="cta2">
+  <div class="card"><h3>🎬 আমার ভিডিও</h3><p>আপনার বানানো সব ভিডিওর হিস্টোরি এক জায়গায় — আবার ডাউনলোড করুন যেকোনো সময়।</p><a class="btn gold" href="my-videos.html">ভিডিও দেখুন</a></div>
+  <div class="card"><h3>👑 প্রিমিয়াম নিন</h3><p>7 দিনের ফ্রি ট্রায়ালের পর মাসিক মাত্র ৳199 — সব ফিচার আনলক, ওয়াটারমার্ক ছাড়া রেন্ডার।</p><a class="btn gold" href="premium.html">প্রিমিয়াম দেখুন</a></div>
+</div></section>
+<section class="sec" id="packages">
+  <div class="eyebrow" style="text-align:center">PACKAGES &amp; PRICING</div><h2>প্যাকেজ ও প্রাইসিং</h2>
+  <p class="sub">বিকাশ / নগদে পেমেন্ট, ট্রানজেকশন যাচাইয়ের পর প্যাকেজ একটিভ</p>
+  <div class="grid">
+    <div class="card"><h3>🎁 ফ্রি ট্রায়াল</h3><div class="price">৳0 <small>/ 7 দিন</small></div><ul><li>সব ফিচার ব্যবহার</li><li>2D + ফ্ল্যাট+3D</li><li>অটো ভয়েস ও মিউজিক</li></ul><a class="btn" href="premium.html">ট্রায়াল শুরু করুন</a></div>
+    <div class="card pop"><h3>👑 মাসিক প্রিমিয়াম</h3><div class="price">৳199 <small>/ মাস</small></div><ul><li>আনলিমিটেড রেন্ডার</li><li>ওয়াটারমার্ক ছাড়া</li><li>1080p কোয়ালিটি</li><li>সব লাইব্রেরি আনলক</li></ul><a class="btn gold" href="premium.html">এখনই কিনুন</a></div>
+    <div class="card"><h3>🏆 বার্ষিক প্রিমিয়াম</h3><div class="price">৳1499 <small>/ বছর</small></div><ul><li>মাসিকের সব সুবিধা</li><li>সবচেয়ে বেশি সাশ্রয়</li><li>অগ্রাধিকার সাপোর্ট</li></ul><a class="btn" href="premium.html">এখনই কিনুন</a></div>
+  </div></section>
+<section class="sec" id="portfolio">
+  <div class="eyebrow" style="text-align:center">PORTFOLIO</div><h2>ডেমো ভিডিও</h2>
+  <p class="sub">এই স্টুডিও দিয়েই বানানো কিছু গল্পের ট্রেলার</p>
+  <div class="pgrid">
+    <figure><img src="demo-mayer-bhorsha.jpg" alt=""><figcaption>মায়ের ভরসা</figcaption></figure>
+    <figure><img src="demo-mecho-bhuter-bil.jpg" alt=""><figcaption>মেছো ভূতের বিল</figcaption></figure>
+    <figure><img src="demo-rickshawr-ghonti.jpg" alt=""><figcaption>রিকশার ঘণ্টি</figcaption></figure>
+    <figure><img src="demo-dadir-ambagan.jpg" alt=""><figcaption>দাদির আমবাগান</figcaption></figure>
+    <figure><img src="demo-melar-din.jpg" alt=""><figcaption>মেলার দিন</figcaption></figure>
+    <figure><img src="demo-petnir-dak.jpg" alt=""><figcaption>পেতনির ডাক</figcaption></figure>
+  </div></section>
+<section class="sec" id="faq" style="max-width:820px">
+  <div class="eyebrow" style="text-align:center">FAQ</div><h2>সাধারণ জিজ্ঞাসা</h2><p class="sub"></p>
+  <details><summary>আমি শুধু গল্প দিলেই কি ভিডিও তৈরি হবে?</summary><p>হ্যাঁ। গল্প বা আইডিয়া লিখে দিন, অ্যাপ নিজেই সিন, ক্যারেক্টার, ভয়েস, মিউজিক সাজিয়ে দেবে। তারপর শুধু রেন্ডার বাটনে চাপ দিলেই ভিডিও তৈরি।</p></details>
+  <details><summary>প্রিমিয়াম কত টাকা?</summary><p>7 দিন ফ্রি ট্রায়াল, তারপর মাসিক ৳199, বার্ষিক ৳1499। বিকাশ/নগদে পেমেন্ট করা যায়।</p></details>
+  <details><summary>Shorts ভিডিও বানানো যাবে?</summary><p>যাবে। 9:16 সাইজ বেছে নিলেই লম্বা Shorts/Reels ভিডিও তৈরি হবে, বড় রঙিন সাবটাইটেলসহ।</p></details>
+  <details><summary>আমার বানানো ভিডিও কোথায় পাব?</summary><p>"আমার ভিডিও" পেজে সব ভিডিওর হিস্টোরি থাকে, সেখান থেকে আবার ডাউনলোড করা যায়।</p></details>
+</section>
+<footer><div class="foot">
+  <div><h4>🎬 Cartoon Studio Bangla</h4><p>বাংলা কার্টুন ভিডিও বানান সহজেই — গল্প লিখুন, অ্যাপ নিজেই সাজিয়ে দেবে পুরো ভিডিও।</p><p>Developer: Md Ashik Ahmed<br>Mobile: +8801303216921 (WhatsApp)<br>Email: cartoonstudiobangla@yahoo.com</p></div>
+  <div><h4>লিংক</h4><a href="#home">হোম</a><a href="#services">সার্ভিস</a><a href="#packages">প্যাকেজ</a><a href="#portfolio">পোর্টফোলিও</a></div>
+  <div><h4>স্টুডিও</h4><a href="index.html?studio=1">2D স্টুডিও</a><a href="index.html?studio=1">ফ্ল্যাট+3D</a><a href="my-videos.html">আমার ভিডিও</a><a href="download.html">অ্যাপ ডাউনলোড</a></div>
+  <div><h4>পেমেন্ট</h4><a href="premium.html">প্রিমিয়াম প্যাকেজ</a><p><img src="bkash-logo.jpg" alt="বিকাশ" style="height:30px;border-radius:6px"> <img src="nagad-logo.jpg" alt="নগদ" style="height:30px;border-radius:6px"></p></div>
+</div><div class="copy">© Cartoon Studio Bangla — Developer: Md Ashik Ahmed</div></footer>
+<script>
+function show(id){document.querySelectorAll('section.flow').forEach(s=>s.classList.remove('on'));var el=document.getElementById(id);el.classList.add('on');el.scrollIntoView({behavior:'smooth'})}
+function makeScenes(){var n=+document.getElementById('scenes').value||6,t=document.getElementById('title').value||'আমার গল্প',idea=document.getElementById('idea').value.trim();if(!idea){alert('আগে গল্প বা আইডিয়া লিখুন');return}var h='<h3 style="text-align:center">'+t+'</h3>';for(var i=1;i<=n;i++)h+='<div class="scene"><b>সিন '+i+'</b><p>'+(i==1?idea:'গল্প এগিয়ে যায়...')+'</p><textarea rows="2" placeholder="সংলাপ লিখুন (না লিখলেও অ্যাপ সাজিয়ে দেবে)"></textarea></div>';document.getElementById('sceneList').innerHTML=h;show('scenesSec')}
+function goStudio(){try{localStorage.setItem('cs-idea',document.getElementById('idea').value)}catch(e){}location.href='index.html?studio=1'}
+var vs=[['👨','পুরুষ ভয়েস'],['👩','মহিলা ভয়েস'],['👴','বৃদ্ধ ভয়েস'],['🧒','শিশু ভয়েস'],['🎙️','বর্ণনাকারী']];
+document.getElementById('voices').innerHTML=vs.map(function(v,i){return '<div class="voice'+(i==0?' on':'')+'" onclick="document.querySelectorAll(\'.voice\').forEach(x=>x.classList.remove(\'on\'));this.classList.add(\'on\')"><span class="av">'+v[0]+'</span><b>'+v[1]+'</b><span style="margin-left:auto">▶️ শুনুন</span></div>'}).join('');
+</script></body></html>

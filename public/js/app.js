@@ -742,3 +742,6 @@ function boot() {
 const fontReady = (document.fonts && document.fonts.load) ? Promise.race([Promise.all([document.fonts.load('400 40px "SolaimanLipi"'),document.fonts.load('700 40px "SolaimanLipi"')]).catch(() => { }), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
 fontReady.then(boot);
 window.__App = App;
+
+/* অ্যাপ থেকে গল্প এলে নিজেই সব তৈরি (Dark, 2026-12-29) */
+setTimeout(function(){try{var idea=localStorage.getItem('cs-idea');if(idea){localStorage.removeItem('cs-idea');var st=document.getElementById('story');if(st){st.value=idea;document.getElementById('bGen').click();}}}catch(e){}},1500);

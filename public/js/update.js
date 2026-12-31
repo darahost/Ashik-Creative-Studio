@@ -5,8 +5,8 @@
    বাটনে রিফ্রেশ হয়ে নতুন সংস্করণ আসবে। একই সংস্করণে একবারই দেখায়। */
 (function () {
   'use strict';
-  var CURRENT_VERSION = '3.103';
-  var VERSION_URL = '/version.json';
+  var CURRENT_VERSION = '3.136';
+  var VERSION_URL = 'https://cartoonstudiobangla.vercel.app/version.json';
   var isMobile = window.innerWidth < 768 || /Android|iPhone|iPad/i.test(navigator.userAgent || '');
 
   function cmpVer(a, b) {

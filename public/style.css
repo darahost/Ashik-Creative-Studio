@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap');
 @font-face{font-family:"SolaimanLipi";src:url("fonts/SolaimanLipi.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"SolaimanLipi";src:url("fonts/SolaimanLipi-Bold.ttf") format("truetype");font-weight:600 900;font-style:normal;font-display:swap}
 :root{--fs-small:11px;--fs-ui:13px;--fs-body:14px;--fs-title:17px;--fs-head:20px;--bg:#0d0f17;--panel:#151826;--panel2:#1d2133;--field:#0f121d;--line:#292e45;--tx:#eef0f8;--mut:#959cb8;--acc:#7c6cff;--acc2:#22c3e6;--hi:#ffd257;--ok:#3ecf8e;--bad:#ff6b76;--r:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -3679,14 +3680,316 @@ body>footer.dev-footer{display:none!important}
   #f3d .lib-card{padding:6px 2px!important}
 }
 
-/* ডেস্কটপ স্টুডিওর নিচের ফাঁকা জায়গা বন্ধ */
-@media(min-width:1024px){body:has(#tab-studio.on){padding-bottom:0!important}}
-/* হোম পেজের হেডার: অন্য পেজের মতো হোম/স্টুডিও/প্রিমিয়াম; মোবাইলে দুই সারি */
-.lp-top .lp-nav{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:8px 16px;color:var(--tx);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
-.lp-top .lp-top-btns .lp-studio-sm,.lp-top .lp-top-btns #lpTheme{border-radius:99px}
-@media(max-width:560px){
-  .lp-top{flex-wrap:wrap;row-gap:8px}
-  .lp-top .lp-top-btns{width:100%;gap:7px}
-  .lp-top .lp-nav,.lp-top .lp-top-btns .lp-studio-sm{flex:1;padding:7px 6px;font-size:12.5px}
-  .lp-top .lp-top-btns #lpTheme{order:4;flex:none}
+/* শপিং ওয়েবসাইট (Ashik Creative Studio) স্টাইল: ডার্ক নেভি, পার্পল, গোল্ড (Dark, 2026-12-29) */
+:root{--bg:#0b1026;--panel:#151b3d;--panel2:#1e2650;--line:#2e3a75;--tx:#ffffff;--mut:#c7cdf5;--acc:#f5c518;--hot:#7c3aed}
+body{background:linear-gradient(180deg,#0b1026,#151b3d)!important;color:#fff!important}
+.panel,.card{background:#151b3d!important;color:#fff!important;border:1px solid #2e3a75!important;border-radius:16px!important}
+button.primary,.primary{background:linear-gradient(90deg,#7c3aed,#a855f7)!important;color:#fff!important;border-radius:999px!important}
+.subnav button.on{background:#f5c518!important;color:#111!important}
+h1,h2,h3{color:#f5c518!important}
+
+/* ===== স্টুডিও প্যানেল পুরো লেআউট: শপিং-স্টাইল ডার্ক নেভি/পার্পল/গোল্ড (Dark, 2026-12-29) ===== */
+header.top{position:sticky!important;top:0;z-index:9000;background:#0b1026!important;border-bottom:2px solid #f5c518!important;color:#fff!important;display:flex;align-items:center;gap:12px;padding:8px 14px;flex-wrap:wrap}
+header.top .brand b{color:#fff}header.top .brand small{color:#c7cdf5}
+header.top nav button{background:transparent;color:#fff;border:1px solid #2e3a75;border-radius:999px;padding:7px 16px;cursor:pointer;font-family:inherit;font-weight:700}
+header.top nav button.on{background:linear-gradient(90deg,#7c3aed,#a855f7);border-color:transparent}
+header.top .top-actions{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+header.top .top-actions button,header.top .filebtn{background:#151b3d;color:#fff;border:1px solid #2e3a75;border-radius:999px;padding:7px 13px;cursor:pointer;font-family:inherit}
+header.top #bExportTop,header.top .export-btn{background:linear-gradient(90deg,#7c3aed,#a855f7)!important;color:#fff!important;border:0!important;font-weight:800}
+@media(min-width:1024px){
+  body{height:100dvh;overflow:hidden}
+  main{height:calc(100dvh - 58px);overflow:hidden}
+  #tab-studio.on{height:100%}
+  #tab-studio.on .studio-grid{display:grid!important;height:calc(100dvh - 140px)!important;gap:10px;padding:10px;box-sizing:border-box;
+    grid-template-columns:400px minmax(0,1fr) 380px!important;
+    grid-template-rows:minmax(0,1fr) auto 230px!important;
+    grid-template-areas:"left monitor right" "left controls right" "timeline timeline timeline"!important}
+  #tab-studio .desk-left{grid-area:left;min-height:0;overflow:hidden;background:#151b3d;border:1px solid #2e3a75;border-radius:16px}
+  #tab-studio .desk-right{grid-area:right;min-height:0;overflow:hidden;background:#151b3d;border:1px solid #2e3a75;border-radius:16px}
+  #tab-studio .stage{grid-area:monitor;align-self:center;justify-self:center;width:min(100%,calc((100dvh - 430px)*16/9));aspect-ratio:16/9;border:2px solid #f5c518;border-radius:14px;overflow:hidden;background:#000}
+  #tab-studio .stage.portrait{aspect-ratio:16/9!important}
+  #tab-studio .stage.portrait canvas{width:auto!important;height:100%!important;aspect-ratio:9/16;margin:0 auto}
+  #tab-studio .controls{grid-area:controls;display:flex;gap:8px;align-items:center;background:#151b3d;border:1px solid #2e3a75;border-radius:999px;padding:8px 14px}
+  #tab-studio .tl-panel{grid-area:timeline;background:#0b1026;border:1px solid #2e3a75;border-radius:16px;padding:8px 12px;overflow:hidden}
+  #tab-studio .tl-track{display:flex;gap:8px;align-items:center;margin:4px 0}
+  #tab-studio .tl-label{flex:0 0 64px;font-weight:800;color:#f5c518}
+  #tab-studio .tl-lane{flex:1;overflow-x:auto;min-height:34px;background:#151b3d;border-radius:8px}
+  .cs-toprow{display:flex;gap:10px;justify-content:center;align-items:stretch;margin:8px 10px 0}
+  .cs-toprow .fwapp{height:64px!important}
+  .cs-toprow .cs-trial-slot{flex:0 0 320px}.cs-toprow .cs-trial-chip{width:320px!important;height:64px!important}
 }
+@media(max-width:1023px){
+  header.top{flex-wrap:nowrap;overflow-x:auto}
+  #tab-studio .studio-grid{display:block}
+  #tab-studio .stage{width:100%;aspect-ratio:16/9;border:2px solid #f5c518;border-radius:12px;overflow:hidden;background:#000}
+  #tab-studio .controls{display:flex;gap:6px;flex-wrap:wrap;padding:8px}
+  #tab-studio .tl-panel{background:#0b1026;border-radius:14px;padding:8px;margin:8px}
+  #tab-studio .tl-track{display:flex;gap:6px;align-items:center}
+  #tab-studio .tl-label{flex:0 0 52px;color:#f5c518;font-weight:800}
+  #tab-studio .tl-lane{flex:1;overflow-x:auto}
+  .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#0b1026;border-top:2px solid #f5c518;color:#fff}
+}
+
+/* ডেমো ১ স্টুডিও: গাঢ় নেভি, পার্পল, গোল্ড (Dark, 2026-12-29) */
+:root{--bg:#05081f;--panel:#0a0f2e;--panel2:#111845;--line:#24306e;--tx:#fff;--mut:#b9c2f2;--acc:#f5c518;--hot:#7c3aed}
+body{background:#05081f!important;color:#fff!important}
+header.top{background:#070b26!important;border-bottom:1px solid #24306e!important;position:sticky;top:0;z-index:500}
+header.top .brand b{color:#f5c518!important}
+header.top nav button,header.top .ghost,header.top button,header.top .filebtn{background:#111845;color:#fff;border:1px solid #24306e;border-radius:9px}
+header.top nav button.on{background:transparent;color:#f5c518;border-color:transparent;border-bottom:3px solid #f5c518;border-radius:0}
+header.top #bExportTop,header.top .export-btn,.render-big{background:linear-gradient(180deg,#ffd94d,#f5b301)!important;color:#1a1200!important;border:0!important;font-weight:900;border-radius:9px!important}
+.panel,.card,.desk-left,.desk-right,.tl-panel{background:#0a0f2e!important;color:#fff!important;border:1px solid #24306e!important;border-radius:14px!important}
+.panel h3,.card h3{color:#fff!important;border-bottom:1px solid #24306e;padding-bottom:8px}
+input,select,textarea{background:#070b26!important;color:#fff!important;border:1px solid #24306e!important;border-radius:8px!important}
+input[type=range]{accent-color:#f5c518}
+button{font-family:inherit}
+button.primary,.primary{background:linear-gradient(90deg,#7c3aed,#9333ea)!important;color:#fff!important;border:0!important;border-radius:9px!important;font-weight:800}
+.subnav button,.lib-tabs button,.desk-tools button{background:#111845;color:#fff;border:1px solid #24306e;border-radius:8px}
+.subnav button.on,.lib-tabs button.on,.desk-tools button.on,.asp-btn.on{background:#f5c518!important;color:#111!important;font-weight:900}
+.grid .card,.lib-card,.char-card{background:linear-gradient(160deg,#2a1660,#160b3d)!important;border:1px solid #3b2a7a!important;border-radius:12px!important;color:#fff!important}
+.grid .card:hover,.lib-card:hover{border-color:#f5c518!important}
+.stage{border:2px solid #f5c518!important;border-radius:10px!important;background:#000}
+.stage-badge{background:rgba(5,8,31,.85)!important;color:#fff!important;border:1px solid #24306e}
+.controls{background:#0a0f2e!important;border:1px solid #24306e;border-radius:12px;padding:8px}
+.controls #bPlay{background:#f5c518!important;color:#111!important;border-radius:50%;width:52px;height:52px;font-size:0}
+.controls #bPlay::after{content:"▶";font-size:22px}
+.tl-panel{background:#070b26!important}
+.tl-head b{color:#f5c518}
+.tl-label{color:#f5c518!important;font-weight:900}
+.tl-lane{background:#0d1338!important;border:1px solid #1e2a5a;border-radius:6px}
+#tlShots .tl-block{background:linear-gradient(180deg,#5b21b6,#3b1478)!important;border:1px solid #7c3aed;color:#fff;border-radius:6px}
+#tlShots .tl-block.on{border:2px solid #f5c518!important}
+#tlAudio .tl-audio-block,.tl-lane-audio>*{background:linear-gradient(180deg,#0f766e,#134e4a)!important;border:1px solid #2dd4bf!important;color:#ccfbf1;border-radius:6px}
+#tlMusic>*{background:linear-gradient(180deg,#6d28d9,#3b1478)!important;border:1px solid #a855f7!important;color:#f3e8ff;border-radius:6px}
+#tlSubs .tl-cc-block,.tl-lane-subs>*{background:#4a3503!important;border:1px solid #f5c518!important;color:#fff7d6;border-radius:6px}
+.tl-playhead i{background:#f5c518!important}
+.chip{background:#2a1660!important;color:#fff!important;border:1px solid #7c3aed}
+@media(min-width:1024px){
+ #tab-studio.on .studio-grid{grid-template-columns:400px minmax(0,1fr) 400px!important;gap:8px!important;padding:8px!important}
+}
+@media(max-width:1023px){
+ .bottom-nav{background:#070b26!important;border-top:1px solid #24306e!important}
+ .bottom-nav button,.bottom-nav a{color:#fff!important}
+ .bottom-nav .on{color:#f5c518!important}
+}
+
+/* cartoonstudio.pro স্টাইল workflow ট্যাব: ক্রিম/ইন্ডিগো/অ্যাম্বার (Dark, 2026-12-29) */
+.wf-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 10px;background:#fff8ec;border-bottom:1px solid #eadfc8;position:sticky;top:0;z-index:60}
+.wf-tabs button{border:1px solid #ddd2bd;background:#fff;color:#2b2b3a;border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;cursor:pointer;font-family:inherit}
+.wf-tabs button.on{background:#3730a3;color:#fff;border-color:#3730a3;box-shadow:0 4px 14px rgba(55,48,163,.35)}
+.wf-tabs button:hover{border-color:#f59e0b}
+.wf-home{max-width:860px;margin:22px auto;padding:26px;background:#fff;border:1px solid #eadfc8;border-radius:24px;box-shadow:0 10px 30px rgba(60,45,10,.08);text-align:center;color:#22223a}
+.wf-home h2{color:#3730a3!important;margin:0 0 8px}
+.wf-home-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.wf-home-btns button,.wf-home-btns .wf-link{border-radius:999px;padding:14px 24px;font-weight:700;font-size:16px;border:1px solid #ddd2bd;background:#fff8ec;color:#22223a;cursor:pointer;text-decoration:none;font-family:inherit}
+.wf-home-btns .primary{background:#f59e0b!important;color:#111!important;border-color:#f59e0b}
+body[data-wf="home"] .studio-grid{display:none!important}
+@media(max-width:767px){.wf-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:8px}.wf-tabs button{white-space:nowrap;padding:8px 14px;font-size:13.5px}}
+
+/* cartoonstudio.pro স্ক্রিনশট লেআউট: ক্রিম, সাদা কার্ড, গাঢ় সবুজ, কমলা নতুন (Dark, 2026-12-29) */
+:root{--bg:#fff7e8;--panel:#fff;--panel2:#fffdf7;--line:#eadfc8;--tx:#1d2a22;--mut:#6b7a6e;--acc:#166534;--hot:#f97316}
+body{background:#fff7e8!important;color:#1d2a22!important}
+header.top{background:#fffdf7!important;border-bottom:1px solid #eadfc8!important}
+header.top .brand b{color:#14532d!important}
+header.top nav button,header.top .ghost,header.top button,header.top .filebtn{background:#fff;color:#1d2a22;border:1px solid #eadfc8;border-radius:999px}
+header.top nav button.on{background:#166534;color:#fff;border-color:#166534}
+header.top #bExportTop,header.top .export-btn,.render-big{background:#166534!important;color:#fff!important;border:0!important;border-radius:999px!important;font-weight:800}
+.wf-proj-pill{background:#14532d;color:#fff;border-radius:999px;padding:7px 16px;font-weight:700;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.panel,.card,.desk-left,.desk-right,.tl-panel,.controls{background:#fff!important;color:#1d2a22!important;border:1px solid #eadfc8!important;border-radius:24px!important;box-shadow:0 10px 30px rgba(90,70,20,.07)}
+.panel h3,.card h3{color:#14532d!important;border-bottom:1px solid #f0e4cc}
+input,select,textarea{background:#fffdf7!important;color:#1d2a22!important;border:1px solid #e3d5b8!important;border-radius:14px!important}
+input[type=range]{accent-color:#166534}
+button.primary,.primary{background:#166534!important;color:#fff!important;border:0!important;border-radius:999px!important;font-weight:800}
+.subnav button,.lib-tabs button,.desk-tools button{background:#fff;color:#1d2a22;border:1px solid #eadfc8;border-radius:999px}
+.subnav button.on,.lib-tabs button.on,.desk-tools button.on,.asp-btn.on{background:#166534!important;color:#fff!important;font-weight:800}
+.grid .card,.lib-card,.char-card{background:#fff!important;border:1px solid #eadfc8!important;border-radius:20px!important;color:#1d2a22!important}
+.grid .card:hover,.lib-card:hover{border-color:#166534!important;box-shadow:0 12px 28px rgba(22,101,52,.15)}
+.stage{border:3px solid #14532d!important;border-radius:24px!important;background:#000}
+.controls #bPlay{background:#166534!important;color:#fff!important}
+.tl-panel{background:#fff!important}
+.tl-head b,.tl-label{color:#14532d!important}
+.tl-lane{background:#fff7e8!important;border:1px solid #eadfc8;border-radius:12px}
+#tlShots .tl-block{background:#dcfce7!important;border:1px solid #166534;color:#14532d;border-radius:10px}
+#tlShots .tl-block.on{border:3px solid #f97316!important}
+#tlAudio .tl-audio-block,.tl-lane-audio>*{background:#bbf7d0!important;border:1px solid #16a34a!important;color:#14532d;border-radius:10px}
+#tlMusic>*{background:#ffedd5!important;border:1px solid #f97316!important;color:#9a3412;border-radius:10px}
+#tlSubs .tl-cc-block,.tl-lane-subs>*{background:#fef9c3!important;border:1px solid #eab308!important;color:#713f12;border-radius:10px}
+.tl-playhead i{background:#f97316!important}
+.chip{background:#dcfce7!important;color:#14532d!important;border:1px solid #86efac}
+.wf-new{background:#f97316;color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-style:normal;font-weight:800;margin-left:auto}
+/* সাইডবার */
+.wf-side{position:fixed;left:0;top:0;bottom:0;width:72px;background:#fffdf7;border-right:1px solid #eadfc8;z-index:800;display:flex;flex-direction:column;gap:6px;padding:14px 10px;overflow-y:auto}
+.wf-side-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#14532d}
+.wf-side-logo img{width:44px;height:44px;border-radius:14px}
+.wf-side-logo span{display:none;line-height:1.15}
+.wf-side button,.wf-side a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid transparent;background:transparent;border-radius:16px;color:#1d2a22;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;font-family:inherit;text-align:left}
+.wf-side button span,.wf-side a span,.wf-side .wf-new{display:none}
+.wf-side button:hover,.wf-side a:hover{background:#f0fdf4}
+.wf-side button.on{background:#166534;color:#fff}
+body[data-wf="home"] .wf-side{width:248px}
+body[data-wf="home"] .wf-side-logo span,body[data-wf="home"] .wf-side button span,body[data-wf="home"] .wf-side a span,body[data-wf="home"] .wf-side .wf-new{display:block}
+@media(min-width:900px){body{padding-left:72px}body[data-wf="home"]{padding-left:248px}}
+@media(max-width:899px){.wf-side{display:none}}
+/* স্টেপার */
+.wf-tabs{background:#fff7e8;border-bottom:0;gap:0;counter-reset:wfstep;padding:16px 12px 6px}
+.wf-tabs button{position:relative;border:1px solid #e3d5b8;background:#fff;color:#6b7a6e;margin:0 14px}
+.wf-tabs button::before{counter-increment:wfstep;content:counter(wfstep);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e7f6ec;color:#166534;margin-right:8px;font-size:13px}
+.wf-tabs button:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 2px);top:50%;width:24px;height:2px;background:#d9c9a3}
+.wf-tabs button.on{background:#166534!important;color:#fff;border-color:#166534;box-shadow:0 8px 20px rgba(22,101,52,.3)}
+.wf-tabs button.on::before{background:#fff;color:#166534}
+@media(min-width:900px){.wf-tabs button[data-wf="home"]{display:none}}
+/* হোম কার্ড */
+.wf-home{max-width:1020px;background:transparent;border:0;box-shadow:none;text-align:left;padding:30px 22px 90px}
+.wf-hello{color:#166534;font-weight:800;font-size:18px;margin:0}
+.wf-home h2{color:#14532d!important;font-size:clamp(28px,4vw,44px);margin:6px 0}
+.wf-sub{color:#6b7a6e;font-size:17px}
+.wf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:26px}
+.wf-card{position:relative;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:#fff;border:1px solid #eadfc8;border-radius:26px;padding:26px;box-shadow:0 12px 30px rgba(90,70,20,.08);color:#1d2a22;text-decoration:none;cursor:pointer;font-family:inherit;text-align:left}
+.wf-card b{font-size:21px}.wf-card small{color:#6b7a6e;font-size:14px}
+.wf-card .wf-ic{font-size:36px}
+.wf-card .wf-new{position:absolute;top:16px;right:16px}
+.wf-card-green{background:linear-gradient(150deg,#166534,#14532d);color:#fff;border:0}
+.wf-card-green small{color:#bbf7d0}
+.wf-card:hover{transform:translateY(-3px);transition:.2s}
+/* গল্প দুই কলাম */
+.script-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px 20px 100px;max-width:1400px;margin:0 auto}
+@media(max-width:899px){.script-grid{grid-template-columns:1fr}}
+#story,#jsonBox{width:100%;font-size:16px;line-height:1.7}
+/* কাস্ট */
+.wf-cast{max-width:1400px;margin:18px auto 0;padding:0 20px}
+.wf-cast h3{color:#14532d}
+.wf-cast-row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px}
+.wf-cast-card{min-width:150px;background:#fff;border:1px solid #eadfc8;border-radius:22px;padding:18px;text-align:center;box-shadow:0 10px 24px rgba(90,70,20,.07)}
+.wf-cast-card span{font-size:40px;display:block}
+/* Voice */
+.wf-tele{background:#14532d;color:#fff;border-radius:22px;padding:28px;font-size:clamp(20px,3vw,32px);font-weight:800;line-height:1.5;text-align:center;margin:14px 0}
+.wf-rec{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.wf-lines{max-height:320px;overflow-y:auto;padding-left:26px}
+.wf-lines li{background:#fffdf7;border:1px solid #eadfc8;border-radius:14px;padding:10px 14px;margin:8px 0;cursor:pointer}
+.wf-lines li:hover{border-color:#166534}
+/* Edit সিন স্ট্রিপ */
+#shotListPanel .shot-list{display:flex;gap:10px;overflow-x:auto;padding:8px 2px;list-style:none}
+#shotListPanel .shot-list li{min-width:170px;background:#fff7e8;border:1px solid #eadfc8;border-radius:16px;padding:12px;cursor:pointer}
+/* Back/Next ফুটার */
+.wf-foot{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:850;display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #eadfc8;border-radius:999px;padding:10px 14px;box-shadow:0 16px 40px rgba(90,70,20,.18)}
+.wf-foot button{border:1px solid #e3d5b8;background:#fff;border-radius:999px;padding:12px 24px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;color:#1d2a22}
+.wf-foot button:disabled{opacity:.4;cursor:default}
+.wf-foot .wf-next{background:#166534;color:#fff;border:0}
+.wf-foot span{color:#6b7a6e;font-weight:700;white-space:nowrap}
+@media(max-width:899px){.wf-foot{bottom:76px;width:calc(100% - 20px);justify-content:space-between}.wf-foot span{display:none}.bottom-nav{background:#fffdf7!important;border-top:1px solid #eadfc8!important}.bottom-nav button,.bottom-nav a{color:#1d2a22!important}.bottom-nav .on{color:#166534!important}}
+main{padding-bottom:90px}
+
+/* v3.135 ট্যাব ফিক্স: নিষ্ক্রিয় প্যানেল লুকানো, উচ্চতা, লাইব্রেরি, Voice পুরো চওড়া (Dark, 2026-12-29) */
+.cs-toprow{display:none!important}
+.wf-tabs button[data-wf="home"]{display:inline-block!important}
+body{height:auto!important;overflow:auto!important}
+main{height:auto!important;overflow:visible!important;padding-bottom:100px}
+#wfVoicePanel{display:none!important}
+body[data-wf="voice"] #wfVoicePanel{display:block!important;width:100%;max-width:1100px;margin:0 auto 16px}
+body[data-wf="home"] .studio-grid,body[data-wf="home"] #tab-library,body[data-wf="home"] #tab-script{display:none!important}
+body[data-wf="home"] #wfHome{display:block!important}
+@media(min-width:1024px){
+  #tab-studio.on .studio-grid{height:calc(100dvh - 205px)!important;min-height:600px;grid-template-rows:minmax(0,1fr) auto 252px!important}
+  #tab-studio .stage{width:min(100%,calc((100dvh - 560px)*16/9));max-height:100%}
+  #tab-studio .tl-lane{min-height:40px}
+  body[data-wf="chars"] #tab-studio.on .studio-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:"left"!important;height:calc(100dvh - 205px)!important}
+  body[data-wf="chars"] .col-main,body[data-wf="chars"] .col-side,body[data-wf="chars"] .desk-right{display:none!important}
+  body[data-wf="chars"] .desk-left{display:grid!important;height:100%}
+  body[data-wf="chars"] .desk-left-body{overflow-y:auto!important}
+  body[data-wf="chars"] #charGrid,body[data-wf="chars"] #bgGrid,body[data-wf="chars"] #elGrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  body[data-wf="voice"] #tab-studio.on .studio-grid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:"right"!important;height:auto!important;min-height:0}
+  body[data-wf="voice"] .col-main,body[data-wf="voice"] .col-side,body[data-wf="voice"] .desk-left{display:none!important}
+  body[data-wf="voice"] .desk-right{display:block!important;width:100%;max-width:1100px;margin:0 auto;background:transparent!important;border:0!important;box-shadow:none}
+  body[data-wf="voice"] .desk-props{display:none!important}
+  body[data-wf="voice"] .desk-pane{display:none!important}
+  body[data-wf="voice"] .desk-pane[data-pane="audio"]{display:block!important}
+  body[data-wf="voice"] #audioPanel{display:block!important;width:100%;max-width:1100px;margin:0 auto}
+}
+@media(max-width:1023px){
+  body[data-wf="voice"] .stage,body[data-wf="voice"] .controls,body[data-wf="voice"] .tl-panel,body[data-wf="voice"] .col-side,body[data-wf="voice"] .panel-btn-row,body[data-wf="voice"] .tool-row,body[data-wf="voice"] #renderPanel,body[data-wf="voice"] #historyPanel{display:none!important}
+  body[data-wf="voice"] #audioPanel{display:block!important;position:static!important;max-height:none!important}
+  body[data-wf="edit"] #wfVoicePanel{display:none!important}
+}
+
+/* v3.136 QA ফিক্স: হোমে এডিটর সম্পূর্ণ লুকানো, চরিত্র/Voice পুরো চওড়া (Dark, 2026-12-29) */
+/* হোম: আগের #tab-studio.on .studio-grid{display:grid!important} কে হারাতে উচ্চ specificity */
+body[data-wf="home"] #tab-studio.on .studio-grid,
+body[data-wf="home"] #tab-studio .desk-left,
+body[data-wf="home"] #tab-studio .desk-right,
+body[data-wf="home"] #tab-studio .col-main,
+body[data-wf="home"] #tab-studio .col-side,
+body[data-wf="home"] #tab-studio .stage,
+body[data-wf="home"] #tab-studio .controls,
+body[data-wf="home"] #tab-studio .tl-panel,
+body[data-wf="home"] #editor,
+body[data-wf="home"] #audioPanel,
+body[data-wf="home"] #wfVoicePanel,
+body[data-wf="home"] #tab-library,
+body[data-wf="home"] #tab-script,
+body[data-wf="home"] .panel-btn-row,
+body[data-wf="home"] .tool-row,
+body[data-wf="home"] #renderPanel,
+body[data-wf="home"] #historyPanel,
+body[data-wf="home"] #extraPanel,
+body[data-wf="home"] #thumbPanel,
+body[data-wf="home"] #shotListPanel{display:none!important}
+body[data-wf="home"] #wfHome{display:block!important}
+/* চরিত্র: লাইব্রেরি পুরো চওড়া */
+body[data-wf="chars"] #tab-library{width:100%!important;max-width:none!important;margin:0!important}
+body[data-wf="chars"] #tab-library .lib,
+body[data-wf="chars"] #tab-library .grid{width:100%!important;max-width:none!important}
+@media(min-width:1024px){
+  body[data-wf="chars"] #tab-studio.on .studio-grid{display:block!important;width:100%!important;max-width:none!important;height:calc(100dvh - 205px)!important;padding:8px!important;box-sizing:border-box}
+  body[data-wf="chars"] #tab-studio .desk-left{display:grid!important;width:100%!important;max-width:none!important;height:100%!important;margin:0!important}
+  body[data-wf="chars"] #tab-studio .desk-left-body{width:100%!important;max-width:none!important;overflow-y:auto!important}
+  body[data-wf="chars"] #tab-studio .stage,
+  body[data-wf="chars"] #tab-studio .controls,
+  body[data-wf="chars"] #tab-studio .tl-panel,
+  body[data-wf="chars"] #tab-studio .desk-right,
+  body[data-wf="chars"] #tab-studio .col-side{display:none!important}
+  body[data-wf="chars"] #charGrid,
+  body[data-wf="chars"] #bgGrid,
+  body[data-wf="chars"] #elGrid,
+  body[data-wf="chars"] .desk-left-body .grid{display:grid!important;width:100%!important;max-width:none!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:12px!important}
+  body[data-wf="chars"] .wf-cast{max-width:none!important;width:100%!important}
+  /* Voice: পুরো চওড়া, 1100px সীমা নেই */
+  body[data-wf="voice"] #tab-studio.on .studio-grid{display:block!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;padding:8px!important;box-sizing:border-box}
+  body[data-wf="voice"] #tab-studio .desk-right{display:block!important;width:100%!important;max-width:none!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  body[data-wf="voice"] .desk-right-body,
+  body[data-wf="voice"] .desk-pane[data-pane="audio"]{width:100%!important;max-width:none!important}
+  body[data-wf="voice"] #wfVoicePanel,
+  body[data-wf="voice"] #audioPanel{display:block!important;width:100%!important;max-width:none!important;margin:0 0 16px!important;box-sizing:border-box}
+  body[data-wf="voice"] #tab-studio .stage,
+  body[data-wf="voice"] #tab-studio .controls,
+  body[data-wf="voice"] #tab-studio .tl-panel,
+  body[data-wf="voice"] #tab-studio .desk-left,
+  body[data-wf="voice"] #tab-studio .col-side,
+  body[data-wf="voice"] .desk-props,
+  body[data-wf="voice"] .desk-pane:not([data-pane="audio"]){display:none!important}
+}
+@media(max-width:1023px){
+  body[data-wf="voice"] #wfVoicePanel,
+  body[data-wf="voice"] #audioPanel{width:100%!important;max-width:none!important;margin:0 0 16px!important;box-sizing:border-box}
+  body[data-wf="chars"] #tab-library .grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))!important;gap:10px!important}
+}
+
+/* ডেস্কটপ প্রিভিউ প্লেয়ার বড়, নিচের বার কোণায়, চরিত্র ধাপ পুরো চওড়া */
+@media(min-width:1024px){
+  body[data-wf="edit"] #tab-studio.on .studio-grid{height:max(calc(100dvh - 205px),680px)!important;min-height:0!important;grid-template-rows:minmax(0,1fr) auto 220px!important}
+  body[data-wf="edit"] #tab-studio .stage:not(.portrait){width:min(100%,max(540px,calc((100dvh - 430px)*16/9)))!important;max-height:100%!important}
+  body[data-wf="edit"] #tab-studio .stage.portrait{width:auto!important;height:100%!important;max-width:100%}
+  body[data-wf] .wf-foot{left:auto!important;right:14px!important;bottom:10px!important;transform:none!important;padding:6px!important;gap:6px!important}
+  body[data-wf] .wf-foot span{display:none}
+  body[data-wf] .wf-foot button{padding:8px 14px!important;font-size:13px!important}
+  body[data-wf="chars"] #tab-studio.on .studio-grid .desk-left{width:100%!important;max-width:none!important;justify-self:stretch!important}
+  body[data-wf="chars"] #tab-studio.on .studio-grid,body[data-wf="chars"] #tab-studio{width:100%!important;max-width:none!important}
+}
+@media(min-width:1024px){
+  body[data-wf] main{flex:1 1 auto;width:100%!important;max-width:none!important;align-self:stretch}
+  body[data-wf="edit"] #tab-studio.on .studio-grid{grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,330px)!important}
+}
+@media(min-width:1024px){
+  body[data-wf="edit"] #tab-studio.on .studio-grid .stage.portrait{aspect-ratio:9/16!important;height:100%!important;width:auto!important;min-width:0!important;max-height:100%!important;justify-self:center!important}
+}
+body.in-f3d .wf-side,body.in-f3d .wf-tabs,body.in-f3d .wf-foot{display:none!important}
+body.in-f3d{padding-left:0!important}
