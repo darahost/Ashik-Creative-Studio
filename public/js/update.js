@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var CURRENT_VERSION = '3.103';
-  var VERSION_URL = 'https://cartoonstudiobangla.vercel.app/version.json';
+  var VERSION_URL = '/version.json';
   var isMobile = window.innerWidth < 768 || /Android|iPhone|iPad/i.test(navigator.userAgent || '');
 
   function cmpVer(a, b) {

@@ -13,5 +13,5 @@ window.CS_CONFIG = {
   /* Firebase console থেকে পাওয়া Web OAuth client ID —
      অ্যাপের ভেতরে Gmail লগইনের জন্য লাগে। */
   webClientId: "310259014448-1ffivd83fndd3hsgf9sdnk7t7s55pti6.apps.googleusercontent.com",
-  siteUrl: "https://cartoonstudiobangla.vercel.app"
+  siteUrl: ""
 };
